@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Séance 7 : Interfaces Graphiques avec PyQt5 &amp; QtDesigner - 4e SC (Bac 2026)</title>
+
+  <!-- Métadonnées SEO & Description -->
+  <meta name="description"
+    content="Séance 7 d'Informatique pour 4ème Année Scientifique (Bac 2026) : Interfaces graphiques PyQt5, QtDesigner (.ui), widgets QLabel, QLineEdit, QPushButton et gestion des événements (signaux et slots).">
+
+  <!-- Dépendances locales -->
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/atom-one-dark.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/seance07.css">
+</head>
+
+<body>
+
+  <div id="app">
+    <!-- NAVIGATION IDENTIQUE AUX SEANCES 1-6 -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-cpu-fill text-primary"></i>
+          <span>Informatique 4<sup>e</sup> SC</span>
+          <span class="brand-badge">Bac 2026</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navContent">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html"><i class="bi bi-house-door me-1"></i> Accueil</a>
+            </li>
+
+            <!-- MENU DÉROULANT Interfaces Graphiques -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle active" href="#" id="menuPyQt" role="button"
+                data-bs-toggle="dropdown" data-bs-auto-close="true" aria-expanded="false">
+                <i class="bi bi-window-desktop me-1 text-primary"></i>
+                <span>Interfaces PyQt</span>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end shadow" aria-labelledby="menuPyQt">
+                <li v-for="(p, idx) in phases" :key="'nav-p-' + idx">
+                  <a class="dropdown-item d-flex align-items-center justify-content-between py-2"
+                    :class="{ 'active': currentPhase === (idx + 1) }" :href="'#phase' + (idx + 1)"
+                    @click.prevent="setPhase(idx + 1)">
+                    <span>
+                      <span class="badge rounded-pill me-2"
+                        :class="currentPhase === (idx + 1) ? 'bg-white text-primary' : 'bg-primary'">
+                        {{ idx + 1 }}
+                      </span>
+                      {{ p.shortTitle }}
+                    </span>
+                    <small class="text-white-50 ms-2">{{ p.duration }}</small>
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- ACCÈS SÉRIE 10 -->
+            <li class="nav-item ms-lg-2 mt-2 mt-lg-0 d-flex gap-1">
+              <a class="btn btn-sm btn-outline-info rounded-pill px-3" href="serie10.html">
+                <i class="bi bi-journal-text me-1"></i> Série 10 (Bac 2026)
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO BANNER -->
+    <header class="hero-banner">
+      <div class="container">
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+          <span class="badge bg-primary px-3 py-1"><i class="bi bi-window-desktop me-1"></i>Axe : Interfaces Graphiques (GUI)</span>
+          <span class="badge bg-secondary px-2 py-1">Sections Scientifiques</span>
+          <span class="badge bg-info text-dark px-2 py-1"><i class="bi bi-bookmark-check-fill me-1"></i>PyQt5 &amp; QtDesigner</span>
+        </div>
+        <h1 class="hero-title">Séance 7 : Interfaces Graphiques PyQt</h1>
+        <div class="objective-box">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-bullseye text-info fs-5"></i>
+            <span class="small text-light">
+              <strong>Objectifs :</strong> Distinguer <code>CLI</code> et <code>GUI</code>, concevoir un formulaire
+              <code>.ui</code> avec <strong>QtDesigner</strong>, manipuler les 3 widgets au programme
+              (<code>Label</code>, <code>Line Edit</code>, <code>Push Button</code>) et programmer les événements avec
+              <strong>PyQt5</strong>.
+            </span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="container mb-5">
+
+      <!-- BANDEAU INDICATEUR DE PHASE -->
+      <div class="d-flex align-items-center justify-content-between p-3 bg-white border rounded shadow-sm mb-4">
+        <div class="d-flex align-items-center gap-3">
+          <span class="badge bg-primary fs-6 px-3 py-2 rounded-pill">
+            <i class="bi bi-layers-fill me-1"></i> Phase {{ currentPhase === 'all' ? 'Toutes' : currentPhase + ' / ' + phases.length }}
+          </span>
+          <div>
+            <div class="text-muted small text-uppercase fw-bold">Phase active :</div>
+            <div class="h5 mb-0 fw-bold text-dark">
+              {{ currentPhase === 'all' ? 'Vue d\'ensemble (Toutes les phases)' : phases[currentPhase - 1].title }}
+            </div>
+          </div>
+        </div>
+        <div class="d-flex gap-2">
+          <button v-if="currentPhase !== 'all'" class="btn btn-outline-primary btn-sm" @click="setPhase('all')">
+            <i class="bi bi-grid-3x3-gap me-1"></i> Tout afficher
+          </button>
+          <button v-else class="btn btn-primary btn-sm" @click="setPhase(1)">
+            <i class="bi bi-play-fill me-1"></i> Reprendre étape par étape
+          </button>
+        </div>
+      </div>
+
+      <!-- ================================================================
+           PHASE 1 : CLI VS GUI & INTRODUCTION À PYQT
+           ================================================================ -->
+      <div v-show="currentPhase === 1 || currentPhase === 'all'">
+        <section class="section-card">
+          <div class="section-header">
+            <h2 class="h5 mb-0 fw-bold text-dark">
+              <i class="bi bi-display text-primary me-2"></i>1. Interface Textuelle (CLI) vs Interface Graphique (GUI)
+            </h2>
+            <span class="phase-pill blue">Phase 1 &bull; 10 min</span>
+          </div>
+          <div class="section-body">
+            <div class="row g-4 mb-4">
+              <div class="col-md-6">
+                <div class="card h-100 border shadow-sm">
+                  <div class="card-header bg-dark text-white fw-bold small">
+                    <i class="bi bi-terminal me-1"></i> Interface Textuelle (CLI)
+                  </div>
+                  <div class="card-body">
+                    <p class="small text-muted">
+                      Une interface textuelle (<strong>Command Line Interface</strong>) repose uniquement sur la saisie de lignes de commande et de texte dans un terminal.
+                    </p>
+                    <div class="course-figure">
+                      <img src="assets/img/seance07/CLI.png" alt="Interface textuelle CLI" class="img-fluid rounded">
+                      <div class="small text-muted mt-1">Exemple d'interface en ligne de commande (CLI)</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="card h-100 border border-primary shadow-sm">
+                  <div class="card-header bg-primary text-white fw-bold small">
+                    <i class="bi bi-window me-1"></i> Interface Graphique (GUI)
+                  </div>
+                  <div class="card-body">
+                    <p class="small text-muted">
+                      Une interface graphique (<strong>Graphical User Interface</strong>) permet une interaction visuelle à l'aide de fenêtres, boutons, icônes et champs de saisie manipulés à la souris ou au clavier.
+                    </p>
+                    <div class="course-figure">
+                      <img src="assets/img/seance07/R.png" alt="Interface graphique GUI" class="img-fluid rounded">
+                      <div class="small text-muted mt-1">Exemple d'interface graphique (GUI)</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Introduction à Qt & PyQt -->
+            <div class="row g-4 align-items-center mb-4">
+              <div class="col-md-4 text-center">
+                <div class="course-figure">
+                  <img src="assets/img/seance07/pyqt_sigle.png" alt="Sigle PyQt" class="img-fluid">
+                  <div class="small text-muted mt-1">Sigle de la bibliothèque PyQt</div>
+                </div>
+              </div>
+              <div class="col-md-8">
+                <h5 class="fw-bold text-primary mb-2">Qu'est-ce que Qt et PyQt ?</h5>
+                <ul class="small text-muted mb-3">
+                  <li><strong>Qt</strong> est une bibliothèque <strong>GUI multiplateforme</strong> (Windows, Linux, macOS) écrite à l'origine en C++.</li>
+                  <li>Elle a été portée en Python grâce à deux bindings : <strong>PySide</strong> et <strong>PyQt</strong>.</li>
+                  <li>PyQt offre <strong>deux modes</strong> de création d'interfaces :
+                    <ul class="mt-1">
+                      <li>❌ Coder toute l'interface à la main en Python : long et complexe pour débuter.</li>
+                      <li>✅ Dessiner l'interface visuellement avec <strong>QtDesigner</strong> (fichier <code>.ui</code>) puis la programmer en Python avec <strong>PyQt5</strong>.</li>
+                    </ul>
+                  </li>
+                </ul>
+                <div class="course-figure">
+                  <img src="assets/img/seance07/qtdesigner_gui.svg" alt="Architecture QtDesigner et PyQt5" class="img-fluid">
+                  <div class="small text-muted mt-1">Architecture : Conception visuelle (<code>.ui</code>) + Code Python (<code>PyQt5</code>)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Questions orales interactives -->
+            <div class="mt-3">
+              <h5 class="fw-bold text-dark mb-3"><i class="bi bi-chat-dots text-primary me-2"></i>Questions de compréhension</h5>
+              <div v-for="oq in oralQuestions" :key="oq.id" class="border rounded p-3 mb-2 bg-light">
+                <div class="d-flex justify-content-between align-items-center gap-2">
+                  <span class="fw-semibold small text-dark">{{ oq.id }}. {{ oq.question }}</span>
+                  <button class="btn btn-sm btn-outline-primary text-nowrap" @click="oq.isOpen = !oq.isOpen">
+                    {{ oq.isOpen ? 'Masquer' : 'Voir réponse' }}
+                  </button>
+                </div>
+                <div v-if="oq.isOpen" class="mt-2 pt-2 border-top small">
+                  <div class="text-primary"><strong>Principe :</strong> {{ oq.algoAns }}</div>
+                  <div class="text-success"><strong>En PyQt5 :</strong> {{ oq.pyAns }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================
+           PHASE 2 : QTDESIGNER & LES WIDGETS AU PROGRAMME + LABO PYQT5
+           ================================================================ -->
+      <div v-show="currentPhase === 2 || currentPhase === 'all'">
+        <section class="section-card">
+          <div class="section-header">
+            <h2 class="h5 mb-0 fw-bold text-dark">
+              <i class="bi bi-ui-checks-grid text-primary me-2"></i>2. QtDesigner &amp; Les Widgets au programme
+            </h2>
+            <span class="phase-pill green">Phase 2 &bull; 15 min</span>
+          </div>
+          <div class="section-body">
+            <p class="small text-muted mb-3">
+              <strong>QtDesigner</strong> propose une approche basée sur les formulaires. Un formulaire est enregistré dans un fichier d'interface utilisateur (<code>.ui</code>) contenant les composants graphiques appelés <strong>Widgets</strong>.
+            </p>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <div class="course-figure h-100">
+                  <img src="assets/img/seance07/widgets_toolbar.png" alt="Boîte d'outils Widgets QtDesigner" class="img-fluid rounded">
+                  <div class="small text-muted mt-2">La barre d'outils Widgets dans QtDesigner</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="course-figure h-100">
+                  <img src="assets/img/seance07/qt_form.png" alt="Formulaire QtDesigner" class="img-fluid rounded">
+                  <div class="small text-muted mt-2">Création d'un formulaire dans QtDesigner</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Les 3 widgets au programme -->
+            <div class="alert alert-light border-start border-primary border-4 shadow-sm mb-4">
+              <h6 class="fw-bold text-primary mb-2"><i class="bi bi-puzzle me-1"></i>Les 3 Widgets au programme des sections scientifiques :</h6>
+              <div class="row g-3 align-items-center">
+                <div class="col-md-7">
+                  <ul class="small mb-0 ps-3">
+                    <li class="mb-2">
+                      <strong>Label (<code>QLabel</code>)</strong> : Étiquette servant à afficher un texte statique ou un résultat (<code>setText(chaine)</code>).
+                    </li>
+                    <li class="mb-2">
+                      <strong>Line Edit (<code>QLineEdit</code>)</strong> : Champ de saisie sur une ligne permettant à l'utilisateur d'entrer une donnée (<code>text()</code> retourne toujours une <code>str</code>).
+                    </li>
+                    <li>
+                      <strong>Push Button (<code>QPushButton</code>)</strong> : Bouton cliquable déclenchant une fonction lors de l'événement <code>clicked</code> (<code>clicked.connect(fonction)</code>).
+                    </li>
+                  </ul>
+                </div>
+                <div class="col-md-5">
+                  <div class="course-figure">
+                    <img src="assets/img/seance07/composants_principaux.png" alt="Composants principaux Qt" class="img-fluid">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tableau récapitulatif comparatif des 3 Widgets -->
+            <div class="table-responsive mb-4">
+              <table class="table table-bordered table-sm align-middle text-center mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Widget (QtDesigner)</th>
+                    <th>Classe PyQt5</th>
+                    <th>Rôle principal</th>
+                    <th>Méthodes / Signal clés</th>
+                    <th>Type manipulé</th>
+                  </tr>
+                </thead>
+                <tbody class="small">
+                  <tr>
+                    <td class="fw-bold text-primary">Label</td>
+                    <td><code>QLabel</code></td>
+                    <td>Afficher un texte ou un résultat</td>
+                    <td><code>.setText(ch)</code></td>
+                    <td><code>str</code></td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold text-success">Line Edit</td>
+                    <td><code>QLineEdit</code></td>
+                    <td>Saisir une ligne de texte</td>
+                    <td><code>.text()</code>, <code>.setText(ch)</code>, <code>.clear()</code></td>
+                    <td><code>str</code> (toujours)</td>
+                  </tr>
+                  <tr>
+                    <td class="fw-bold text-warning">Push Button</td>
+                    <td><code>QPushButton</code></td>
+                    <td>Déclencher une action au clic</td>
+                    <td><code>.clicked.connect(fn)</code></td>
+                    <td>Signal (événement)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- LABORATOIRE INTERACTIF : SIMULATEUR PYQT5 -->
+            <div class="p-3 bg-light border rounded">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h5 class="fw-bold text-dark mb-0"><i class="bi bi-play-circle-fill text-success me-2"></i>Laboratoire interactif : Simulateur « Application Somme »</h5>
+                <div class="d-flex flex-wrap gap-1">
+                  <button type="button" class="btn btn-outline-success btn-sm" @click="applySimPreset('15', '27')">Cas valide (15, 27)</button>
+                  <button type="button" class="btn btn-outline-warning btn-sm" @click="applySimPreset('abc', '10')">Saisie texte ("abc", 10)</button>
+                  <button type="button" class="btn btn-outline-danger btn-sm" @click="applySimPreset('', '5')">Champ vide ("", 5)</button>
+                </div>
+              </div>
+
+              <div class="row g-4 align-items-start">
+                <div class="col-lg-6">
+                  <div class="qt-window-mockup">
+                    <div class="qt-titlebar">
+                      <span>Somme.ui — Aperçu PyQt5</span>
+                      <div class="qt-window-controls">
+                        <span class="qt-dot qt-dot-min"></span>
+                        <span class="qt-dot qt-dot-max"></span>
+                        <span class="qt-dot qt-dot-close"></span>
+                      </div>
+                    </div>
+                    <div class="qt-body">
+                      <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                          <label class="form-label small fw-bold mb-0">Valeur de a :</label>
+                          <span class="qt-widget-badge">QLineEdit : va</span>
+                        </div>
+                        <input type="text" class="form-control form-control-sm" v-model="simVa" placeholder="Saisir un entier a">
+                      </div>
+                      <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                          <label class="form-label small fw-bold mb-0">Valeur de b :</label>
+                          <span class="qt-widget-badge">QLineEdit : vb</span>
+                        </div>
+                        <input type="text" class="form-control form-control-sm" v-model="simVb" placeholder="Saisir un entier b">
+                      </div>
+                      <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                        <button type="button" class="btn btn-primary btn-sm flex-grow-1" @click="runSimSomme">
+                          Calculer Somme
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm" @click="resetSimSomme">
+                          Effacer
+                        </button>
+                        <span class="qt-widget-badge">btncalc</span>
+                      </div>
+                      <div class="p-2 bg-white border rounded text-center">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                          <span class="small text-muted">Résultat :</span>
+                          <span class="qt-widget-badge">QLabel : res</span>
+                        </div>
+                        <div class="fw-bold" :class="simIsError ? 'text-danger' : 'text-success'">
+                          {{ simResult }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-6">
+                  <div class="qt-trace-box">
+                    <div class="text-info fw-bold mb-2">
+                      <i class="bi bi-terminal me-1"></i> Trace d'exécution PyQt5 (<code>play()</code>) :
+                    </div>
+                    <div v-for="(line, i) in simTrace" :key="'tr-' + i" class="qt-trace-line">
+                      <span class="text-secondary me-2">{{ i + 1 }}.</span>
+                      <span>{{ line }}</span>
+                    </div>
+                  </div>
+                  <p class="small text-muted mt-2 mb-0">
+                    Testez avec des entiers valides (ex: <code>15</code> et <code>27</code>) puis avec une saisie vide ou alphabétique pour observer le contrôle <code>isdecimal()</code>.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================
+           PHASE 3 : CONNEXION .UI & SCRIPT PYTHON PYQT5
+           ================================================================ -->
+      <div v-show="currentPhase === 3 || currentPhase === 'all'">
+        <section class="section-card">
+          <div class="section-header">
+            <h2 class="h5 mb-0 fw-bold text-dark">
+              <i class="bi bi-filetype-py text-primary me-2"></i>3. Application Somme : Interface &amp; Code Python
+            </h2>
+            <span class="phase-pill purple">Phase 3 &bull; 25 min</span>
+          </div>
+          <div class="section-body">
+            <p class="small text-muted mb-3">
+              On demande de créer une application PyQt qui calcule et affiche la somme de deux entiers saisis dans des champs de texte appropriés. Les composants du formulaire sont accessibles en Python grâce à leur propriété <code>objectName</code> définie dans QtDesigner :
+            </p>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <div class="course-figure h-100">
+                  <img src="assets/img/seance07/interface_somme.png" alt="Interface Application Somme" class="img-fluid rounded">
+                  <div class="small text-muted mt-2">Interface graphique de l'application Somme</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="course-figure h-100">
+                  <img src="assets/img/seance07/composants_interface_somme.png" alt="Noms des composants de l'interface" class="img-fluid rounded">
+                  <div class="small text-muted mt-2">Correspondance des noms d'objets : <code>va</code>, <code>vb</code>, <code>btncalc</code>, <code>res</code></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Code complet somme.py -->
+            <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+              <h5 class="fw-bold text-dark mb-0">Script Python complet (<code>somme.py</code>)</h5>
+              <button type="button" class="btn btn-sm btn-outline-primary" @click="copyPythonCode">
+                <i class="bi bi-clipboard me-1"></i> {{ copyStatus }}
+              </button>
+            </div>
+            <p class="small text-muted mb-2">
+              Ce programme doit être enregistré dans le <strong>même dossier</strong> que le fichier d'interface <code>somme.ui</code>.
+            </p>
+
+            <pre class="rounded mb-4"><code class="language-python">from PyQt5.uic import loadUi
+from PyQt5.QtWidgets import QApplication
+
+def play():
+    chva = form.va.text()  # type str
+    chvb = form.vb.text()  # type str
+    if chvb != "" and chva != "" and chva.isdecimal() and chvb.isdecimal():
+        s = int(chva) + int(chvb)
+        form.res.setText(chva + " + " + chvb + " = " + str(s))
+    else:
+        form.res.setText("Donner a et b deux entiers !")
+
+app = QApplication([])
+form = loadUi("somme.ui")
+form.show()
+form.btncalc.clicked.connect(play)
+app.exec_()</code></pre>
+
+            <!-- Explication des étapes (Frise des 5 étapes) -->
+            <div class="card bg-light border-0 p-3 mb-4">
+              <h6 class="fw-bold text-primary mb-3"><i class="bi bi-list-ol me-1"></i>Les 5 étapes obligatoires d'un script PyQt5 :</h6>
+              <div class="row g-2 text-center small">
+                <div class="col-md">
+                  <div class="p-2 bg-white border rounded h-100">
+                    <span class="badge bg-primary rounded-pill mb-1">1</span>
+                    <div class="fw-bold">Imports</div>
+                    <code class="d-block mt-1">loadUi, QApplication</code>
+                  </div>
+                </div>
+                <div class="col-md">
+                  <div class="p-2 bg-white border rounded h-100">
+                    <span class="badge bg-primary rounded-pill mb-1">2</span>
+                    <div class="fw-bold">Application</div>
+                    <code class="d-block mt-1">app = QApplication([])</code>
+                  </div>
+                </div>
+                <div class="col-md">
+                  <div class="p-2 bg-white border rounded h-100">
+                    <span class="badge bg-primary rounded-pill mb-1">3</span>
+                    <div class="fw-bold">Interface</div>
+                    <code class="d-block mt-1">form = loadUi(...)<br>form.show()</code>
+                  </div>
+                </div>
+                <div class="col-md">
+                  <div class="p-2 bg-white border rounded h-100">
+                    <span class="badge bg-primary rounded-pill mb-1">4</span>
+                    <div class="fw-bold">Signal / Slot</div>
+                    <code class="d-block mt-1">clicked.connect(play)</code>
+                  </div>
+                </div>
+                <div class="col-md">
+                  <div class="p-2 bg-white border rounded h-100">
+                    <span class="badge bg-primary rounded-pill mb-1">5</span>
+                    <div class="fw-bold">Exécution</div>
+                    <code class="d-block mt-1">app.exec_()</code>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Les 4 pièges classiques en PyQt5 -->
+            <div class="alert alert-light border-start border-danger border-4 shadow-sm mb-0">
+              <h6 class="fw-bold text-danger mb-2"><i class="bi bi-exclamation-triangle-fill me-1"></i>Les 4 pièges classiques à éviter en PyQt5 :</h6>
+              <div class="table-responsive">
+                <table class="table table-sm table-bordered bg-white align-middle mb-0 small">
+                  <thead class="table-light">
+                    <tr>
+                      <th>❌ Erreur fréquente</th>
+                      <th>✅ Correction</th>
+                      <th>Pourquoi ?</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>form.btncalc.clicked.connect(play())</code></td>
+                      <td><code>form.btncalc.clicked.connect(play)</code></td>
+                      <td>Sans parenthèses : on passe la fonction, on ne l'exécute pas tout de suite.</td>
+                    </tr>
+                    <tr>
+                      <td><code>s = form.va.text() + form.vb.text()</code></td>
+                      <td><code>s = int(form.va.text()) + int(form.vb.text())</code></td>
+                      <td><code>.text()</code> retourne une <code>str</code> : sans <code>int()</code>, <code>"15" + "27"</code> donne <code>"1527"</code>.</td>
+                    </tr>
+                    <tr>
+                      <td><code>form.res.setText(s)</code></td>
+                      <td><code>form.res.setText(str(s))</code></td>
+                      <td><code>setText()</code> exige une chaîne de caractères (<code>str</code>).</td>
+                    </tr>
+                    <tr>
+                      <td><code>va</code> dans QtDesigner, <code>a</code> dans Python</td>
+                      <td>Utiliser exactement le même <code>objectName</code></td>
+                      <td>Une faute de casse ou de nom provoque une <code>AttributeError</code>.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================================
+           PHASE 4 : BILAN & AUTO-ÉVALUATION
+           ================================================================ -->
+      <div v-show="currentPhase === 4 || currentPhase === 'all'">
+        <section class="section-card">
+          <div class="section-header">
+            <h2 class="h5 mb-0 fw-bold text-dark">
+              <i class="bi bi-lightning-charge-fill text-warning me-2"></i>4. Bilan &amp; Auto-évaluation
+            </h2>
+            <span class="phase-pill orange">Phase 4 &bull; 10 min</span>
+          </div>
+          <div class="section-body">
+
+            <!-- Questions flash -->
+            <h5 class="fw-bold text-dark mb-3">Questions flash (Cliquer pour révéler)</h5>
+            <div class="row g-3 mb-4">
+              <div class="col-md-6" v-for="(fq, idx) in flashQuestions" :key="'fq-' + idx">
+                <div class="card h-100 border shadow-sm">
+                  <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                      <span class="badge bg-info text-dark mb-2">{{ fq.type }}</span>
+                      <p class="fw-semibold small mb-2">{{ fq.expr }}</p>
+                    </div>
+                    <div>
+                      <button class="btn btn-sm btn-outline-primary mb-2" @click="fq.isOpen = !fq.isOpen">
+                        {{ fq.isOpen ? 'Masquer' : 'Afficher la réponse' }}
+                      </button>
+                      <div v-if="fq.isOpen" class="p-2 bg-light rounded border small">
+                        <div class="text-dark mb-1">{{ fq.resAlgo }}</div>
+                        <pre class="m-0 bg-dark text-light p-2 rounded"><code>{{ fq.resPy }}</code></pre>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mini-atelier : Code à trous PyQt5 -->
+            <div class="card border-primary mb-4">
+              <div class="card-header bg-primary text-white fw-bold small">
+                <i class="bi bi-code-square me-1"></i> Mini-atelier : Compléter le script PyQt5 (Test de parité)
+              </div>
+              <div class="card-body">
+                <p class="small text-muted mb-2">
+                  Compléter le script ci-dessous pour une interface <code>parite.ui</code> contenant un champ <code>entree</code>, un bouton <code>btntest</code> et une étiquette <code>resultat</code> :
+                </p>
+                <div class="bg-dark text-light p-3 rounded font-monospace small mb-3" style="line-height: 1.9;">
+                  <div>from PyQt5.uic import loadUi</div>
+                  <div>from PyQt5.QtWidgets import QApplication</div>
+                  <div class="mt-2">def tester():</div>
+                  <div>&nbsp;&nbsp;&nbsp;&nbsp;ch = form.entree.<select class="form-select form-select-sm d-inline-block w-auto" v-model="blankAnswers.b1" :class="blankChecked ? (blankAnswers.b1 === 'text()' ? 'is-valid' : 'is-invalid') : ''"><option value="">-- ? --</option><option value="text()">text()</option><option value="setText()">setText()</option><option value="read()">read()</option></select></div>
+                  <div>&nbsp;&nbsp;&nbsp;&nbsp;if ch.isdecimal():</div>
+                  <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if int(ch) % 2 == 0:</div>
+                  <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;msg = "Pair"</div>
+                  <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;else:</div>
+                  <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;msg = "Impair"</div>
+                  <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;form.resultat.<select class="form-select form-select-sm d-inline-block w-auto" v-model="blankAnswers.b2" :class="blankChecked ? (blankAnswers.b2 === 'setText' ? 'is-valid' : 'is-invalid') : ''"><option value="">-- ? --</option><option value="text">text</option><option value="setText">setText</option><option value="print">print</option></select>(msg)</div>
+                  <div class="mt-2">app = QApplication([])</div>
+                  <div>form = <select class="form-select form-select-sm d-inline-block w-auto" v-model="blankAnswers.b3" :class="blankChecked ? (blankAnswers.b3 === 'loadUi' ? 'is-valid' : 'is-invalid') : ''"><option value="">-- ? --</option><option value="loadUi">loadUi</option><option value="openUi">openUi</option><option value="showUi">showUi</option></select>("parite.ui")</div>
+                  <div>form.show()</div>
+                  <div>form.btntest.<select class="form-select form-select-sm d-inline-block w-auto" v-model="blankAnswers.b4" :class="blankChecked ? (blankAnswers.b4 === 'clicked.connect' ? 'is-valid' : 'is-invalid') : ''"><option value="">-- ? --</option><option value="clicked.connect">clicked.connect</option><option value="connect.clicked">connect.clicked</option><option value="onClick">onClick</option></select>(tester)</div>
+                  <div>app.exec_()</div>
+                </div>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <button type="button" class="btn btn-primary btn-sm" @click="checkBlankScript" :disabled="blankChecked">
+                    ✅ Vérifier le script
+                  </button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm" @click="resetBlankScript">
+                    🔄 Réinitialiser
+                  </button>
+                  <span v-if="blankChecked" class="badge fs-6" :class="blankScore === 4 ? 'bg-success' : 'bg-danger'">
+                    {{ blankScore }} / 4
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quiz interactif -->
+            <h5 class="fw-bold text-dark mb-3">Quiz de validation ({{ quizQuestions.length }} questions)</h5>
+            <div v-for="(q, qIdx) in quizQuestions" :key="'q-' + qIdx" class="card border mb-3">
+              <div class="card-body">
+                <p class="fw-bold small mb-2">{{ qIdx + 1 }}. {{ q.question }}</p>
+                <div class="d-flex flex-column gap-2">
+                  <button v-for="(opt, oIdx) in q.options" :key="'opt-' + qIdx + '-' + oIdx"
+                    type="button"
+                    class="btn btn-sm text-start d-flex justify-content-between align-items-center"
+                    :class="{
+                      'btn-outline-secondary': !quizChecked && quizAnswers[qIdx] !== oIdx,
+                      'btn-primary': !quizChecked && quizAnswers[qIdx] === oIdx,
+                      'btn-success': quizChecked && oIdx === q.correct,
+                      'btn-danger': quizChecked && quizAnswers[qIdx] === oIdx && oIdx !== q.correct,
+                      'btn-outline-secondary opacity-75': quizChecked && oIdx !== q.correct && quizAnswers[qIdx] !== oIdx
+                    }"
+                    @click="selectQuizOption(qIdx, oIdx)">
+                    <span>{{ opt }}</span>
+                    <i v-if="quizChecked && oIdx === q.correct" class="bi bi-check-circle-fill"></i>
+                    <i v-if="quizChecked && quizAnswers[qIdx] === oIdx && oIdx !== q.correct" class="bi bi-x-circle-fill"></i>
+                  </button>
+                </div>
+                <div v-if="quizChecked" class="alert alert-info py-1 px-2 mt-2 mb-0 small">
+                  <strong>Explication :</strong> {{ q.explanation }}
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-2 mb-4 flex-wrap">
+              <button class="btn btn-primary btn-sm" @click="checkQuiz" :disabled="quizChecked">
+                <i class="bi bi-check2-all me-1"></i> Vérifier le Quiz
+              </button>
+              <button class="btn btn-outline-secondary btn-sm" @click="resetQuiz">
+                <i class="bi bi-arrow-counterclockwise me-1"></i> Réinitialiser
+              </button>
+              <span v-if="quizChecked" class="badge fs-6" :class="quizScore >= 6 ? 'bg-success' : 'bg-warning text-dark'">
+                Score : {{ quizScore }} / {{ quizQuestions.length }}
+              </span>
+            </div>
+
+            <!-- CARTE DE FIN -->
+            <div class="p-3 bg-success bg-opacity-10 border border-success rounded mt-4 text-center">
+              <h6 class="fw-bold text-success mb-1"><i class="bi bi-check-circle-fill me-1"></i>Séance 7 terminée !</h6>
+              <p class="text-muted small mb-2">La création d'interfaces graphiques avec QtDesigner et PyQt5 est maîtrisée.</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-outline-secondary btn-sm" @click="setPhase(1)">
+                  <i class="bi bi-arrow-repeat me-1"></i> Recommencer
+                </button>
+                <a href="serie10.html" class="btn btn-success btn-sm">
+                  <i class="bi bi-journal-check me-1"></i> Passer à la Série N°10 (5 sujets Bac 2026)
+                </a>
+                <a href="index.html" class="btn btn-outline-primary btn-sm">
+                  <i class="bi bi-house-door me-1"></i> Retour à l'accueil
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </section>
+      </div>
+
+      <!-- FOOTER DE NAVIGATION PERSISTANT -->
+      <div class="d-flex justify-content-between align-items-center p-3 bg-white border rounded shadow-sm mt-4"
+        v-if="currentPhase !== 'all'">
+        <button class="btn btn-outline-secondary btn-sm" :disabled="currentPhase === 1" @click="prevPhase">
+          <i class="bi bi-arrow-left me-1"></i> Précédent
+        </button>
+
+        <div class="text-center">
+          <span class="badge bg-primary me-2">Étape {{ currentPhase }} / {{ phases.length }}</span>
+          <span class="fw-bold text-dark small">{{ phases[currentPhase - 1].shortTitle }}</span>
+        </div>
+
+        <button class="btn btn-primary-custom btn-sm" v-if="currentPhase < phases.length" @click="nextPhase">
+          Suivant <i class="bi bi-arrow-right ms-1"></i>
+        </button>
+        <button class="btn btn-success btn-sm" v-else @click="setPhase(1)">
+          <i class="bi bi-arrow-repeat me-1"></i> Recommencer
+        </button>
+      </div>
+
+    </main>
+
+    <!-- FOOTER SANS LIENS -->
+    <footer class="footer-custom">
+      <div class="container text-center">
+        <div class="mb-0">
+          <span class="fw-bold text-white">Informatique 4<sup>e</sup> SC</span>
+          <span class="mx-2 text-white-50">|</span>
+          <span class="text-light">Bac 2026</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- SCRIPTS LOCAUX -->
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/vue.global.prod.js"></script>
+  <script src="assets/js/highlight.min.js"></script>
+  <script src="assets/js/python.min.js"></script>
+  <script src="assets/js/algo-highlight.js"></script>
+
+  <!-- APPLICATION VUE 3 -->
+  <script src="assets/apps/seance07.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Série N°9 : Devoir de Synthèse N°1 - Informatique 4SC (Bac 2026)</title>
+
+  <!-- Métadonnées SEO & Description -->
+  <meta name="description"
+    content="Série d'exercices N°9 (Sujet de Révision pour le Devoir de Synthèse) d'Informatique pour 4ème Année Scientifique (Bac 2026) : Rôles de fonctions, degré de ressemblance, décalage et tri multi-critères sur tableaux parallèles.">
+
+  <!-- Dépendances locales -->
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/atom-one-dark.min.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
+  <link rel="stylesheet" href="assets/css/katex.min.css">
+  <link rel="stylesheet" href="assets/css/serie07.css?v=3">
+</head>
+
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="modern-header d-print-none sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+      <div class="container-fluid px-md-4">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <i class="bi bi-cpu-fill text-primary"></i>
+          <span>Informatique 4<sup>e</sup> SC</span>
+          <span class="brand-badge">Bac 2026</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#aside_navbar"
+          aria-controls="aside_navbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="aside_navbar">
+          <!-- Le menu déroulant des exercices est généré automatiquement par pages.js -->
+        </div>
+        <div class="d-flex align-items-center gap-2 ms-auto mt-2 mt-lg-0">
+          <a href="serie08.html" class="btn btn-outline-info btn-sm rounded-pill px-3 py-1">
+            <i class="bi bi-arrow-left me-1"></i> Série 8
+          </a>
+          <button id="theme-toggle-btn" class="btn btn-outline-secondary btn-sm rounded-pill px-3 py-1" type="button">
+            🌙 <span class="d-none d-sm-inline ms-1">Mode Sombre</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section text-center d-print-none py-4 mb-3">
+    <div class="container">
+      <div class="d-flex justify-content-center flex-wrap gap-2 mb-2">
+        <span class="badge bg-primary px-3 py-1"><i class="bi bi-journal-text me-1"></i>Devoir de Synthèse N°1</span>
+        <span class="badge bg-secondary px-2 py-1">4<sup>e</sup> Scientifiques</span>
+        <span class="badge bg-info text-dark px-2 py-1"><i class="bi bi-clock me-1"></i>Durée conseillée : 1h30</span>
+      </div>
+      <h1 class="hero-title display-6 fw-bold mb-2">Série N°9 : Devoir de Synthèse N°1</h1>
+      <p class="text-muted mb-0">Rôles de fonctions, détection et correction d'erreurs, contrôle de saisie, suppression par décalage et tri à deux critères.</p>
+    </div>
+  </section>
+
+  <!-- Contenu principal -->
+  <main class="container my-4">
+    <article>
+      <h2 class="border-bottom pb-2 mb-4">Série N°9 : Devoir de Synthèse N°1</h2>
+
+      <!-- ========================================================
+           EXERCICE 1 : ROLES DES FONCTIONS (15 MIN)
+           ======================================================== -->
+      <section class="mb-5 exercise-section" data-ex-id="ex1" id="exercice-1">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h4 text-primary m-0">Exercice 1 : Rôles des fonctions (15 min)</h3>
+          <span class="badge badge-difficulty-easy rounded-pill px-3 py-2">🟢 Facile</span>
+        </div>
+
+        <!-- Méthode & Rappel -->
+        <div class="alert alert-light border-start border-primary border-4 shadow-sm my-3 d-print-none">
+          <div class="d-flex align-items-center gap-2 fw-bold text-primary mb-1">
+            💡 <span>Méthode : Comment trouver le rôle d'une fonction ?</span>
+          </div>
+          <ul class="mb-0 small text-muted ps-3">
+            <li>Exécutez l'algorithme <strong>pas à pas</strong> sur les deux appels proposés en notant l'évolution des variables.</li>
+            <li>Rappel chaînes : <code>Long(ch)</code> donne la longueur, <code>Pos(c, ch)</code> retourne l'indice de <code>c</code> dans <code>ch</code> (ou <code>-1</code> s'il est absent), et <code>Sous_chaine(ch, d, f)</code> extrait les caractères de l'indice <code>d</code> à <code>f - 1</code>.</li>
+            <li>Rappel entiers : <code>div</code> donne le quotient entier et <code>mod</code> le reste de la division euclidienne.</li>
+          </ul>
+        </div>
+
+        <p class="fw-bold text-secondary mb-3">
+          Donner le résultat de chaque appel, ainsi que le rôle, pour chacune des fonctions ci-dessous :
+        </p>
+
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle">
+            <thead class="table-light text-center">
+              <tr>
+                <th style="width: 52%;">Algorithme</th>
+                <th style="width: 48%;">Appels &amp; Rôle</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- F1 -->
+              <tr>
+                <td>
+                  <pre class="m-0"><code class="language-algorithm">Fonction F1(A, B : Entier) : Entier
+Début
+  i ← A
+  Tant que (A mod i ≠ 0) Ou (B mod i ≠ 0) Faire
+    i ← i - 1
+  Fin Tant que
+  Retourner i
+Fin</code></pre>
+                  <div class="small text-muted mt-2">
+                    <strong>N.B :</strong> <code>A</code> et <code>B</code> sont deux entiers tels que $1 &lt; A &lt; B$.
+                  </div>
+                  <details class="mt-2 d-print-none">
+                    <summary class="small text-primary" style="cursor: pointer;">📝 Brouillon de trace</summary>
+                    <textarea class="form-control form-control-sm font-monospace mt-1" rows="2" placeholder="Ex : i = 10 -> 9 -> ..."></textarea>
+                  </details>
+                </td>
+                <td>
+                  <div class="d-flex flex-column gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                      <code class="text-nowrap">F1(10, 15) =</code>
+                      <select class="trace-select form-select form-select-sm w-auto" data-answer="5" aria-label="F1(10, 15)">
+                        <option value="">-- Choisir --</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="5">5</option>
+                        <option value="10">10</option>
+                        <option value="15">15</option>
+                      </select>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <code class="text-nowrap">F1(8, 13) =</code>
+                      <select class="trace-select form-select form-select-sm w-auto" data-answer="1" aria-label="F1(8, 13)">
+                        <option value="">-- Choisir --</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="4">4</option>
+                        <option value="8">8</option>
+                        <option value="13">13</option>
+                      </select>
+                    </div>
+                    <div class="mt-1">
+                      <label class="form-label small fw-bold mb-1">Rôle de la fonction F1 :</label>
+                      <div class="trace-radio-group d-flex flex-column gap-1 small p-2 rounded" data-answer="pgcd">
+                        <label class="form-check-label"><input class="trace-radio form-check-input me-1" type="radio" name="f1_role" value="ppcm"> Retourne le plus petit multiple commun (PPCM) de <code>A</code> et <code>B</code></label>
+                        <label class="form-check-label"><input class="trace-radio form-check-input me-1" type="radio" name="f1_role" value="pgcd"> Retourne le plus grand diviseur commun (PGCD) de <code>A</code> et <code>B</code></label>
+                        <label class="form-check-label"><input class="trace-radio form-check-input me-1" type="radio" name="f1_role" value="ppdc"> Retourne le plus petit diviseur commun supérieur à 1 de <code>A</code> et <code>B</code></label>
+                        <label class="form-check-label"><input class="trace-radio form-check-input me-1" type="radio" name="f1_role" value="premiers"> Vérifie si <code>A</code> et <code>B</code> sont premiers entre eux</label>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- F2 -->
+              <tr>
+                <td>
+                  <pre class="m-0"><code class="language-algorithm">Fonction F2(CH : Chaîne) : Booléen
+Début
+  Répéter
+    C ← CH[0]
+    CH ← Sous_chaine(CH, 1, Long(CH))
+  Jusqu'à (Pos(C, CH) ≠ -1) ou (Long(CH) = 1)
+  Retourner Pos(C, CH) = -1
+Fin</code></pre>
+                  <div class="small text-muted mt-2">
+                    <strong>N.B :</strong> la longueur de <code>CH</code> est supérieure à 1.
+                  </div>
+                  <details class="mt-2 d-print-none">
+                    <summary class="small text-primary" style="cursor: pointer;">📝 Brouillon de trace</summary>
+                    <textarea class="form-control form-control-sm font-monospace mt-1" rows="2" placeholder="Ex : C = 'b', CH = 'onjour'..."></textarea>
+                  </details>
+                </td>
+                <td>
+                  <div class="d-flex flex-column gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                      <code class="text-nowrap">F2("bonjour") =</code>
+                      <select class="trace-select form-select form-select-sm w-auto" data-answer="Faux" aria-label="F2(bonjour)">
+                        <option value="">-- Choisir --</option>
+                        <option value="Vrai">Vrai</option>
+                        <option value="Faux">Faux</option>
+                      </select>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <code class="text-nowrap">F2("Sujets") =</code>
+                      <select class="trace-select form-select form-select-sm w-auto" data-answer="Vrai" aria-label="F2(Sujets)">
+                        <option value="">-- Choisir --</option>
+                        <option value="Vrai">Vrai</option>
+                        <option value="Faux">Faux</option>
+                      </select>
+                    </div>
+                    <div class="mt-1">
+                      <label class="form-label small fw-bold mb-1">Rôle de la fonction F2 :</label>
+                      <div class="trace-radio-group d-flex flex-column gap-1 small p-2 rounded" data-answer="distincts">
+                        <label class="form-check-label"><input class="trace-radio form-check-input me-1" type="radio" name="f2_role" value="palindrome"> Vérifie si la chaîne <code>CH</code> est un palindrome</label>
+                        <label class="form-check-label"><input class="trace-radio form-check-input me-1" type="radio" name="f2_role" value="distincts"> Vérifie si tous les caractères de <code>CH</code> sont distincts (sans répétition)</label>
+                        <label class="form-check-label"><input class="trace-radio form-check-input me-1" type="radio" name="f2_role" value="doublon"> Vérifie si <code>CH</code> contient au moins deux caractères identiques</label>
+                        <label class="form-check-label"><input class="trace-radio form-check-input me-1" type="radio" name="f2_role" value="triee"> Vérifie si <code>CH</code> est triée par ordre alphabétique</label>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- F3 -->
+              <tr>
+                <td>
+                  <pre class="m-0"><code class="language-algorithm">Fonction F3(CH : Chaîne) : Booléen
+Début
+  i ← Long(CH) - 1
+  Tant que i &gt; 0 ET ("a" ≤ CH[i] ≤ "z") Faire
+    i ← i - 1
+  Fin Tant que
+  Retourner (i = 0) Et ("A" ≤ CH[i] ≤ "Z")
+Fin</code></pre>
+                  <div class="small text-muted mt-2">
+                    <strong>N.B :</strong> <code>CH</code> est une chaîne non vide.
+                  </div>
+                  <details class="mt-2 d-print-none">
+                    <summary class="small text-primary" style="cursor: pointer;">📝 Brouillon de trace</summary>
+                    <textarea class="form-control form-control-sm font-monospace mt-1" rows="2" placeholder="Ex : i = 4 -> 3 -> ..."></textarea>
+                  </details>
+                </td>
+                <td>
+                  <div class="d-flex flex-column gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                      <code class="text-nowrap">F3("BacTp") =</code>
+                      <select class="trace-select form-select form-select-sm w-auto" data-answer="Faux" aria-label="F3(BacTp)">
+                        <option value="">-- Choisir --</option>
+                        <option value="Vrai">Vrai</option>
+                        <option value="Faux">Faux</option>
+                      </select>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <code class="text-nowrap">F3("Devoir") =</code>
+                      <select class="trace-select form-select form-select-sm w-auto" data-answer="Vrai" aria-label="F3(Devoir)">
+                        <option value="">-- Choisir --</option>
+                        <option value="Vrai">Vrai</option>
+                        <option value="Faux">Faux</option>
+                      </select>
+                    </div>
+                    <div class="mt-1">
+                      <label class="form-label small fw-bold mb-1">Rôle de la fonction F3 :</label>
+                      <div class="trace-radio-group d-flex flex-column gap-1 small p-2 rounded" data-answer="maj_min">
+                        <label class="form-check-label"><input class="trace-radio form-check-input me-1" type="radio" name="f3_role" value="min"> Vérifie si <code>CH</code> est composée uniquement de lettres minuscules</label>
+                        <label class="form-check-label"><input class="trace-radio form-check-input me-1" type="radio" name="f3_role" value="maj_min"> Vérifie si <code>CH</code> commence par une majuscule suivie uniquement de minuscules</label>
+                        <label class="form-check-label"><input class="trace-radio form-check-input me-1" type="radio" name="f3_role" value="mixte"> Vérifie si <code>CH</code> contient au moins une majuscule et une minuscule</label>
+                        <label class="form-check-label"><input class="trace-radio form-check-input me-1" type="radio" name="f3_role" value="maj"> Vérifie si <code>CH</code> est entièrement en majuscules</label>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- F4 -->
+              <tr>
+                <td>
+                  <pre class="m-0"><code class="language-algorithm">Fonction F4(X : Entier) : Booléen
+Début
+  B ← Vrai
+  Tant que X ≠ 0 ET B Faire
+    Si X mod 2 = 0 Alors
+      X ← X div 10
+    Sinon
+      B ← Faux
+    Fin Si
+  Fin Tant que
+  Retourner B
+Fin</code></pre>
+                  <details class="mt-2 d-print-none">
+                    <summary class="small text-primary" style="cursor: pointer;">📝 Brouillon de trace</summary>
+                    <textarea class="form-control form-control-sm font-monospace mt-1" rows="2" placeholder="Ex : X = 2016, X mod 2 = 0 -> X = 201..."></textarea>
+                  </details>
+                </td>
+                <td>
+                  <div class="d-flex flex-column gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                      <code class="text-nowrap">F4(2016) =</code>
+                      <select class="trace-select form-select form-select-sm w-auto" data-answer="Faux" aria-label="F4(2016)">
+                        <option value="">-- Choisir --</option>
+                        <option value="Vrai">Vrai</option>
+                        <option value="Faux">Faux</option>
+                      </select>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <code class="text-nowrap">F4(8024) =</code>
+                      <select class="trace-select form-select form-select-sm w-auto" data-answer="Vrai" aria-label="F4(8024)">
+                        <option value="">-- Choisir --</option>
+                        <option value="Vrai">Vrai</option>
+                        <option value="Faux">Faux</option>
+                      </select>
+                    </div>
+                    <div class="mt-1">
+                      <label class="form-label small fw-bold mb-1">Rôle de la fonction F4 :</label>
+                      <div class="trace-radio-group d-flex flex-column gap-1 small p-2 rounded" data-answer="tous_pairs">
+                        <label class="form-check-label"><input class="trace-radio form-check-input me-1" type="radio" name="f4_role" value="pair"> Vérifie si <code>X</code> est un entier pair</label>
+                        <label class="form-check-label"><input class="trace-radio form-check-input me-1" type="radio" name="f4_role" value="tous_pairs"> Vérifie si tous les chiffres de <code>X</code> sont pairs</label>
+                        <label class="form-check-label"><input class="trace-radio form-check-input me-1" type="radio" name="f4_role" value="somme_paire"> Vérifie si la somme des chiffres de <code>X</code> est paire</label>
+                        <label class="form-check-label"><input class="trace-radio form-check-input me-1" type="radio" name="f4_role" value="au_moins_un"> Vérifie si <code>X</code> contient au moins un chiffre pair</label>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           EXERCICE 2 : DEGRÉ DE RESSEMBLANCE (25 MIN)
+           ======================================================== -->
+      <section class="mb-5 exercise-section" data-ex-id="ex2" id="exercice-2">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h4 text-primary m-0">Exercice 2 : Degré de Ressemblance (25 min)</h3>
+          <span class="badge badge-difficulty-medium rounded-pill px-3 py-2">🟡 Moyen</span>
+        </div>
+
+        <!-- Checklist des pièges classiques -->
+        <div class="alert alert-light border-start border-warning border-4 shadow-sm my-3 d-print-none">
+          <div class="d-flex align-items-center gap-2 fw-bold text-dark mb-1">
+            🔍 <span>Réflexes de relecture d'un algorithme</span>
+          </div>
+          <ul class="mb-0 small text-muted ps-3">
+            <li><strong>En-tête &amp; Paramètres :</strong> Une <code>Procédure</code> qui calcule un résultat doit passer ce paramètre par adresse (<code>@</code>) et ne contient jamais <code>Retourner</code>.</li>
+            <li><strong>Indices de chaîne :</strong> En base 0, les indices valides vont de <code>0</code> à <code>Long(mot) - 1</code>.</li>
+            <li><strong>Division :</strong> Un pourcentage réel nécessite l'opérateur <code>/</code> (et non <code>DIV</code>).</li>
+          </ul>
+        </div>
+
+        <p>
+          On se propose de calculer le <strong>Degré de Ressemblance</strong> <code>DR</code> entre deux mots de même longueur par la formule suivante :
+        </p>
+
+        <div class="text-center my-3 fs-5">
+          $$DR = \frac{NB_{\text{car}} \times 100}{Long_{\text{mot}}}$$
+        </div>
+
+        <ul class="small text-muted mb-3">
+          <li>$NB_{\text{car}}$ = Nombre de caractères en commun bien placés.</li>
+          <li>$Long_{\text{mot}}$ = Longueur du mot.</li>
+          <li><strong>N.B :</strong> Un caractère est dit bien placé lorsqu'il occupe la même position dans les deux mots.</li>
+        </ul>
+
+        <!-- Illustration -->
+        <div class="card bg-light border-0 shadow-sm p-3 mb-4">
+          <h6 class="fw-bold text-primary text-center mb-3">Comparer les mots, position par position</h6>
+          <div class="table-responsive">
+            <table class="table table-bordered table-sm text-center align-middle bg-white mx-auto" style="max-width: 460px;">
+              <thead>
+                <tr class="table-light small text-muted">
+                  <th>Indice</th>
+                  <th>0</th>
+                  <th>1</th>
+                  <th>2</th>
+                  <th>3</th>
+                  <th>4</th>
+                  <th>5</th>
+                  <th>6</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th class="table-primary">EXEMPLE</th>
+                  <td class="fw-bold text-success">E</td>
+                  <td class="fw-bold text-success">X</td>
+                  <td>E</td>
+                  <td class="fw-bold text-success">M</td>
+                  <td>P</td>
+                  <td>L</td>
+                  <td>E</td>
+                </tr>
+                <tr>
+                  <th class="table-warning">EXAMENS</th>
+                  <td class="fw-bold text-success">E</td>
+                  <td class="fw-bold text-success">X</td>
+                  <td>A</td>
+                  <td class="fw-bold text-success">M</td>
+                  <td>E</td>
+                  <td>N</td>
+                  <td>S</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="text-center small mt-2">
+            <span class="badge bg-success me-2">$NB_{\text{car}} = 3$</span>
+            <span class="badge bg-secondary me-2">$Long_{\text{mot}} = 7$</span>
+            <span class="badge bg-primary">$DR = \frac{3 \times 100}{7} \approx 42{,}86\%$</span>
+          </div>
+
+          <!-- Mini-simulateur interactif DR -->
+          <div class="mt-3 pt-3 border-top d-print-none">
+            <div class="fw-bold small text-dark mb-2">🧪 Simulateur interactif : Tester vos propres mots</div>
+            <div class="row g-2 align-items-center mb-2">
+              <div class="col-sm-5">
+                <input type="text" id="dr-mot1" class="form-control form-control-sm text-uppercase" value="NUAGE" placeholder="Mot 1">
+              </div>
+              <div class="col-sm-5">
+                <input type="text" id="dr-mot2" class="form-control form-control-sm text-uppercase" value="NICHE" placeholder="Mot 2">
+              </div>
+              <div class="col-sm-2 d-grid">
+                <button type="button" id="dr-calc-btn" class="btn btn-outline-primary btn-sm">Comparer</button>
+              </div>
+            </div>
+            <div id="dr-sim-output" class="small"></div>
+          </div>
+        </div>
+
+        <!-- Exemples -->
+        <h6 class="fw-bold text-dark mb-2">Exemples :</h6>
+        <div class="table-responsive mb-4">
+          <table class="table table-bordered table-sm text-center align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Mot1</th>
+                <th>Mot2</th>
+                <th>Degré de ressemblance (DR)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>"EXEMPLE"</code></td>
+                <td><code>"EXAMENS"</code></td>
+                <td>$DR = 3 / 7 \times 100 = 42.85$</td>
+              </tr>
+              <tr>
+                <td><code>"CHIEN"</code></td>
+                <td><code>"NICHE"</code></td>
+                <td>$DR = 0 / 5 \times 100 = 00.00$</td>
+              </tr>
+              <tr>
+                <td><code>"NUAGE"</code></td>
+                <td><code>"NICHE"</code></td>
+                <td>$DR = 2 / 5 \times 100 = 40.00$</td>
+              </tr>
+              <tr>
+                <td><code>"TRAITEMENTS"</code></td>
+                <td><code>"INFORMATION"</code></td>
+                <td>$DR = 0 / 11 \times 100 = 00.00$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="mb-3">
+          Le professeur a demandé aux élèves d'écrire l'algorithme d'une procédure <code>DEGRE</code> qui permet de calculer le degré de ressemblance entre deux mots donnés.
+        </p>
+
+        <!-- Question 1 -->
+        <h5 class="fw-bold text-dark mb-3">
+          1. Pour chacune des propositions suivantes, répondre par <strong>Vrai</strong> si la proposition est correcte ou <strong>Faux</strong> dans le cas contraire tout en corrigeant les lignes contenant des erreurs.
+        </h5>
+
+        <!-- Onglets Yassine / Nizar / Ikram -->
+        <ul class="nav nav-pills mb-3 d-print-none" id="ex2-tabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-yassine" data-bs-toggle="pill" data-bs-target="#pane-yassine" type="button" role="tab">
+              Élève 1 : Yassine <span class="badge bg-secondary ms-1 tab-status" data-status-for="yassine">•</span>
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-nizar" data-bs-toggle="pill" data-bs-target="#pane-nizar" type="button" role="tab">
+              Élève 2 : Nizar <span class="badge bg-secondary ms-1 tab-status" data-status-for="nizar">•</span>
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-ikram" data-bs-toggle="pill" data-bs-target="#pane-ikram" type="button" role="tab">
+              Élève 3 : Ikram <span class="badge bg-secondary ms-1 tab-status" data-status-for="ikram">•</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content mb-4" id="ex2-tabs-content">
+          <!-- Yassine -->
+          <div class="tab-pane fade show active d-print-block ex2-block" id="pane-yassine" data-block="yassine" role="tabpanel">
+          <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
+            <span class="fw-bold">La proposition de Yassine est-elle correcte ?</span>
+            <select class="ex2-select form-select form-select-sm w-auto" data-answer="Faux" aria-label="Proposition de Yassine">
+              <option value="">-- Choisir --</option>
+              <option value="Vrai">Vrai</option>
+              <option value="Faux">Faux</option>
+            </select>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+              <thead class="table-light text-center">
+                <tr>
+                  <th style="width: 50%;">Proposition</th>
+                  <th style="width: 50%;">Propositions d'erreurs &amp; Correction</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <pre class="m-0"><code class="language-algorithm">Procédure DEGRE(mot1, mot2 : Chaîne,
+                DR : Réel)
+Début
+  NCC ← -1
+  Pour i de 0 à Long(mot1) Faire
+    Si mot1[i] = mot2[i] Alors
+      NCC ← NCC + 1
+    Fin Si
+  Fin Pour
+  DR ← (NCC DIV Long(mot1)) * 100
+Fin</code></pre>
+                  </td>
+                  <td>
+                    <div class="d-flex flex-column gap-1 small mb-2">
+                      <span class="fw-bold text-muted">Cocher les erreurs présentes :</span>
+                      <label class="form-check-label"><input class="ex2-check form-check-input me-1" type="checkbox" data-correct="true"> <code>DR</code> doit être passé par adresse (<code>@DR : Réel</code>)</label>
+                      <label class="form-check-label"><input class="ex2-check form-check-input me-1" type="checkbox" data-correct="true"> <code>NCC</code> doit être initialisé à <code>0</code> au lieu de <code>-1</code></label>
+                      <label class="form-check-label"><input class="ex2-check form-check-input me-1" type="checkbox" data-correct="true"> La borne supérieure doit être <code>Long(mot1) - 1</code></label>
+                      <label class="form-check-label"><input class="ex2-check form-check-input me-1" type="checkbox" data-correct="true"> Utiliser la division réelle <code>/</code> au lieu de <code>DIV</code></label>
+                      <label class="form-check-label"><input class="ex2-check form-check-input me-1" type="checkbox" data-correct="false"> La condition <code>mot1[i] = mot2[i]</code> est inversée</label>
+                    </div>
+                    <textarea class="form-control form-control-sm font-monospace mb-2" rows="4" placeholder="Écrire les lignes corrigées ici..."></textarea>
+                    <div class="d-flex align-items-center gap-2 d-print-none">
+                      <button type="button" class="btn btn-primary btn-sm ex2-verify-btn">✅ Vérifier Yassine</button>
+                      <span class="ex2-feedback small fw-bold"></span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+          <!-- Nizar -->
+          <div class="tab-pane fade d-print-block ex2-block" id="pane-nizar" data-block="nizar" role="tabpanel">
+          <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
+            <span class="fw-bold">La proposition de Nizar est-elle correcte ?</span>
+            <select class="ex2-select form-select form-select-sm w-auto" data-answer="Faux" aria-label="Proposition de Nizar">
+              <option value="">-- Choisir --</option>
+              <option value="Vrai">Vrai</option>
+              <option value="Faux">Faux</option>
+            </select>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+              <thead class="table-light text-center">
+                <tr>
+                  <th style="width: 50%;">Proposition</th>
+                  <th style="width: 50%;">Propositions d'erreurs &amp; Correction</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <pre class="m-0"><code class="language-algorithm">Procédure DEGRE(mot1, mot2 : Chaîne,
+                @DR : Entier)
+Début
+  NCC ← Long(mot1) ; i ← 0
+  Répéter
+    i ← i + 1
+    Si mot1[i] = mot2[i] Alors
+      NCC ← NCC - 1
+    Fin Si
+  Jusqu'à (i = Long(mot1))
+  DR ← (NCC / Long(mot1)) * 100
+Fin</code></pre>
+                  </td>
+                  <td>
+                    <div class="d-flex flex-column gap-1 small mb-2">
+                      <span class="fw-bold text-muted">Cocher les erreurs présentes :</span>
+                      <label class="form-check-label"><input class="ex2-check form-check-input me-1" type="checkbox" data-correct="true"> <code>@DR</code> doit être de type <code>Réel</code> (pas <code>Entier</code>)</label>
+                      <label class="form-check-label"><input class="ex2-check form-check-input me-1" type="checkbox" data-correct="true"> La condition doit être <code>mot1[i] ≠ mot2[i]</code> (on décrémente <code>NCC</code> pour chaque caractère différent)</label>
+                      <label class="form-check-label"><input class="ex2-check form-check-input me-1" type="checkbox" data-correct="true"> <code>i ← i + 1</code> est placé avant le test (saute l'indice <code>0</code> et dépasse la taille)</label>
+                      <label class="form-check-label"><input class="ex2-check form-check-input me-1" type="checkbox" data-correct="false"> La condition d'arrêt doit être <code>i = Long(mot1) - 1</code></label>
+                      <label class="form-check-label"><input class="ex2-check form-check-input me-1" type="checkbox" data-correct="false"> La formule de <code>DR</code> ne doit pas multiplier par <code>100</code></label>
+                    </div>
+                    <textarea class="form-control form-control-sm font-monospace mb-2" rows="4" placeholder="Écrire les lignes corrigées ici..."></textarea>
+                    <div class="d-flex align-items-center gap-2 d-print-none">
+                      <button type="button" class="btn btn-primary btn-sm ex2-verify-btn">✅ Vérifier Nizar</button>
+                      <span class="ex2-feedback small fw-bold"></span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+          <!-- Ikram -->
+          <div class="tab-pane fade d-print-block ex2-block" id="pane-ikram" data-block="ikram" role="tabpanel">
+          <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
+            <span class="fw-bold">La proposition d'Ikram est-elle correcte ?</span>
+            <select class="ex2-select form-select form-select-sm w-auto" data-answer="Faux" aria-label="Proposition d'Ikram">
+              <option value="">-- Choisir --</option>
+              <option value="Vrai">Vrai</option>
+              <option value="Faux">Faux</option>
+            </select>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+              <thead class="table-light text-center">
+                <tr>
+                  <th style="width: 50%;">Proposition</th>
+                  <th style="width: 50%;">Propositions d'erreurs &amp; Correction</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <pre class="m-0"><code class="language-algorithm">Procédure DEGRE(mot1, mot2 : Chaîne,
+                @DR : Réel)
+Début
+  NCC ← 0
+  i ← -1
+  Tant que (i &lt; Long(mot1)) Faire
+    Si mot1[i] = mot1[i] Alors
+      NCC ← NCC + 1
+    Fin Si
+    i ← NCC + 1
+  Fin Tant que
+  Retourner (NCC / Long(mot1)) * 100
+Fin</code></pre>
+                  </td>
+                  <td>
+                    <div class="d-flex flex-column gap-1 small mb-2">
+                      <span class="fw-bold text-muted">Cocher les erreurs présentes :</span>
+                      <label class="form-check-label"><input class="ex2-check form-check-input me-1" type="checkbox" data-correct="true"> <code>i</code> doit être initialisé à <code>0</code> au lieu de <code>-1</code></label>
+                      <label class="form-check-label"><input class="ex2-check form-check-input me-1" type="checkbox" data-correct="true"> Le test doit comparer <code>mot1[i] = mot2[i]</code> (et non <code>mot1[i] = mot1[i]</code>)</label>
+                      <label class="form-check-label"><input class="ex2-check form-check-input me-1" type="checkbox" data-correct="true"> L'incrémentation doit être <code>i ← i + 1</code> (et non <code>i ← NCC + 1</code>)</label>
+                      <label class="form-check-label"><input class="ex2-check form-check-input me-1" type="checkbox" data-correct="true"> Une procédure utilise <code>DR ← ...</code> et non <code>Retourner</code></label>
+                      <label class="form-check-label"><input class="ex2-check form-check-input me-1" type="checkbox" data-correct="false"> La condition <code>i &lt; Long(mot1)</code> doit être remplacée par <code>i &gt; Long(mot1)</code></label>
+                    </div>
+                    <textarea class="form-control form-control-sm font-monospace mb-2" rows="4" placeholder="Écrire les lignes corrigées ici..."></textarea>
+                    <div class="d-flex align-items-center gap-2 d-print-none">
+                      <button type="button" class="btn btn-primary btn-sm ex2-verify-btn">✅ Vérifier Ikram</button>
+                      <span class="ex2-feedback small fw-bold"></span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="mb-4 ex2-block" data-block="q2">
+          <h5 class="fw-bold text-dark mb-2">
+            2. Compléter le programme principal ci-dessous en ajoutant le contrôle de saisie pour les deux mots introduits, puis en exploitant le module <code>DEGRE</code> afficher le degré de ressemblance.
+          </h5>
+          <p class="small text-muted mb-2">
+            (Si besoin d'appeler un nouveau module, il faut écrire sa définition.)<br>
+            <strong>N.B :</strong> Les deux mots sont <strong>alphabétiques</strong>, de <strong>même longueur</strong> et <strong>non vides</strong>.
+          </p>
+          <div class="mb-2 small">
+            <span class="fw-bold text-muted">Propositions de conditions à vérifier lors du contrôle de saisie :</span>
+            <div class="d-flex flex-column gap-1 mt-1">
+              <label class="form-check-label"><input class="ex2-check form-check-input me-1" type="checkbox" data-correct="true"> Vérifier que <code>ch1</code> et <code>ch2</code> sont non vides (<code>Long(ch1) &gt; 0</code> et <code>Long(ch2) &gt; 0</code>)</label>
+              <label class="form-check-label"><input class="ex2-check form-check-input me-1" type="checkbox" data-correct="true"> Vérifier que <code>ch1</code> et <code>ch2</code> ont la même longueur (<code>Long(ch1) = Long(ch2)</code>)</label>
+              <label class="form-check-label"><input class="ex2-check form-check-input me-1" type="checkbox" data-correct="true"> Vérifier que <code>ch1</code> et <code>ch2</code> sont uniquement alphabétiques (via une fonction <code>Verif_Alpha</code>)</label>
+              <label class="form-check-label"><input class="ex2-check form-check-input me-1" type="checkbox" data-correct="false"> Vérifier que <code>ch1</code> et <code>ch2</code> ne contiennent que des chiffres</label>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-2 mb-3 d-print-none">
+            <button type="button" class="btn btn-primary btn-sm ex2-verify-btn">✅ Vérifier Q2</button>
+            <span class="ex2-feedback small fw-bold"></span>
+          </div>
+          <pre class="mb-0"><code class="language-algorithm">Algorithme DEGRE_RESSEMBLANCE
+Début
+  // à compléter
+  Ecrire("Mot1 = ")
+  Lire(ch1)
+  Ecrire("Mot2 = ")
+  Lire(ch2)
+  // à compléter
+Fin</code></pre>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="ex2-block" data-block="q3">
+          <h5 class="fw-bold text-dark mb-2">
+            3. Ikram a dit qu'il est préférable que le module <code>DEGRE</code> soit une fonction. Transformer la procédure <code>DEGRE</code> « utilisant la structure la plus adéquate » en une fonction.
+          </h5>
+          <div class="small mb-2">
+            <span class="fw-bold text-muted">Quelle structure itérative est la plus adéquate ?</span>
+            <div class="ex2-radio-group d-flex flex-column gap-1 mt-1" data-answer="pour">
+              <label class="form-check-label"><input class="ex2-radio form-check-input me-1" type="radio" name="q3_loop" value="pour"> Boucle <code>Pour i de 0 à Long(mot1) - 1 Faire</code> (nombre d'itérations connu)</label>
+              <label class="form-check-label"><input class="ex2-radio form-check-input me-1" type="radio" name="q3_loop" value="tantque"> Boucle <code>Tant que ... Faire</code></label>
+              <label class="form-check-label"><input class="ex2-radio form-check-input me-1" type="radio" name="q3_loop" value="repeter"> Boucle <code>Répéter ... Jusqu'à ...</code></label>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-2 d-print-none">
+            <button type="button" class="btn btn-primary btn-sm ex2-verify-btn">✅ Vérifier Q3</button>
+            <span class="ex2-feedback small fw-bold"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           EXERCICE 3 : GESTION DES DRONES D'UNE BASE OCÉANIQUE (50 MIN)
+           ======================================================== -->
+      <section class="mb-5 exercise-section" data-ex-id="ex3" id="exercice-3">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h4 text-primary m-0">Exercice 3 : Gestion des drones d'une base océanique (50 min)</h3>
+          <span class="badge badge-difficulty-hard rounded-pill px-3 py-2">🔴 Synthèse</span>
+        </div>
+
+        <p>
+          Dans une base scientifique installée au fond de l'océan, des drones sous-marins envoient régulièrement des données sur leurs missions.
+          Chaque drone est identifié par un nom unique et transmet un niveau d'énergie consommée.
+          Les ingénieurs doivent analyser ces données pour identifier les drones réellement actifs (ayant une consommation non nulle).
+        </p>
+
+        <p class="fw-bold">On se propose de créer un algorithme nommé <code>OCEAN</code> qui permet de :</p>
+
+        <ol class="mb-4">
+          <li class="mb-2">
+            Saisir un entier <code>N</code>, le nombre de drones ($2 \le N \le 10$).
+          </li>
+          <li class="mb-2">
+            Remplir deux tableaux :
+            <ul>
+              <li>Un tableau <code>TDRONE</code> contenant les noms <strong>distincts</strong> des drones. Chaque nom est de la forme <code>"DRONE-nb"</code> où <code>nb</code> est un nombre composé de <strong>trois à cinq chiffres</strong>.</li>
+              <li>Un tableau <code>TENERGIE</code> contenant les niveaux d'énergie consommée par les drones. Le niveau d'énergie est calculé par la formule :
+                <div class="text-center my-2 fw-bold text-primary">
+                  $\text{Energie} = \text{Distance} \times \text{Puissance}$
+                </div>
+                <ul>
+                  <li><strong>Distance parcourue :</strong> un nombre aléatoire compris entre $10$ et $1000\text{ m}$.</li>
+                  <li><strong>Puissance :</strong> un réel donné $\ge 0$.</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li class="mb-2">
+            <strong>Supprimer</strong> des deux tableaux les drones <strong>inactifs</strong> (niveau d'énergie nul) en appliquant le <u>principe de décalage</u>.
+          </li>
+          <li>
+            <strong>Afficher</strong> sur chaque ligne le nom du drone suivi par son niveau d'énergie, après les avoir triés :
+            <ul>
+              <li>Selon l'ordre <strong class="text-danger">décroissant</strong> de leur <u>niveau d'énergie</u>,</li>
+              <li>Puis en cas d'égalité, selon l'ordre <strong class="text-primary">croissant</strong> de leurs <u>noms</u>.</li>
+            </ul>
+          </li>
+        </ol>
+
+        <!-- Exemple complet -->
+        <div class="card bg-light border-0 shadow-sm p-3 mb-2">
+          <h6 class="fw-bold text-dark mb-3"><i class="bi bi-table text-primary me-2"></i>Exemple : Pour $N = 7$ drones :</h6>
+
+          <div class="table-responsive mb-3">
+            <table class="table table-bordered table-sm text-center align-middle bg-white mb-0">
+              <tbody>
+                <tr>
+                  <th class="table-primary">TDRONE</th>
+                  <td><code>DRONE-315</code></td>
+                  <td><code>DRONE-120</code></td>
+                  <td><code>DRONE-842</code></td>
+                  <td><code>DRONE-501</code></td>
+                  <td><code>DRONE-220</code></td>
+                  <td><code>DRONE-740</code></td>
+                  <td><code>DRONE-100</code></td>
+                </tr>
+                <tr>
+                  <th class="table-info">TENERGIE</th>
+                  <td class="text-danger fw-bold">0.0</td>
+                  <td>350.5</td>
+                  <td>120.0</td>
+                  <td class="text-danger fw-bold">0.0</td>
+                  <td>600.0</td>
+                  <td>940.7</td>
+                  <td>120.0</td>
+                </tr>
+                <tr class="text-muted small">
+                  <th>Indice</th>
+                  <td>0</td>
+                  <td>1</td>
+                  <td>2</td>
+                  <td>3</td>
+                  <td>4</td>
+                  <td>5</td>
+                  <td>6</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="small fw-bold mb-1">Après suppression avec décalage :</p>
+          <div class="table-responsive mb-3">
+            <table class="table table-bordered table-sm text-center align-middle bg-white mb-0">
+              <tbody>
+                <tr>
+                  <th class="table-primary">TDRONE</th>
+                  <td><code>DRONE-120</code></td>
+                  <td><code>DRONE-842</code></td>
+                  <td><code>DRONE-220</code></td>
+                  <td><code>DRONE-740</code></td>
+                  <td><code>DRONE-100</code></td>
+                </tr>
+                <tr>
+                  <th class="table-info">TENERGIE</th>
+                  <td>350.5</td>
+                  <td>120.0</td>
+                  <td>600.0</td>
+                  <td>940.7</td>
+                  <td>120.0</td>
+                </tr>
+                <tr class="text-muted small">
+                  <th>Indice</th>
+                  <td>0</td>
+                  <td>1</td>
+                  <td>2</td>
+                  <td>3</td>
+                  <td>4</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="small fw-bold mb-1">Après tri selon les deux critères :</p>
+          <div class="table-responsive">
+            <table class="table table-bordered table-sm text-center align-middle bg-white mb-0">
+              <tbody>
+                <tr>
+                  <th class="table-primary">TDRONE</th>
+                  <td><code>DRONE-740</code></td>
+                  <td><code>DRONE-220</code></td>
+                  <td><code>DRONE-120</code></td>
+                  <td><code>DRONE-100</code></td>
+                  <td><code>DRONE-842</code></td>
+                </tr>
+                <tr>
+                  <th class="table-info">TENERGIE</th>
+                  <td>940.7</td>
+                  <td>600.0</td>
+                  <td>350.5</td>
+                  <td>120.0</td>
+                  <td>120.0</td>
+                </tr>
+                <tr class="text-muted small">
+                  <th>Indice</th>
+                  <td>0</td>
+                  <td>1</td>
+                  <td>2</td>
+                  <td>3</td>
+                  <td>4</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Travail demandé -->
+        <div class="card bg-light border-0 shadow-sm p-3 mt-4 mb-3">
+          <h6 class="fw-bold text-dark mb-2"><i class="bi bi-pencil-square text-primary me-2"></i>Travail demandé :</h6>
+          <ol class="small text-dark mb-0 ps-3">
+            <li>Dresser le <strong>T.D.N.T</strong> et le <strong>T.D.O.G</strong> du problème <code>OCEAN</code>.</li>
+            <li>Écrire l'algorithme du programme principal <code>OCEAN</code> en le décomposant en modules (saisie de <code>N</code>, remplissage de <code>TDRONE</code> et <code>TENERGIE</code>, suppression par décalage, tri à deux critères, affichage).</li>
+            <li>Développer chaque module envisagé accompagné de son <strong>T.D.O.L</strong>.</li>
+          </ol>
+        </div>
+
+        <!-- Conseils méthodologiques -->
+        <div class="alert alert-light border-start border-warning border-4 shadow-sm mb-0 d-print-none">
+          <div class="fw-bold text-dark mb-1">💡 Conseils méthodologiques</div>
+          <ul class="mb-0 small text-muted ps-3">
+            <li><strong>Noms distincts :</strong> Pour garantir l'unicité de <code>"DRONE-nb"</code> dans <code>TDRONE</code>, vérifiez qu'il n'existe pas déjà parmi les indices <code>0</code> à <code>i - 1</code>.</li>
+            <li><strong>Suppression par décalage :</strong> Lorsqu'un élément <code>TENERGIE[i] = 0</code> est supprimé, décalez les deux tableaux (<code>TDRONE</code> et <code>TENERGIE</code>), décrémentez <code>N</code>, et <strong>n'incrémentez <code>i</code> que s'il n'y a pas eu de suppression</strong> (afin de ne pas sauter deux zéros consécutifs).</li>
+            <li><strong>Tri à deux critères :</strong> Comparez d'abord l'énergie (ordre décroissant : <code>TENERGIE[j] &gt; TENERGIE[i]</code>) ; en cas d'égalité (<code>TENERGIE[j] = TENERGIE[i]</code>), comparez les noms (ordre croissant : <code>TDRONE[j] &lt; TDRONE[i]</code>). Pensez à permuter simultanément dans les deux tableaux.</li>
+          </ul>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-custom py-4 text-center mt-5">
+    <div class="container">
+      <div class="mb-2">
+        <span class="fw-bold text-white">Informatique 4<sup>e</sup> Année Scientifique</span>
+        <span class="mx-2 text-white-50">|</span>
+        <span class="text-light">Bac 2026</span>
+      </div>
+      <div class="small text-white-50 mb-3">
+        Conformité pédagogique aux programmes et conventions officielles 2024-2025
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts JS Locaux -->
+  <script src="assets/js/jquery.min.js"></script>
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/highlight.min.js"></script>
+  <script src="assets/js/hljs.algorithm.js"></script>
+  <script src="assets/js/clipboard.min.js"></script>
+  <script src="assets/js/main-ui.js?v=2"></script>
+  <script src="assets/js/pages.js"></script>
+  <script src="assets/js/draggable.js?v=2"></script>
+  <script src="assets/js/katex.min.js"></script>
+  <script src="assets/js/auto-render.min.js"></script>
+
+  <!-- Highlighting & Clipboard Setup -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof hljs !== 'undefined') {
+        if (typeof hljs.highlightAll === 'function') {
+          hljs.highlightAll();
+        } else if (typeof hljs.initHighlightingOnLoad === 'function') {
+          hljs.initHighlightingOnLoad();
+        }
+      }
+
+      document.querySelectorAll('.language-algorithm, .language-python').forEach(item => {
+        if (!item.parentElement.querySelector('.bd-clipboard')) {
+          const div = document.createElement('div');
+          div.className = 'bd-clipboard d-print-none';
+          const btn = document.createElement('button');
+          btn.className = 'btn-clipboard';
+          btn.type = 'button';
+          btn.innerHTML = '<i class="bi bi-clipboard me-1"></i> Copier';
+          btn.title = "Copier le code";
+          div.appendChild(btn);
+          item.parentElement.insertBefore(div, item);
+        }
+      });
+    });
+  </script>
+
+  <!-- KaTeX Auto-Render Math Setup -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof renderMathInElement === 'function') {
+        try {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {
+          console.error("KaTeX render error:", e);
+        }
+      }
+    });
+  </script>
+
+  <!-- Vérification par proposition pour l'Exercice 2 -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.ex2-verify-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const block = btn.closest('.ex2-block');
+          if (!block) return;
+          let total = 0;
+          let score = 0;
+
+          block.querySelectorAll('.ex2-select').forEach(sel => {
+            total++;
+            const expected = (sel.getAttribute('data-answer') || '').trim();
+            const ok = sel.value === expected;
+            sel.classList.toggle('is-valid', ok);
+            sel.classList.toggle('is-invalid', !ok);
+            if (ok) score++;
+          });
+
+          block.querySelectorAll('.ex2-check').forEach(chk => {
+            total++;
+            const expected = chk.getAttribute('data-correct') === 'true';
+            const ok = chk.checked === expected;
+            const label = chk.closest('label');
+            if (label) {
+              label.classList.toggle('text-success', ok);
+              label.classList.toggle('text-danger', !ok);
+            }
+            if (ok) score++;
+          });
+
+          block.querySelectorAll('.ex2-radio-group').forEach(grp => {
+            total++;
+            const expected = grp.getAttribute('data-answer');
+            const checked = grp.querySelector('.ex2-radio:checked');
+            const ok = checked && checked.value === expected;
+            grp.classList.toggle('border', true);
+            grp.classList.toggle('border-success', ok);
+            grp.classList.toggle('border-danger', !ok);
+            grp.classList.add('p-2', 'rounded');
+            if (ok) score++;
+          });
+
+          const fb = block.querySelector('.ex2-feedback');
+          if (fb) {
+            fb.textContent = score === total
+              ? `✅ Parfait (${score}/${total})`
+              : `⚠️ ${score}/${total} correct(s)`;
+            fb.className = `ex2-feedback small fw-bold ${score === total ? 'text-success' : 'text-danger'}`;
+          }
+
+          const blockName = block.getAttribute('data-block');
+          if (blockName) {
+            const tabBadge = document.querySelector(`.tab-status[data-status-for="${blockName}"]`);
+            if (tabBadge) {
+              tabBadge.textContent = score === total ? '✓' : `${score}/${total}`;
+              tabBadge.className = `badge ms-1 tab-status ${score === total ? 'bg-success' : 'bg-danger'}`;
+            }
+          }
+        });
+      });
+
+      // Mini-simulateur Degré de Ressemblance (Exercice 2)
+      const btnDr = document.getElementById('dr-calc-btn');
+      const m1Input = document.getElementById('dr-mot1');
+      const m2Input = document.getElementById('dr-mot2');
+      const outDr = document.getElementById('dr-sim-output');
+
+      const updateDrSim = () => {
+        if (!m1Input || !m2Input || !outDr) return;
+        const w1 = m1Input.value.trim().toUpperCase();
+        const w2 = m2Input.value.trim().toUpperCase();
+        if (!w1 || !w2) {
+          outDr.innerHTML = '<span class="text-danger">Veuillez saisir deux mots non vides.</span>';
+          return;
+        }
+        if (w1.length !== w2.length) {
+          outDr.innerHTML = `<span class="text-danger">Les deux mots doivent avoir la même longueur (${w1.length} ≠ ${w2.length}).</span>`;
+          return;
+        }
+        let nb = 0;
+        let rowIdx = '';
+        let row1 = '';
+        let row2 = '';
+        for (let i = 0; i < w1.length; i++) {
+          const match = w1[i] === w2[i];
+          if (match) nb++;
+          const cls = match ? 'fw-bold text-success bg-success bg-opacity-10' : '';
+          rowIdx += `<th class="text-muted">${i}</th>`;
+          row1 += `<td class="${cls}">${w1[i]}</td>`;
+          row2 += `<td class="${cls}">${w2[i]}</td>`;
+        }
+        const dr = ((nb * 100) / w1.length).toFixed(2);
+        outDr.innerHTML = `
+          <div class="table-responsive mt-2">
+            <table class="table table-bordered table-sm text-center align-middle bg-white mb-2">
+              <tr class="table-light small"><th>Indice</th>${rowIdx}</tr>
+              <tr><th class="table-primary">Mot 1</th>${row1}</tr>
+              <tr><th class="table-warning">Mot 2</th>${row2}</tr>
+            </table>
+          </div>
+          <div class="d-flex gap-2 flex-wrap">
+            <span class="badge bg-success">NB_car = ${nb}</span>
+            <span class="badge bg-secondary">Long_mot = ${w1.length}</span>
+            <span class="badge bg-primary">DR = ${dr}%</span>
+          </div>`;
+      };
+
+      if (btnDr) {
+        btnDr.addEventListener('click', updateDrSim);
+        updateDrSim();
+      }
+    });
+  </script>
+
+</body>
+
+</html>

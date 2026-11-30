@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Série N°10 : Sujets Pratiques Bac 2026 (PyQt5 &amp; numpy) - Informatique 4SC</title>
+
+  <!-- Métadonnées SEO & Description -->
+  <meta name="description"
+    content="Série d'exercices N°10 : Sujets officiels de l'épreuve pratique d'Informatique (Baccalauréat Session 2026 - Sections Mathématiques, Sciences Expérimentales et Sciences Techniques) avec PyQt5 et numpy.">
+
+  <!-- Dépendances locales -->
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/atom-one-dark.min.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
+  <link rel="stylesheet" href="assets/css/katex.min.css">
+  <link rel="stylesheet" href="assets/css/serie07.css?v=3">
+</head>
+
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="modern-header d-print-none sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+      <div class="container-fluid px-md-4">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <i class="bi bi-cpu-fill text-primary"></i>
+          <span>Informatique 4<sup>e</sup> SC</span>
+          <span class="brand-badge">Bac 2026</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#aside_navbar"
+          aria-controls="aside_navbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="aside_navbar">
+          <!-- Le menu déroulant des exercices est généré automatiquement par pages.js -->
+        </div>
+        <div class="d-flex align-items-center gap-2 ms-auto mt-2 mt-lg-0">
+          <a href="seance07.html" class="btn btn-outline-info btn-sm rounded-pill px-3 py-1">
+            <i class="bi bi-arrow-left me-1"></i> Séance 7 (PyQt)
+          </a>
+          <button id="theme-toggle-btn" class="btn btn-outline-secondary btn-sm rounded-pill px-3 py-1" type="button">
+            🌙 <span class="d-none d-sm-inline ms-1">Mode Sombre</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section text-center d-print-none py-4 mb-3">
+    <div class="container">
+      <div class="d-flex justify-content-center flex-wrap gap-2 mb-2">
+        <span class="badge bg-primary px-3 py-1"><i class="bi bi-laptop me-1"></i>Épreuve Pratique — Session 2026</span>
+        <span class="badge bg-secondary px-2 py-1">Mathématiques, Sc. Expérimentales &amp; Sc. Techniques</span>
+        <span class="badge bg-info text-dark px-2 py-1"><i class="bi bi-clock me-1"></i>Durée : 1h • Coeff : 0.5</span>
+      </div>
+      <h1 class="hero-title display-6 fw-bold mb-2">Série N°10 : Sujets Pratiques Bac 2026</h1>
+      <p class="text-muted mb-0">5 sujets officiels complets : Interfaces <strong>QtDesigner</strong> (<code>.ui</code>), <strong>PyQt5</strong>, <code>numpy</code> et algorithmique.</p>
+    </div>
+  </section>
+
+  <!-- Contenu principal -->
+  <main class="container my-4">
+    <article>
+      <h2 class="border-bottom pb-2 mb-4">Série N°10 : Sujets Pratiques (Session 2026)</h2>
+
+      <!-- Consigne générale -->
+      <div class="alert alert-info border-start border-info border-4 shadow-sm mb-4 small">
+        <strong><i class="bi bi-folder-fill me-1"></i>Important :</strong>
+        Le candidat est appelé à créer dans le répertoire <code>Bac2026</code>, un dossier de travail ayant comme nom son numéro d'inscription (6 chiffres) et dans lequel il doit enregistrer, au fur et à mesure, tous les fichiers solution à chaque sujet.
+      </div>
+
+      <!-- ========================================================
+           SUJET 1 : CODE SECRET
+           ======================================================== -->
+      <section class="mb-5 exercise-section" data-ex-id="ex1" id="exercice-1">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h4 text-primary m-0">Sujet 1 : Code secret</h3>
+          <span class="badge badge-difficulty-medium rounded-pill px-3 py-2">🟡 Session 2026</span>
+        </div>
+
+        <p>
+          Un joueur piégé dans une pièce fermée dispose d'un paquet d'étiquettes de lettres alphabétiques distinctes. Pour sortir, il doit trouver le code secret d'ouverture de la porte qui est représenté par les couples de lettres alphabétiques ayant un <strong>écart minimal absolu</strong> entre leurs codes ASCII.
+        </p>
+        <p class="fw-bold mb-2">On envisage de développer une application avec interface graphique qui permet de :</p>
+        <ul class="mb-3">
+          <li>Saisir un entier <code>N</code> ($5 \le N \le 26$),</li>
+          <li>Remplir un tableau <code>T</code> par <code>N</code> lettres alphabétiques majuscules distinctes générées aléatoirement,</li>
+          <li>Déterminer l'écart minimal absolu entre les codes ASCII des différents couples de lettres <code>(T[i], T[j])</code> avec $i &lt; j$,</li>
+          <li>Déterminer la clé formée par la concaténation des lettres alphabétiques de chaque couple ayant cet écart minimal.</li>
+        </ul>
+
+        <!-- Exemple -->
+        <div class="card bg-light border-0 shadow-sm p-3 mb-4">
+          <h6 class="fw-bold text-dark mb-2"><i class="bi bi-table text-primary me-2"></i>Exemple : Pour $N = 5$ lettres distinctes :</h6>
+          <div class="table-responsive mb-3">
+            <table class="table table-bordered table-sm text-center align-middle bg-white mx-auto" style="max-width: 380px;">
+              <tbody>
+                <tr>
+                  <th class="table-primary">T</th>
+                  <td><code>A</code></td><td><code>R</code></td><td><code>H</code></td><td><code>F</code></td><td><code>P</code></td>
+                </tr>
+                <tr class="text-muted small">
+                  <th>Indice</th>
+                  <td>0</td><td>1</td><td>2</td><td>3</td><td>4</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small mb-2">Couples : <code>(A,R)</code> ; <code>(A,H)</code> ; <code>(A,F)</code> ; <code>(A,P)</code> ; <code>(R,H)</code> ; <code>(R,F)</code> ; <code>(R,P)</code> ; <code>(H,F)</code> ; <code>(H,P)</code> ; <code>(F,P)</code></p>
+          <div class="table-responsive mb-2">
+            <table class="table table-bordered table-sm text-center align-middle bg-white mx-auto" style="max-width: 480px;">
+              <thead class="table-light">
+                <tr><th>Couple</th><th>Écart Absolu</th></tr>
+              </thead>
+              <tbody class="small">
+                <tr><td>(A, R)</td><td>$|65 - 82| = 17$</td></tr>
+                <tr><td>(A, H)</td><td>$|65 - 72| = 7$</td></tr>
+                <tr><td>(A, F)</td><td>$|65 - 70| = 5$</td></tr>
+                <tr><td>(A, P)</td><td>$|65 - 80| = 15$</td></tr>
+                <tr><td>(R, H)</td><td>$|82 - 72| = 10$</td></tr>
+                <tr><td>(R, F)</td><td>$|82 - 70| = 12$</td></tr>
+                <tr class="table-success fw-bold"><td>(R, P)</td><td>$|82 - 80| = 2$</td></tr>
+                <tr class="table-success fw-bold"><td>(H, F)</td><td>$|72 - 70| = 2$</td></tr>
+                <tr><td>(H, P)</td><td>$|72 - 80| = 8$</td></tr>
+                <tr><td>(F, P)</td><td>$|70 - 80| = 10$</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="small fw-bold text-primary text-center">
+            Écart minimal absolu = <code>2</code> &rarr; Code secret : <code>RP-HF</code>
+          </div>
+        </div>
+
+        <!-- Travail demandé -->
+        <div class="card bg-light border-0 shadow-sm p-3 mb-4">
+          <h6 class="fw-bold text-dark mb-2"><i class="bi bi-pencil-square text-primary me-2"></i>Travail demandé :</h6>
+          <ol class="small mb-3 ps-3">
+            <li class="mb-2">Créer l'interface graphique (<strong>Fig-1</strong> : titre <code>Code secret</code>, champ <code>N =</code>, bouton <code>Chercher</code>, label résultat) et l'enregistrer sous le nom <code>InterfaceCode.ui</code>.</li>
+            <li>Créer un programme en Python nommé <code>CodeSecret.py</code> dans lequel on demande :
+              <ol type="a" class="mt-1">
+                <li class="mb-2">Implémenter la procédure <code>Remplir(@T : TAB, N : Entier)</code> :
+                  <pre class="mt-1 mb-2"><code class="language-algorithm">Procédure Remplir(@T : TAB, N : Entier)
+Début
+  T[0] ← Chr(65 + Aléa(0, 25))
+  Pour i de 1 à N - 1 Faire
+    Répéter
+      T[i] ← Chr(65 + Aléa(0, 25))
+    Jusqu'à Existe(T, i - 1, T[i]) = Faux
+  Fin Pour
+Fin</code></pre>
+                  <span class="text-muted">Nouveau type : <code>TAB = Tableau de 26 Caractère</code> | TDOL : <code>i : Entier</code>, <code>Existe : Fonction</code>.</span>
+                </li>
+                <li>Écrire la fonction booléenne <code>Existe(T, K, C)</code> vérifiant l'existence de <code>C</code> dans <code>T</code> contenant <code>K</code> caractères (jusqu'à l'indice <code>K</code>).</li>
+                <li>Écrire la fonction <code>EcartMin(T, N)</code> qui retourne la valeur absolue de l'écart minimal entre les codes ASCII des couples de lettres de <code>T</code>.</li>
+                <li>Écrire la fonction <code>Couple(T, N)</code> qui détermine la chaîne formée par la concaténation des lettres des couples ayant l'écart minimal, séparés par <code>"-"</code> (en exploitant <code>EcartMin</code>).</li>
+                <li>Écrire le module <code>Play</code> exécuté au clic sur <code>"Chercher"</code> :
+                  <ul>
+                    <li>Champ vide &rarr; <code>"Veuillez saisir un nombre !"</code></li>
+                    <li>Hors $[5, 26]$ &rarr; <code>"N doit être compris entre 5 et 26"</code></li>
+                    <li>Valide &rarr; <code>"Le code secret : RP-HF"</code></li>
+                  </ul>
+                </li>
+                <li>Exploiter l'annexe PyQt5 (<code>loadUi</code>, <code>QApplication</code>, <code>array([str]*26)</code>, <code>clicked.connect</code>).</li>
+              </ol>
+            </li>
+          </ol>
+          <div class="table-responsive">
+            <table class="table table-bordered table-sm text-center bg-white mb-0 small" style="max-width: 520px;">
+              <thead class="table-light"><tr><th>Tâche</th><th>Points</th></tr></thead>
+              <tbody>
+                <tr><td class="text-start">1. Interface <code>InterfaceCode.ui</code></td><td>3</td></tr>
+                <tr><td class="text-start">2.a. <code>Remplir</code> | b. <code>Existe</code> | c. <code>EcartMin</code> | d. <code>Couple</code> | e. <code>Play</code> | f. Annexe</td><td>3 + 1.5 + 3 + 5 + 3.5 + 1 = 17</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Captures des cas de test (Sujet 1) -->
+        <div class="mb-4">
+          <h6 class="fw-bold text-dark mb-2"><i class="bi bi-window-stack text-primary me-2"></i>Interfaces &amp; Cas de test (<code>InterfaceCode.ui</code>) :</h6>
+          <div class="row g-3 text-center">
+            <div class="col-sm-6 col-lg-3">
+              <img src="assets/img/serie10/sujet1_fig1.svg" alt="Code secret Fig-1" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-1</div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <img src="assets/img/serie10/sujet1_fig2.svg" alt="Code secret Fig-2" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-2</div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <img src="assets/img/serie10/sujet1_fig3.svg" alt="Code secret Fig-3" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-3</div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <img src="assets/img/serie10/sujet1_fig4.svg" alt="Code secret Fig-4" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-4</div>
+            </div>
+          </div>
+        </div>
+
+        <details class="d-print-none">
+          <summary class="btn btn-primary btn-sm">✅ Afficher la solution Python (<code>CodeSecret.py</code>)</summary>
+          <div class="mt-3">
+            <pre><code class="language-python">from PyQt5.uic import loadUi
+from PyQt5.QtWidgets import QApplication
+from numpy import array
+import random
+
+
+def Existe(T, K, C):
+    i = 0
+    while i <= K and T[i] != C:
+        i += 1
+    return i <= K
+
+
+def Remplir(T, N):
+    T[0] = chr(65 + random.randint(0, 25))
+    for i in range(1, N):
+        T[i] = chr(65 + random.randint(0, 25))
+        while Existe(T, i - 1, T[i]):
+            T[i] = chr(65 + random.randint(0, 25))
+
+
+def EcartMin(T, N):
+    emin = abs(ord(T[0]) - ord(T[1]))
+    for i in range(N - 1):
+        for j in range(i + 1, N):
+            ecart = abs(ord(T[i]) - ord(T[j]))
+            if ecart < emin:
+                emin = ecart
+    return emin
+
+
+def Couple(T, N):
+    emin = EcartMin(T, N)
+    res = ""
+    for i in range(N - 1):
+        for j in range(i + 1, N):
+            if abs(ord(T[i]) - ord(T[j])) == emin:
+                if res != "":
+                    res += "-"
+                res += T[i] + T[j]
+    return res
+
+
+def Play():
+    ch = windows.txt_n.text().strip()
+    if ch == "" or not ch.isdecimal():
+        windows.lbl_res.setText("Veuillez saisir un nombre !")
+    else:
+        N = int(ch)
+        if not (5 <= N <= 26):
+            windows.lbl_res.setText("N doit être compris entre 5 et 26")
+        else:
+            Remplir(T, N)
+            windows.lbl_res.setText("Le code secret : " + Couple(T, N))
+
+
+T = array([str] * 26)
+app = QApplication([])
+windows = loadUi("InterfaceCode.ui")
+windows.show()
+windows.btn_chercher.clicked.connect(Play)
+app.exec_()</code></pre>
+          </div>
+        </details>
+      </section>
+
+      <!-- ========================================================
+           SUJET 2 : CLÉ DE CRYPTAGE
+           ======================================================== -->
+      <section class="mb-5 exercise-section" data-ex-id="ex2" id="exercice-2">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h4 text-primary m-0">Sujet 2 : Clé de cryptage</h3>
+          <span class="badge badge-difficulty-medium rounded-pill px-3 py-2">🟡 Session 2026</span>
+        </div>
+
+        <p>
+          Un caractère imprimable possède un code ASCII compris entre <strong>32</strong> et <strong>126</strong>. On souhaite concevoir une application PyQt5 qui simule la création d'une clé de cryptage :
+        </p>
+        <ul class="mb-3">
+          <li>Saisir un entier <code>N</code> multiple de 8 ($32 \le N \le 64$),</li>
+          <li>Remplir un tableau <code>T</code> par <code>N</code> valeurs binaires (<code>0</code> ou <code>1</code>) générées aléatoirement,</li>
+          <li>Coder chaque séquence de <strong>8 valeurs binaires</strong> du tableau <code>T</code> en un caractère imprimable via la fonction <code>Coder</code>,</li>
+          <li>Former une clé en concaténant, dans leur ordre d'apparition, tous les caractères imprimables obtenus.</li>
+        </ul>
+
+        <!-- Exemple -->
+        <div class="card bg-light border-0 shadow-sm p-3 mb-4">
+          <h6 class="fw-bold text-dark mb-2"><i class="bi bi-key text-primary me-2"></i>Exemple : Pour $N = 32$ :</h6>
+          <ul class="small mb-2">
+            <li>Séquence 1 : <code>01000010</code> (66) &rarr; <code>"B"</code></li>
+            <li>Séquence 2 : <code>00111111</code> (63) &rarr; <code>"?"</code></li>
+            <li>Séquence 3 : <code>11100001</code> (225 &rarr; $32 + 225 \times 94 \text{ div } 255 = 114$) &rarr; <code>"r"</code></li>
+            <li>Séquence 4 : <code>00011100</code> (28 &rarr; $32 + 28 \times 94 \text{ div } 255 = 42$) &rarr; <code>"*"</code></li>
+          </ul>
+          <div class="small fw-bold text-primary">Résultat affiché : <code>La clé est B?r*</code></div>
+        </div>
+
+        <!-- Travail demandé -->
+        <div class="card bg-light border-0 shadow-sm p-3 mb-4">
+          <h6 class="fw-bold text-dark mb-2"><i class="bi bi-pencil-square text-primary me-2"></i>Travail demandé :</h6>
+          <ol class="small mb-3 ps-3">
+            <li class="mb-2">Créer l'interface graphique (<strong>Fig-1</strong> : titre <code>Clé de cryptage</code>, champ <code>N =</code>, bouton <code>Générer</code>, label résultat) et l'enregistrer sous le nom <code>InterfaceClé.ui</code>.</li>
+            <li>Créer un programme en Python nommé <code>Clé.py</code> :
+              <ol type="a" class="mt-1">
+                <li>Écrire un module <code>Remplir(T, N)</code> qui charge aléatoirement <code>T</code> par <code>N</code> chiffres binaires (<code>0</code> ou <code>1</code>).</li>
+                <li class="mb-2">Implémenter l'algorithme de la fonction <code>Coder(CH)</code> :
+                  <pre class="mt-1 mb-2"><code class="language-algorithm">Fonction Coder(CH : Chaîne de caractères) : Caractère
+Début
+  x ← 0
+  p ← 1
+  Pour i de Long(CH) - 1 à 0 (pas = -1) Faire
+    Si CH[i] = "1" Alors
+      x ← x + p
+    Fin Si
+    p ← p * 2
+  Fin Pour
+  Si x &lt; 32 Ou x &gt; 126 Alors
+    x ← 32 + x * 94 Div 255
+  Fin Si
+  Retourner Chr(x)
+Fin</code></pre>
+                  <span class="text-muted">TDOL : <code>i, p, x : Entier</code>.</span>
+                </li>
+                <li>Écrire la fonction <code>Former(T, N)</code> retournant la concaténation des caractères imprimables obtenus pour chaque bloc de 8 bits (en appelant <code>Coder</code>).</li>
+                <li>Écrire le module <code>Play</code> déclenché par <code>"Générer"</code> :
+                  <ul>
+                    <li>Vide &rarr; <code>"Veuillez saisir un nombre"</code></li>
+                    <li>Hors $[32, 64]$ ou non multiple de 8 &rarr; <code>"N doit être : 32 ≤ N ≤ 64 et multiple de 8"</code></li>
+                    <li>Valide &rarr; <code>"La clé est " + Former(T, N)</code></li>
+                  </ul>
+                </li>
+                <li>Exploiter l'annexe PyQt5 (<code>T = array([int]*64)</code>).</li>
+              </ol>
+            </li>
+          </ol>
+          <div class="table-responsive">
+            <table class="table table-bordered table-sm text-center bg-white mb-0 small" style="max-width: 520px;">
+              <thead class="table-light"><tr><th>Tâche</th><th>Points</th></tr></thead>
+              <tbody>
+                <tr><td class="text-start">1. Interface <code>InterfaceClé.ui</code></td><td>3</td></tr>
+                <tr><td class="text-start">2.a. <code>Remplir</code> (3) | b. <code>Coder</code> (5) | c. <code>Former</code> (4.5) | d. <code>Play</code> (3.5) | e. Annexe (1)</td><td>17</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Captures des cas de test (Sujet 2) -->
+        <div class="mb-4">
+          <h6 class="fw-bold text-dark mb-2"><i class="bi bi-window-stack text-primary me-2"></i>Interfaces &amp; Cas de test (<code>InterfaceClé.ui</code>) :</h6>
+          <div class="row g-3 text-center">
+            <div class="col-sm-6 col-lg">
+              <img src="assets/img/serie10/sujet2_fig1.svg" alt="Clé de cryptage Fig-1" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-1</div>
+            </div>
+            <div class="col-sm-6 col-lg">
+              <img src="assets/img/serie10/sujet2_fig2.svg" alt="Clé de cryptage Fig-2" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-2</div>
+            </div>
+            <div class="col-sm-6 col-lg">
+              <img src="assets/img/serie10/sujet2_fig3.svg" alt="Clé de cryptage Fig-3" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-3</div>
+            </div>
+            <div class="col-sm-6 col-lg">
+              <img src="assets/img/serie10/sujet2_fig4.svg" alt="Clé de cryptage Fig-4" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-4</div>
+            </div>
+            <div class="col-sm-6 col-lg">
+              <img src="assets/img/serie10/sujet2_fig5.svg" alt="Clé de cryptage Fig-5" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-5</div>
+            </div>
+          </div>
+        </div>
+
+        <details class="d-print-none">
+          <summary class="btn btn-primary btn-sm">✅ Afficher la solution Python (<code>Clé.py</code>)</summary>
+          <div class="mt-3">
+            <pre><code class="language-python">from PyQt5.uic import loadUi
+from PyQt5.QtWidgets import QApplication
+from numpy import array
+import random
+
+
+def Remplir(T, N):
+    for i in range(N):
+        T[i] = random.randint(0, 1)
+
+
+def Coder(CH):
+    x = 0
+    p = 1
+    for i in range(len(CH) - 1, -1, -1):
+        if CH[i] == "1":
+            x = x + p
+        p = p * 2
+    if x < 32 or x > 126:
+        x = 32 + (x * 94) // 255
+    return chr(x)
+
+
+def Former(T, N):
+    cle = ""
+    for i in range(0, N, 8):
+        ch = ""
+        for j in range(i, i + 8):
+            ch += str(T[j])
+        cle += Coder(ch)
+    return cle
+
+
+def Play():
+    ch = windows.txt_n.text().strip()
+    if ch == "" or not ch.isdecimal():
+        windows.lbl_res.setText("Veuillez saisir un nombre")
+    else:
+        N = int(ch)
+        if not (32 <= N <= 64 and N % 8 == 0):
+            windows.lbl_res.setText("N doit être : 32 ≤ N ≤ 64 et multiple de 8")
+        else:
+            Remplir(T, N)
+            windows.lbl_res.setText("La clé est " + Former(T, N))
+
+
+T = array([int] * 64)
+app = QApplication([])
+windows = loadUi("InterfaceClé.ui")
+windows.show()
+windows.btn_generer.clicked.connect(Play)
+app.exec_()</code></pre>
+          </div>
+        </details>
+      </section>
+
+      <!-- ========================================================
+           SUJET 3 : COMMUNICATION DANS UN RÉSEAU
+           ======================================================== -->
+      <section class="mb-5 exercise-section" data-ex-id="ex3" id="exercice-3">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h4 text-primary m-0">Sujet 3 : Communication dans un réseau</h3>
+          <span class="badge badge-difficulty-medium rounded-pill px-3 py-2">🟡 Session 2026</span>
+        </div>
+
+        <p>
+          Un serveur DHCP génère automatiquement des adresses IP distinctes de la forme <code>192.168.72.Z</code> où $Z \in [1, 254]$. L'application simule l'attribution de <code>N</code> adresses IP ($5 \le N \le 200$) puis vérifie si deux machines d'adresses <code>IP1</code> et <code>IP2</code> peuvent communiquer.
+        </p>
+
+        <!-- Exemple -->
+        <div class="card bg-light border-0 shadow-sm p-3 mb-4">
+          <h6 class="fw-bold text-dark mb-2"><i class="bi bi-hdd-network text-primary me-2"></i>Exemple : Pour $N = 6$ :</h6>
+          <div class="table-responsive mb-2">
+            <table class="table table-bordered table-sm text-center align-middle bg-white mb-0">
+              <tbody>
+                <tr>
+                  <th class="table-primary">T</th>
+                  <td><code>192.168.72.22</code></td>
+                  <td><code>192.168.72.5</code></td>
+                  <td><code>192.168.72.12</code></td>
+                  <td><code>192.168.72.111</code></td>
+                  <td><code>192.168.72.38</code></td>
+                  <td><code>192.168.72.51</code></td>
+                </tr>
+                <tr class="text-muted small">
+                  <th>Indice</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="small mb-0">
+            <li><code>IP1 = 192.168.72.5</code> et <code>IP2 = 192.168.72.51</code> &rarr; <strong>"Communication possible"</strong></li>
+            <li><code>IP1 = 192.168.72.55</code> et <code>IP2 = 192.168.72.51</code> &rarr; <strong>"Communication impossible"</strong></li>
+          </ul>
+        </div>
+
+        <!-- Travail demandé -->
+        <div class="card bg-light border-0 shadow-sm p-3 mb-4">
+          <h6 class="fw-bold text-dark mb-2"><i class="bi bi-pencil-square text-primary me-2"></i>Travail demandé :</h6>
+          <ol class="small mb-3 ps-3">
+            <li class="mb-2">Créer l'interface graphique (<strong>Fig-1</strong> : titre <code>Communication dans un réseau</code>, champs <code>N =</code>, <code>IP1 =</code>, <code>IP2 =</code>, bouton <code>Vérifier</code>, label résultat) et l'enregistrer sous le nom <code>InterfaceRéseau.ui</code>.</li>
+            <li>Créer le programme <code>Réseau.py</code> :
+              <ol type="a" class="mt-1">
+                <li class="mb-2">Implémenter la procédure <code>DHCP(@T : TAB, N : Entier)</code> :
+                  <pre class="mt-1 mb-2"><code class="language-algorithm">Procédure DHCP(@T : TAB, N : Entier)
+Début
+  T[0] ← "192.168.72." + Convch(Aléa(1, 254))
+  Pour i de 1 à N - 1 Faire
+    Répéter
+      T[i] ← "192.168.72." + Convch(Aléa(1, 254))
+    Jusqu'à Existe(T, i - 1, T[i]) = Faux
+  Fin Pour
+Fin</code></pre>
+                  <span class="text-muted">Nouveau type : <code>TAB = Tableau de 200 Chaîne de caractères</code>.</span>
+                </li>
+                <li>Écrire la fonction booléenne <code>Existe(T, K, CH)</code> vérifiant l'existence de <code>CH</code> dans <code>T</code> (jusqu'à l'indice <code>K</code>).</li>
+                <li>Écrire la fonction booléenne <code>Format(CH)</code> vérifiant si <code>CH</code> est de la forme <code>192.168.72.Z</code> ($1 \le Z \le 254$).</li>
+                <li>Écrire le module <code>Play</code> déclenché par <code>"Vérifier"</code> :
+                  <ul>
+                    <li><code>N</code> vide &rarr; <code>"Veuillez saisir un nombre !"</code></li>
+                    <li><code>N</code> hors $[5, 200]$ &rarr; <code>"N doit être 5 et 200"</code></li>
+                    <li>Format invalide pour <code>IP1</code> ou <code>IP2</code> &rarr; <code>"L'adresse IP doit être de la forme : 192.168.72.Z"</code></li>
+                    <li>Valides &rarr; appel à <code>DHCP(T, N)</code> puis <code>Existe</code> pour afficher <code>"Communication possible"</code> ou <code>"Communication impossible"</code>.</li>
+                  </ul>
+                </li>
+                <li>Exploiter l'annexe PyQt5 (<code>T = array([str]*200)</code>).</li>
+              </ol>
+            </li>
+          </ol>
+          <div class="table-responsive">
+            <table class="table table-bordered table-sm text-center bg-white mb-0 small" style="max-width: 520px;">
+              <thead class="table-light"><tr><th>Tâche</th><th>Points</th></tr></thead>
+              <tbody>
+                <tr><td class="text-start">1. Interface <code>InterfaceRéseau.ui</code></td><td>3</td></tr>
+                <tr><td class="text-start">2.a. <code>DHCP</code> (3) | b. <code>Existe</code> (3) | c. <code>Format</code> (4) | d. <code>Play</code> (6) | e. Annexe (1)</td><td>17</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Captures des cas de test (Sujet 3) -->
+        <div class="mb-4">
+          <h6 class="fw-bold text-dark mb-2"><i class="bi bi-window-stack text-primary me-2"></i>Interfaces &amp; Cas de test (<code>InterfaceRéseau.ui</code>) :</h6>
+          <div class="row g-3 text-center">
+            <div class="col-md-6 col-lg-4">
+              <img src="assets/img/serie10/sujet3_fig1.svg" alt="Communication réseau Fig-1" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-1</div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <img src="assets/img/serie10/sujet3_fig2.svg" alt="Communication réseau Fig-2" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-2</div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <img src="assets/img/serie10/sujet3_fig3.svg" alt="Communication réseau Fig-3" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-3</div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <img src="assets/img/serie10/sujet3_fig4.svg" alt="Communication réseau Fig-4" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-4</div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <img src="assets/img/serie10/sujet3_fig5.svg" alt="Communication réseau Fig-5" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-5</div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <img src="assets/img/serie10/sujet3_fig6.svg" alt="Communication réseau Fig-6" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-6</div>
+            </div>
+          </div>
+        </div>
+
+        <details class="d-print-none">
+          <summary class="btn btn-primary btn-sm">✅ Afficher la solution Python (<code>Réseau.py</code>)</summary>
+          <div class="mt-3">
+            <pre><code class="language-python">from PyQt5.uic import loadUi
+from PyQt5.QtWidgets import QApplication
+from numpy import array
+import random
+
+
+def Existe(T, K, CH):
+    i = 0
+    while i <= K and T[i] != CH:
+        i += 1
+    return i <= K
+
+
+def DHCP(T, N):
+    T[0] = "192.168.72." + str(random.randint(1, 254))
+    for i in range(1, N):
+        T[i] = "192.168.72." + str(random.randint(1, 254))
+        while Existe(T, i - 1, T[i]):
+            T[i] = "192.168.72." + str(random.randint(1, 254))
+
+
+def Format(CH):
+    prefixe = "192.168.72."
+    if not CH.startswith(prefixe):
+        return False
+    z = CH[len(prefixe):]
+    if not z.isdecimal():
+        return False
+    return 1 <= int(z) <= 254
+
+
+def Play():
+    chn = windows.txt_n.text().strip()
+    if chn == "" or not chn.isdecimal():
+        windows.lbl_res.setText("Veuillez saisir un nombre !")
+        return
+    N = int(chn)
+    if not (5 <= N <= 200):
+        windows.lbl_res.setText("N doit être 5 et 200")
+        return
+
+    ip1 = windows.txt_ip1.text().strip()
+    ip2 = windows.txt_ip2.text().strip()
+    if not Format(ip1) or not Format(ip2):
+        windows.lbl_res.setText("L'adresse IP doit être de la forme : 192.168.72.Z")
+        return
+
+    DHCP(T, N)
+    if Existe(T, N - 1, ip1) and Existe(T, N - 1, ip2):
+        windows.lbl_res.setText("Communication possible")
+    else:
+        windows.lbl_res.setText("Communication impossible")
+
+
+T = array([str] * 200)
+app = QApplication([])
+windows = loadUi("InterfaceRéseau.ui")
+windows.show()
+windows.btn_verifier.clicked.connect(Play)
+app.exec_()</code></pre>
+          </div>
+        </details>
+      </section>
+
+      <!-- ========================================================
+           SUJET 4 : NUANCE RVB
+           ======================================================== -->
+      <section class="mb-5 exercise-section" data-ex-id="ex4" id="exercice-4">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h4 text-primary m-0">Sujet 4 : Nuance RVB</h3>
+          <span class="badge badge-difficulty-medium rounded-pill px-3 py-2">🟡 Session 2026</span>
+        </div>
+
+        <p>
+          Sur un échantillon de $M$ codes RVB ($M = N \text{ div } 3$, avec $N$ multiple de 3 et $6 \le N \le 99$), un designer détermine une nouvelle nuance RVB par la formule :
+        </p>
+        <div class="text-center my-3 fs-6">
+          $$\text{ComposanteCouleur} = \text{Ent}\left(\sqrt{\frac{X_1^2 + X_2^2 + \dots + X_M^2}{M}}\right) \bmod 256$$
+        </div>
+
+        <!-- Exemple -->
+        <div class="card bg-light border-0 shadow-sm p-3 mb-4">
+          <h6 class="fw-bold text-dark mb-2"><i class="bi bi-palette text-primary me-2"></i>Exemple : Pour $M = 4$ codes RVB ($N = 12$) :</h6>
+          <div class="table-responsive mb-2">
+            <table class="table table-bordered table-sm text-center align-middle bg-white mb-0">
+              <tbody>
+                <tr>
+                  <th class="table-primary">T</th>
+                  <td>3</td><td>15</td><td>54</td>
+                  <td>198</td><td>72</td><td>164</td>
+                  <td>32</td><td>52</td><td>0</td>
+                  <td>108</td><td>176</td><td>20</td>
+                </tr>
+                <tr class="text-muted small">
+                  <th>Indice</th>
+                  <td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="small mb-0">
+            <li>Rouge (indices $0, 3, 6, 9$) : $\text{Ent}(\sqrt{(3^2+198^2+32^2+108^2)/4}) \bmod 256 = 113$</li>
+            <li>Vert (indices $1, 4, 7, 10$) : $\text{Ent}(\sqrt{(15^2+72^2+52^2+176^2)/4}) \bmod 256 = 98$</li>
+            <li>Bleu (indices $2, 5, 8, 11$) : $\text{Ent}(\sqrt{(54^2+164^2+0^2+20^2)/4}) \bmod 256 = 86$</li>
+            <li>Nouvelle nuance : <code>RVB(113, 98, 86)</code></li>
+          </ul>
+        </div>
+
+        <!-- Travail demandé -->
+        <div class="card bg-light border-0 shadow-sm p-3 mb-4">
+          <h6 class="fw-bold text-dark mb-2"><i class="bi bi-pencil-square text-primary me-2"></i>Travail demandé :</h6>
+          <ol class="small mb-3 ps-3">
+            <li class="mb-2">Créer l'interface graphique (<strong>Fig-1</strong> : titre <code>Nuance RVB</code>, champ <code>N =</code>, bouton <code>Déterminer</code>, label résultat) et l'enregistrer sous le nom <code>InterfaceNuance.ui</code>.</li>
+            <li>Créer le programme <code>Nuance.py</code> :
+              <ol type="a" class="mt-1">
+                <li class="mb-2">Implémenter la procédure <code>Remplir(@T : TAB, N : Entier)</code> :
+                  <pre class="mt-1 mb-2"><code class="language-algorithm">Procédure Remplir(@T : TAB, N : Entier)
+Début
+  T[0] ← Aléa(0, 255)
+  Pour i de 1 à N - 1 Faire
+    T[i] ← i * (T[i - 1] + N) Mod 256
+  Fin Pour
+Fin</code></pre>
+                  <span class="text-muted">Nouveau type : <code>TAB = Tableau de 99 Entier</code>.</span>
+                </li>
+                <li>Écrire la fonction <code>CodeRVB(T, N)</code> retournant la chaîne <code>"RVB(R, G, B)"</code>.</li>
+                <li>Écrire le module <code>Play</code> déclenché par <code>"Déterminer"</code> :
+                  <ul>
+                    <li>Vide &rarr; <code>"Veuillez saisir un nombre !"</code></li>
+                    <li>Hors $[6, 99]$ ou non multiple de 3 &rarr; <code>"N doit être : 6≤N≤99 et multiple de 3"</code></li>
+                    <li>Valide &rarr; <code>"Nouvelle Nuance : " + CodeRVB(T, N)</code></li>
+                  </ul>
+                </li>
+                <li>Exploiter l'annexe PyQt5 (<code>T = array([int]*99)</code>).</li>
+              </ol>
+            </li>
+          </ol>
+          <div class="table-responsive">
+            <table class="table table-bordered table-sm text-center bg-white mb-0 small" style="max-width: 520px;">
+              <thead class="table-light"><tr><th>Tâche</th><th>Points</th></tr></thead>
+              <tbody>
+                <tr><td class="text-start">1. Interface <code>InterfaceNuance.ui</code></td><td>3</td></tr>
+                <tr><td class="text-start">2.a. <code>Remplir</code> (3) | b. <code>CodeRVB</code> (9.5) | c. <code>Play</code> (3.5) | d. Annexe (1)</td><td>17</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Captures des cas de test (Sujet 4) -->
+        <div class="mb-4">
+          <h6 class="fw-bold text-dark mb-2"><i class="bi bi-window-stack text-primary me-2"></i>Interfaces &amp; Cas de test (<code>InterfaceNuance.ui</code>) :</h6>
+          <div class="row g-3 text-center">
+            <div class="col-sm-6 col-lg">
+              <img src="assets/img/serie10/sujet4_fig1.svg" alt="Nuance RVB Fig-1" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-1</div>
+            </div>
+            <div class="col-sm-6 col-lg">
+              <img src="assets/img/serie10/sujet4_fig2.svg" alt="Nuance RVB Fig-2" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-2</div>
+            </div>
+            <div class="col-sm-6 col-lg">
+              <img src="assets/img/serie10/sujet4_fig3.svg" alt="Nuance RVB Fig-3" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-3</div>
+            </div>
+            <div class="col-sm-6 col-lg">
+              <img src="assets/img/serie10/sujet4_fig4.svg" alt="Nuance RVB Fig-4" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-4</div>
+            </div>
+            <div class="col-sm-6 col-lg">
+              <img src="assets/img/serie10/sujet4_fig5.svg" alt="Nuance RVB Fig-5" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-5</div>
+            </div>
+          </div>
+        </div>
+
+        <details class="d-print-none">
+          <summary class="btn btn-primary btn-sm">✅ Afficher la solution Python (<code>Nuance.py</code>)</summary>
+          <div class="mt-3">
+            <pre><code class="language-python">from PyQt5.uic import loadUi
+from PyQt5.QtWidgets import QApplication
+from numpy import array
+import random
+from math import sqrt
+
+
+def Remplir(T, N):
+    T[0] = random.randint(0, 255)
+    for i in range(1, N):
+        T[i] = (i * (T[i - 1] + N)) % 256
+
+
+def CodeRVB(T, N):
+    M = N // 3
+    sr = 0
+    sg = 0
+    sb = 0
+    for i in range(0, N, 3):
+        sr += T[i] ** 2
+        sg += T[i + 1] ** 2
+        sb += T[i + 2] ** 2
+    r = int(sqrt(sr / M)) % 256
+    g = int(sqrt(sg / M)) % 256
+    b = int(sqrt(sb / M)) % 256
+    return f"RVB({r},{g},{b})"
+
+
+def Play():
+    ch = windows.txt_n.text().strip()
+    if ch == "" or not ch.isdecimal():
+        windows.lbl_res.setText("Veuillez saisir un nombre !")
+    else:
+        N = int(ch)
+        if not (6 <= N <= 99 and N % 3 == 0):
+            windows.lbl_res.setText("N doit être : 6≤N≤99 et multiple de 3")
+        else:
+            Remplir(T, N)
+            windows.lbl_res.setText("Nouvelle Nuance : " + CodeRVB(T, N))
+
+
+T = array([int] * 99)
+app = QApplication([])
+windows = loadUi("InterfaceNuance.ui")
+windows.show()
+windows.btn_determiner.clicked.connect(Play)
+app.exec_()</code></pre>
+          </div>
+        </details>
+      </section>
+
+      <!-- ========================================================
+           SUJET 5 : MONOTONIE D'UNE SUITE
+           ======================================================== -->
+      <section class="mb-5 exercise-section" data-ex-id="ex5" id="exercice-5">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h4 text-primary m-0">Sujet 5 : Monotonie d'une suite</h3>
+          <span class="badge badge-difficulty-medium rounded-pill px-3 py-2">🟡 Session 2026</span>
+        </div>
+
+        <p>
+          On souhaite étudier la monotonie de la suite $U_n$ définie par :
+        </p>
+        <div class="text-center my-3 fs-6">
+          $$\begin{cases} U_0 = x &amp; \text{avec } x \in \mathbb{N} \text{ et } 0 \le x \le 9 \\ U_{n+1} = U_n + (U_0 \bmod 3) - 1 &amp; \forall n \ge 0 \end{cases}$$
+        </div>
+
+        <!-- Exemple -->
+        <div class="card bg-light border-0 shadow-sm p-3 mb-4">
+          <h6 class="fw-bold text-dark mb-2"><i class="bi bi-graph-down text-primary me-2"></i>Exemple : Pour $n = 10$ et $x = 3$ :</h6>
+          <div class="table-responsive mb-2">
+            <table class="table table-bordered table-sm text-center align-middle bg-white mb-0">
+              <tbody>
+                <tr>
+                  <th class="table-primary">T</th>
+                  <td>3</td><td>2</td><td>1</td><td>0</td><td>-1</td><td>-2</td><td>-3</td><td>-4</td><td>-5</td><td>-6</td>
+                </tr>
+                <tr class="text-muted small">
+                  <th>Indice</th>
+                  <td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="small fw-bold text-primary">La suite est <code>strictement décroissante</code></div>
+        </div>
+
+        <!-- Travail demandé -->
+        <div class="card bg-light border-0 shadow-sm p-3 mb-4">
+          <h6 class="fw-bold text-dark mb-2"><i class="bi bi-pencil-square text-primary me-2"></i>Travail demandé :</h6>
+          <ol class="small mb-3 ps-3">
+            <li class="mb-2">Créer l'interface graphique (<strong>Fig-1</strong> : titre <code>Monotonie d'une suite</code>, champs <code>n =</code> et <code>x =</code>, bouton <code>Vérifier</code>, label résultat) et l'enregistrer sous le nom <code>InterfaceSuite.ui</code>.</li>
+            <li>Créer le programme <code>Suite.py</code> :
+              <ol type="a" class="mt-1">
+                <li class="mb-2">Implémenter la procédure <code>Termes(@T : TAB, n, x : Entier)</code> :
+                  <pre class="mt-1 mb-2"><code class="language-algorithm">Procédure Termes(@T : TAB, n, x : Entier)
+Début
+  T[0] ← x
+  Pour i de 1 à n - 1 Faire
+    T[i] ← T[i - 1] + (T[0] Mod 3) - 1
+  Fin Pour
+Fin</code></pre>
+                  <span class="text-muted">Nouveau type : <code>TAB = Tableau de 15 Entier</code>.</span>
+                </li>
+                <li>Écrire la fonction <code>Monotonie(T, n)</code> retournant la monotonie de la suite (<code>"Suite strictement croissante"</code>, <code>"Suite strictement décroissante"</code> ou <code>"Suite constante"</code>).</li>
+                <li>Écrire la fonction <code>Former(T, n)</code> retournant une chaîne composée des <code>n</code> premiers termes séparés par un espace.</li>
+                <li>Écrire le module <code>Play</code> déclenché par <code>"Vérifier"</code> :
+                  <ul>
+                    <li><code>n</code> vide &rarr; <code>"Veuillez saisir le nombre de termes de la suite"</code></li>
+                    <li><code>n</code> hors $[5, 15]$ &rarr; <code>"n doit être : 5 ≤ n ≤ 15"</code></li>
+                    <li><code>x</code> vide &rarr; <code>"Veuillez saisir x"</code></li>
+                    <li><code>x</code> hors $[0, 9]$ &rarr; <code>"x doit être : 0 ≤ x ≤ 9"</code></li>
+                    <li>Valides &rarr; <code>"Termes : " + Former(T, n) + " (" + Monotonie(T, n) + ")"</code></li>
+                  </ul>
+                </li>
+                <li>Exploiter l'annexe PyQt5 (<code>T = array([int]*15)</code>).</li>
+              </ol>
+            </li>
+          </ol>
+          <div class="table-responsive">
+            <table class="table table-bordered table-sm text-center bg-white mb-0 small" style="max-width: 520px;">
+              <thead class="table-light"><tr><th>Tâche</th><th>Points</th></tr></thead>
+              <tbody>
+                <tr><td class="text-start">1. Interface <code>InterfaceSuite.ui</code></td><td>3</td></tr>
+                <tr><td class="text-start">2.a. <code>Termes</code> (3) | b. <code>Monotonie</code> (5) | c. <code>Former</code> (3.5) | d. <code>Play</code> (4.5) | e. Annexe (1)</td><td>17</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Captures des cas de test (Sujet 5) -->
+        <div class="mb-4">
+          <h6 class="fw-bold text-dark mb-2"><i class="bi bi-window-stack text-primary me-2"></i>Interfaces &amp; Cas de test (<code>InterfaceSuite.ui</code>) :</h6>
+          <div class="row g-3 text-center">
+            <div class="col-md-6 col-lg-3">
+              <img src="assets/img/serie10/sujet5_fig1.svg" alt="Monotonie suite Fig-1" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-1</div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <img src="assets/img/serie10/sujet5_fig2.svg" alt="Monotonie suite Fig-2" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-2</div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <img src="assets/img/serie10/sujet5_fig3.svg" alt="Monotonie suite Fig-3" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-3</div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <img src="assets/img/serie10/sujet5_fig4.svg" alt="Monotonie suite Fig-4" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-4</div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <img src="assets/img/serie10/sujet5_fig5.svg" alt="Monotonie suite Fig-5" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-5</div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <img src="assets/img/serie10/sujet5_fig6.svg" alt="Monotonie suite Fig-6" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-6</div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <img src="assets/img/serie10/sujet5_fig7.svg" alt="Monotonie suite Fig-7" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-7</div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <img src="assets/img/serie10/sujet5_fig8.svg" alt="Monotonie suite Fig-8" class="img-fluid rounded shadow-sm">
+              <div class="small fw-bold mt-1">Fig-8</div>
+            </div>
+          </div>
+        </div>
+
+        <details class="d-print-none">
+          <summary class="btn btn-primary btn-sm">✅ Afficher la solution Python (<code>Suite.py</code>)</summary>
+          <div class="mt-3">
+            <pre><code class="language-python">from PyQt5.uic import loadUi
+from PyQt5.QtWidgets import QApplication
+from numpy import array
+
+
+def Termes(T, n, x):
+    T[0] = x
+    for i in range(1, n):
+        T[i] = T[i - 1] + (T[0] % 3) - 1
+
+
+def Monotonie(T, n):
+    if T[1] > T[0]:
+        return "Suite strictement croissante"
+    elif T[1] < T[0]:
+        return "Suite strictement décroissante"
+    else:
+        return "Suite constante"
+
+
+def Former(T, n):
+    ch = str(T[0])
+    for i in range(1, n):
+        ch += " " + str(T[i])
+    return ch
+
+
+def Play():
+    chn = windows.txt_n.text().strip()
+    if chn == "" or not chn.isdecimal():
+        windows.lbl_res.setText("Veuillez saisir le nombre de termes de la suite")
+        return
+    n = int(chn)
+    if not (5 <= n <= 15):
+        windows.lbl_res.setText("n doit être : 5 ≤ n ≤ 15")
+        return
+
+    chx = windows.txt_x.text().strip()
+    if chx == "" or not chx.isdecimal():
+        windows.lbl_res.setText("Veuillez saisir x")
+        return
+    x = int(chx)
+    if not (0 <= x <= 9):
+        windows.lbl_res.setText("x doit être : 0 ≤ x ≤ 9")
+        return
+
+    Termes(T, n, x)
+    windows.lbl_res.setText("Termes : " + Former(T, n) + " (" + Monotonie(T, n) + ")")
+
+
+T = array([int] * 15)
+app = QApplication([])
+windows = loadUi("InterfaceSuite.ui")
+windows.show()
+windows.btn_verifier.clicked.connect(Play)
+app.exec_()</code></pre>
+          </div>
+        </details>
+      </section>
+
+    </article>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-custom py-4 text-center mt-5">
+    <div class="container">
+      <div class="mb-2">
+        <span class="fw-bold text-white">Informatique 4<sup>e</sup> Année Scientifique</span>
+        <span class="mx-2 text-white-50">|</span>
+        <span class="text-light">Bac 2026</span>
+      </div>
+      <div class="small text-white-50 mb-3">
+        Conformité pédagogique aux programmes et conventions officielles 2024-2025
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts JS Locaux -->
+  <script src="assets/js/jquery.min.js"></script>
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/highlight.min.js"></script>
+  <script src="assets/js/hljs.algorithm.js"></script>
+  <script src="assets/js/clipboard.min.js"></script>
+  <script src="assets/js/main-ui.js?v=2"></script>
+  <script src="assets/js/pages.js"></script>
+  <script src="assets/js/draggable.js?v=2"></script>
+  <script src="assets/js/katex.min.js"></script>
+  <script src="assets/js/auto-render.min.js"></script>
+
+  <!-- Highlighting & Clipboard Setup -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof hljs !== 'undefined') {
+        if (typeof hljs.highlightAll === 'function') {
+          hljs.highlightAll();
+        } else if (typeof hljs.initHighlightingOnLoad === 'function') {
+          hljs.initHighlightingOnLoad();
+        }
+      }
+
+      document.querySelectorAll('.language-algorithm, .language-python').forEach(item => {
+        if (!item.parentElement.querySelector('.bd-clipboard')) {
+          const div = document.createElement('div');
+          div.className = 'bd-clipboard d-print-none';
+          const btn = document.createElement('button');
+          btn.className = 'btn-clipboard';
+          btn.type = 'button';
+          btn.innerHTML = '<i class="bi bi-clipboard me-1"></i> Copier';
+          btn.title = "Copier le code";
+          div.appendChild(btn);
+          item.parentElement.insertBefore(div, item);
+        }
+      });
+    });
+  </script>
+
+  <!-- KaTeX Auto-Render Math Setup -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof renderMathInElement === 'function') {
+        try {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {
+          console.error("KaTeX render error:", e);
+        }
+      }
+    });
+  </script>
+
+</body>
+
+</html>

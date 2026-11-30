@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 240" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGradGui" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#edf2f7"/>
+    </linearGradient>
+    <linearGradient id="qtHeaderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#41b883"/>
+      <stop offset="100%" stop-color="#35495e"/>
+    </linearGradient>
+    <linearGradient id="btnGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <filter id="dropGui" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Container Box -->
+  <rect x="10" y="10" width="640" height="220" rx="16" fill="url(#bgGradGui)" stroke="#cbd5e1" stroke-width="2" filter="url(#dropGui)"/>
+
+  <!-- Left Side: QtDesigner Form (.ui) -->
+  <g transform="translate(30, 30)">
+    <rect x="0" y="0" width="180" height="170" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2" filter="url(#dropGui)"/>
+    <rect x="0" y="0" width="180" height="30" rx="10" fill="url(#qtHeaderGrad)"/>
+    <!-- Window Controls dots -->
+    <circle cx="15" cy="15" r="4" fill="#ef4444"/>
+    <circle cx="28" cy="15" r="4" fill="#f59e0b"/>
+    <circle cx="41" cy="15" r="4" fill="#10b981"/>
+    <text x="100" y="20" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="#ffffff">interface.ui (Qt)</text>
+
+    <!-- Widgets inside Form -->
+    <text x="15" y="55" font-family="sans-serif" font-size="11" fill="#475569" font-weight="600">QLabel</text>
+    <rect x="15" y="65" width="150" height="24" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="22" y="81" font-family="monospace" font-size="10" fill="#64748b">QLineEdit (input)</text>
+
+    <rect x="35" y="105" width="110" height="28" rx="6" fill="url(#btnGrad)"/>
+    <text x="90" y="123" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#ffffff">QPushButton</text>
+
+    <text x="90" y="155" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#41b883">Conception QtDesigner</text>
+  </g>
+
+  <!-- Center Arrow + Python loadUi() -->
+  <g transform="translate(230, 90)">
+    <path d="M 0 35 L 140 35" stroke="#3b82f6" stroke-width="3" stroke-dasharray="6,4"/>
+    <polygon points="140,28 155,35 140,42" fill="#3b82f6"/>
+    
+    <rect x="15" y="0" width="125" height="24" rx="12" fill="#dbeafe" stroke="#3b82f6"/>
+    <text x="77" y="16" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#1e40af">loadUi(".ui")</text>
+
+    <rect x="10" y="46" width="135" height="24" rx="12" fill="#fef3c7" stroke="#f59e0b"/>
+    <text x="77" y="62" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#92400e">clicked.connect()</text>
+  </g>
+
+  <!-- Right Side: Executing Python App -->
+  <g transform="translate(420, 30)">
+    <rect x="0" y="0" width="200" height="170" rx="10" fill="#0f172a" stroke="#3b82f6" stroke-width="2" filter="url(#dropGui)"/>
+    <!-- Header -->
+    <rect x="0" y="0" width="200" height="30" rx="10" fill="#1e293b"/>
+    <circle cx="15" cy="15" r="4" fill="#ef4444"/>
+    <circle cx="28" cy="15" r="4" fill="#f59e0b"/>
+    <circle cx="41" cy="15" r="4" fill="#10b981"/>
+    <text x="110" y="20" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#38bdf8">Application PyQt5</text>
+
+    <!-- Python execution logs / Code -->
+    <text x="15" y="55" font-family="monospace" font-size="11" fill="#38bdf8">app = QApplication([])</text>
+    <text x="15" y="75" font-family="monospace" font-size="11" fill="#f1f5f9">form = loadUi("...")</text>
+    <text x="15" y="95" font-family="monospace" font-size="11" fill="#4ade80">form.show()</text>
+    <text x="15" y="115" font-family="monospace" font-size="11" fill="#fbbf24">form.btn.connect()</text>
+    <text x="15" y="145" font-family="sans-serif" font-size="11" font-weight="700" fill="#60a5fa">⚡ Application active</text>
+  </g>
+</svg>

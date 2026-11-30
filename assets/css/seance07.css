@@ -1,0 +1,93 @@
+/* =========================================================
+   STYLE SPÉCIFIQUE - SÉANCE 7 : Interfaces Graphiques PyQt5
+   4ème Année Scientifique (Bac 2026)
+   ========================================================= */
+
+/* Fenêtre simulée QtDesigner / PyQt5 */
+.qt-window-mockup {
+  background: #f1f5f9;
+  border: 2px solid #94a3b8;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.qt-titlebar {
+  background: linear-gradient(90deg, #1e293b, #334155);
+  color: #f8fafc;
+  padding: 0.5rem 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.qt-window-controls {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.qt-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.qt-dot-min { background: #fbbf24; }
+.qt-dot-max { background: #34d399; }
+.qt-dot-close { background: #f87171; }
+
+.qt-body {
+  padding: 1.25rem;
+  color: #0f172a;
+}
+
+.qt-widget-badge {
+  font-family: monospace;
+  font-size: 0.72rem;
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #7dd3fc;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+}
+
+/* Console de trace PyQt5 */
+.qt-trace-box {
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  font-family: monospace;
+  font-size: 0.82rem;
+}
+
+.qt-trace-line {
+  padding: 0.2rem 0;
+  border-bottom: 1px dashed #1e293b;
+}
+
+.qt-trace-line:last-child {
+  border-bottom: none;
+}
+
+/* Figures de cours */
+.course-figure {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+  text-align: center;
+}
+
+.course-figure img {
+  max-height: 240px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}

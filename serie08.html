@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Série N°8 : Devoir de Synthèse N°1 - Informatique 4SC (Bac 2026)</title>
+
+  <!-- Métadonnées SEO & Description -->
+  <meta name="description"
+    content="Série d'exercices N°8 (Devoir de Synthèse N°1 - Lycée H. Sousse 1) d'Informatique pour 4ème Année Scientifique (Bac 2026) : Analyse de fonctions, trace d'algorithmes, modularité, tableaux parallèles et chaînes de caractères.">
+
+  <!-- Dépendances locales -->
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/atom-one-dark.min.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
+  <link rel="stylesheet" href="assets/css/katex.min.css">
+  <link rel="stylesheet" href="assets/css/serie07.css?v=3">
+</head>
+
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="modern-header d-print-none sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+      <div class="container-fluid px-md-4">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <i class="bi bi-cpu-fill text-primary"></i>
+          <span>Informatique 4<sup>e</sup> SC</span>
+          <span class="brand-badge">Bac 2026</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#aside_navbar"
+          aria-controls="aside_navbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="aside_navbar">
+          <!-- Le menu déroulant des exercices est généré automatiquement par pages.js -->
+        </div>
+        <div class="d-flex align-items-center gap-2 ms-auto mt-2 mt-lg-0">
+          <a href="serie07.html" class="btn btn-outline-info btn-sm rounded-pill px-3 py-1">
+            <i class="bi bi-arrow-left me-1"></i> Série 7
+          </a>
+          <button id="theme-toggle-btn" class="btn btn-outline-secondary btn-sm rounded-pill px-3 py-1" type="button">
+            🌙 <span class="d-none d-sm-inline ms-1">Mode Sombre</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section text-center d-print-none py-4 mb-3">
+    <div class="container">
+      <div class="d-flex justify-content-center flex-wrap gap-2 mb-2">
+        <span class="badge bg-primary px-3 py-1"><i class="bi bi-journal-text me-1"></i>Devoir de Synthèse N°1</span>
+        <span class="badge bg-secondary px-2 py-1">Lycée secondaire H. Sousse 1</span>
+        <span class="badge bg-info text-dark px-2 py-1">4<sup>e</sup> Sc. Expérimentales, Techniques &amp; Mathématiques</span>
+        <span class="badge bg-warning text-dark px-2 py-1"><i class="bi bi-clock me-1"></i>Durée : 1h30 • Coeff : 1</span>
+      </div>
+      <h1 class="hero-title display-6 fw-bold mb-2">Série N°8 : Devoir de Synthèse N°1</h1>
+      <p class="text-muted mb-0">Analyse de sous-programmes, trace d'exécution, modularité, tableaux parallèles (<code>TP</code>, <code>TL</code>) et chaînes de caractères.</p>
+    </div>
+  </section>
+
+  <!-- Contenu principal -->
+  <main class="container my-4">
+    <article>
+      <h2 class="border-bottom pb-2 mb-4">Série N°8 : Devoir de Synthèse N°1</h2>
+
+      <!-- ========================================================
+           EXERCICE 1 : VRAI / FAUX (4 POINTS)
+           ======================================================== -->
+      <section class="mb-5 exercise-section" data-ex-id="ex1" id="exercice-1">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h4 text-primary m-0">Exercice 1 : Analyse de modules (4 points)</h3>
+          <span class="badge badge-difficulty-easy rounded-pill px-3 py-2">🟢 Facile</span>
+        </div>
+
+        <p class="fw-bold text-secondary mb-3">
+          Pour chacune des propositions suivantes, mettre la lettre <strong>V</strong> si la proposition est correcte, ou la lettre <strong>F</strong> sinon.
+        </p>
+
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle">
+            <thead class="table-light text-center">
+              <tr>
+                <th style="width: 45%;">Module</th>
+                <th style="width: 55%;">Propositions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- F1 -->
+              <tr>
+                <td>
+                  <pre class="m-0"><code class="language-algorithm">Fonction F1(N : Entier) : Entier
+Début
+  ch ← Convch(N)
+  X ← ch[0]
+  Pour i de 0 à Long(ch) - 1 Faire
+    Si ch[i] &lt; X Alors
+      X ← ch[i]
+    Fin Si
+  Fin Pour
+  Retourner Valeur(X)
+Fin</code></pre>
+                </td>
+                <td>
+                  <div class="d-flex flex-column gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                      <select class="trace-select form-select form-select-sm w-auto text-center fw-bold" data-answer="F" aria-label="F1 proposition 1">
+                        <option value="">--</option>
+                        <option value="V">V</option>
+                        <option value="F">F</option>
+                      </select>
+                      <span>L'appel <code>F1(452331)</code> retourne l'entier <code>15</code></span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <select class="trace-select form-select form-select-sm w-auto text-center fw-bold" data-answer="V" aria-label="F1 proposition 2">
+                        <option value="">--</option>
+                        <option value="V">V</option>
+                        <option value="F">F</option>
+                      </select>
+                      <span>L'appel <code>F1(9427)</code> retourne l'entier <code>2</code></span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <select class="trace-select form-select form-select-sm w-auto text-center fw-bold" data-answer="F" aria-label="F1 proposition 3">
+                        <option value="">--</option>
+                        <option value="V">V</option>
+                        <option value="F">F</option>
+                      </select>
+                      <span>La fonction retourne la somme des chiffres de <code>N</code></span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <select class="trace-select form-select form-select-sm w-auto text-center fw-bold" data-answer="V" aria-label="F1 proposition 4">
+                        <option value="">--</option>
+                        <option value="V">V</option>
+                        <option value="F">F</option>
+                      </select>
+                      <span>La fonction retourne le plus petit chiffre de <code>N</code></span>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- F2 -->
+              <tr>
+                <td>
+                  <pre class="m-0"><code class="language-algorithm">Fonction F2(ch : Chaîne) : Entier
+Début
+  n ← 0
+  Pour i de 0 à Long(ch) - 1 Faire
+    Si "0" ≤ ch[i] ≤ "9" Alors
+      n ← n + 1
+    Fin Si
+  Fin Pour
+  Retourner n
+Fin</code></pre>
+                </td>
+                <td>
+                  <p class="mb-2 fw-semibold">L'exécution de l'appel <code>Ecrire(F2("A0d3k8L1"))</code> affiche à l'écran :</p>
+                  <div class="d-flex flex-column gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                      <select class="trace-select form-select form-select-sm w-auto text-center fw-bold" data-answer="F" aria-label="F2 proposition 1">
+                        <option value="">--</option>
+                        <option value="V">V</option>
+                        <option value="F">F</option>
+                      </select>
+                      <span><code>10</code></span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <select class="trace-select form-select form-select-sm w-auto text-center fw-bold" data-answer="V" aria-label="F2 proposition 2">
+                        <option value="">--</option>
+                        <option value="V">V</option>
+                        <option value="F">F</option>
+                      </select>
+                      <span><code>4</code></span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <select class="trace-select form-select form-select-sm w-auto text-center fw-bold" data-answer="F" aria-label="F2 proposition 3">
+                        <option value="">--</option>
+                        <option value="V">V</option>
+                        <option value="F">F</option>
+                      </select>
+                      <span><code>12</code></span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <select class="trace-select form-select form-select-sm w-auto text-center fw-bold" data-answer="F" aria-label="F2 proposition 4">
+                        <option value="">--</option>
+                        <option value="V">V</option>
+                        <option value="F">F</option>
+                      </select>
+                      <span><code>0</code></span>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- F3 -->
+              <tr>
+                <td>
+                  <pre class="m-0"><code class="language-algorithm">Fonction F3(n : Entier) : Entier
+Début
+  s ← 0
+  Pour i de 1 à n Faire
+    Si n mod i = 0 Alors
+      s ← s + i
+    Fin Si
+  Fin Pour
+  Retourner s
+Fin</code></pre>
+                </td>
+                <td>
+                  <div class="d-flex flex-column gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                      <select class="trace-select form-select form-select-sm w-auto text-center fw-bold" data-answer="V" aria-label="F3 proposition 1">
+                        <option value="">--</option>
+                        <option value="V">V</option>
+                        <option value="F">F</option>
+                      </select>
+                      <span>La fonction est transformable en procédure</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <select class="trace-select form-select form-select-sm w-auto text-center fw-bold" data-answer="F" aria-label="F3 proposition 2">
+                        <option value="">--</option>
+                        <option value="V">V</option>
+                        <option value="F">F</option>
+                      </select>
+                      <span>Le mode de passage de <code>n</code> est par adresse</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <select class="trace-select form-select form-select-sm w-auto text-center fw-bold" data-answer="F" aria-label="F3 proposition 3">
+                        <option value="">--</option>
+                        <option value="V">V</option>
+                        <option value="F">F</option>
+                      </select>
+                      <span>La fonction retourne la somme des diviseurs pairs de <code>n</code></span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <select class="trace-select form-select form-select-sm w-auto text-center fw-bold" data-answer="V" aria-label="F3 proposition 4">
+                        <option value="">--</option>
+                        <option value="V">V</option>
+                        <option value="F">F</option>
+                      </select>
+                      <span>La fonction calcule la somme des diviseurs de <code>n</code></span>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- F4 -->
+              <tr>
+                <td>
+                  <pre class="m-0"><code class="language-algorithm">Fonction F4(a : Entier, b : Entier) : Entier
+Début
+  p ← 1
+  Pour x de 0 à b - 1 Faire
+    p ← p * a
+  Fin Pour
+  Retourner p
+Fin</code></pre>
+                </td>
+                <td>
+                  <div class="d-flex flex-column gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                      <select class="trace-select form-select form-select-sm w-auto text-center fw-bold" data-answer="V" aria-label="F4 proposition 1">
+                        <option value="">--</option>
+                        <option value="V">V</option>
+                        <option value="F">F</option>
+                      </select>
+                      <span>La fonction retrouve la valeur de $a^b$</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <select class="trace-select form-select form-select-sm w-auto text-center fw-bold" data-answer="F" aria-label="F4 proposition 2">
+                        <option value="">--</option>
+                        <option value="V">V</option>
+                        <option value="F">F</option>
+                      </select>
+                      <span>La fonction détermine la valeur de $b^a$</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <select class="trace-select form-select form-select-sm w-auto text-center fw-bold" data-answer="F" aria-label="F4 proposition 3">
+                        <option value="">--</option>
+                        <option value="V">V</option>
+                        <option value="F">F</option>
+                      </select>
+                      <span>La fonction est valable uniquement lorsque $a \ge 0$</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <select class="trace-select form-select form-select-sm w-auto text-center fw-bold" data-answer="V" aria-label="F4 proposition 4">
+                        <option value="">--</option>
+                        <option value="V">V</option>
+                        <option value="F">F</option>
+                      </select>
+                      <span>La fonction est valable uniquement lorsque $b \ge 0$</span>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="mt-3 d-print-none">
+          <summary class="btn btn-outline-primary btn-sm">💡 Afficher les explications</summary>
+          <div class="alert alert-light border mt-2 small mb-0">
+            <ul class="mb-0 ps-3">
+              <li><strong>F1 :</strong> Recherche du plus petit caractère chiffre dans <code>ch = Convch(N)</code> puis conversion en entier. Ainsi <code>F1(452331) = 1</code> et <code>F1(9427) = 2</code>.</li>
+              <li><strong>F2 :</strong> Compte le nombre de chiffres (caractères entre <code>"0"</code> et <code>"9"</code>) dans <code>ch</code>. Dans <code>"A0d3k8L1"</code>, il y a 4 chiffres (<code>0, 3, 8, 1</code>).</li>
+              <li><strong>F3 :</strong> Parcourt tous les entiers <code>i</code> de <code>1</code> à <code>n</code> et additionne tous les diviseurs de <code>n</code>. Le paramètre <code>n</code> est passé par valeur (absence de <code>@</code>), et toute fonction est transformable en procédure.</li>
+              <li><strong>F4 :</strong> Multiplie <code>p</code> par <code>a</code> exactement <code>b</code> fois ($a^b$). Pour $b &lt; 0$, la boucle ne s'exécute pas et le type de retour étant <code>Entier</code>, le résultat serait incorrect (seul $b \ge 0$ est valide).</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- ========================================================
+           EXERCICE 2 : TRACE & MODULARITÉ (4 POINTS)
+           ======================================================== -->
+      <section class="mb-5 exercise-section" data-ex-id="ex2" id="exercice-2">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h4 text-primary m-0">Exercice 2 : Paramètres &amp; Trace d'exécution (4 points)</h3>
+          <span class="badge badge-difficulty-medium rounded-pill px-3 py-2">🟡 Moyen</span>
+        </div>
+
+        <p class="mb-3">Soient les algorithmes suivants :</p>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <pre class="m-0 h-100"><code class="language-algorithm">Algorithme Exercice
+Début
+  Pour i de 1 à 100 Faire
+    Si Test(i) Alors
+      Ecrire(i)
+    Fin Si
+  Fin Pour
+Fin</code></pre>
+          </div>
+          <div class="col-md-6">
+            <pre class="m-0 h-100"><code class="language-algorithm">Fonction Test(N : Entier) : Booléen
+Début
+  D ← N div 2
+  TantQue (D &gt; 1) et (N mod D ≠ 0) Faire
+    D ← D - 1
+  Fin TantQue
+  Retourner (D = 1)
+Fin</code></pre>
+          </div>
+        </div>
+
+        <!-- Question 1 -->
+        <h5 class="fw-bold text-dark mb-2">1. Remplir le tableau suivant par tout objet et tout paramètre utilisé dans les algorithmes ci-dessus :</h5>
+        <div class="table-responsive mb-4">
+          <table class="table table-bordered text-center align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Objets globaux</th>
+                <th>Objets locaux</th>
+                <th>Paramètres formels</th>
+                <th>Paramètres effectifs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <input type="text" class="trace-input form-control form-control-sm text-center"
+                    data-answer="i|i, Test" placeholder="ex: i">
+                </td>
+                <td>
+                  <input type="text" class="trace-input form-control form-control-sm text-center"
+                    data-answer="D" placeholder="ex: ...">
+                </td>
+                <td>
+                  <input type="text" class="trace-input form-control form-control-sm text-center"
+                    data-answer="N" placeholder="ex: ...">
+                </td>
+                <td>
+                  <input type="text" class="trace-input form-control form-control-sm text-center"
+                    data-answer="i" placeholder="ex: ...">
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Question 2 -->
+        <h5 class="fw-bold text-dark mb-2">2. Remplir le tableau par le résultat de chacun des appels suivants :</h5>
+        <div class="table-responsive mb-4" style="max-width: 450px;">
+          <table class="table table-bordered text-center align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Appel</th>
+                <th>Résultat (Vrai / Faux)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Test(11)</code></td>
+                <td>
+                  <input type="text" class="trace-input form-control form-control-sm text-center"
+                    data-answer="Vrai|True|V" placeholder="Vrai / Faux">
+                </td>
+              </tr>
+              <tr>
+                <td><code>Test(10)</code></td>
+                <td>
+                  <input type="text" class="trace-input form-control form-control-sm text-center"
+                    data-answer="Faux|False|F" placeholder="Vrai / Faux">
+                </td>
+              </tr>
+              <tr>
+                <td><code>Test(17)</code></td>
+                <td>
+                  <input type="text" class="trace-input form-control form-control-sm text-center"
+                    data-answer="Vrai|True|V" placeholder="Vrai / Faux">
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Question 3 -->
+        <h5 class="fw-bold text-dark mb-2">3. Cocher l'unique affirmation correcte :</h5>
+        <div class="qcm-exercise no-page-break-inside" data-correct="3" data-scrambled="false" data-tries="2">
+          <div class="question">
+            <p class="mb-2">L'algorithme <code>Exercice</code> affiche :</p>
+          </div>
+          <ul class="propositions">
+            <li>Les carrés parfaits entre 1 et 100, exemples : $\text{racine}(25) = 5$, $\text{racine}(36) = 6$, etc.</li>
+            <li>Les nombres impairs entre 1 et 100</li>
+            <li>Les nombres premiers entre 1 et 100</li>
+            <li>La liste des diviseurs des nombres compris entre 1 et 100</li>
+          </ul>
+        </div>
+
+        <details class="mt-3 d-print-none">
+          <summary class="btn btn-outline-primary btn-sm">💡 Afficher la trace détaillée</summary>
+          <div class="alert alert-light border mt-2 small mb-0">
+            <ul class="mb-0 ps-3">
+              <li><code>Test(11)</code> : $D = 11 \text{ div } 2 = 5$. Aucun $D \in \{5, 4, 3, 2\}$ ne divise $11$, donc la boucle s'arrête à $D = 1 \implies \text{Vrai}$.</li>
+              <li><code>Test(10)</code> : $D = 10 \text{ div } 2 = 5$. Comme $10 \bmod 5 = 0$, la boucle s'arrête immédiatement à $D = 5 \neq 1 \implies \text{Faux}$.</li>
+              <li><code>Test(17)</code> : $D = 17 \text{ div } 2 = 8$. Aucun $D \in \{8, \dots, 2\}$ ne divise $17$, donc la boucle s'arrête à $D = 1 \implies \text{Vrai}$.</li>
+              <li>Pour $i = 1$, $D = 1 \text{ div } 2 = 0 \implies D = 1$ est Faux. Pour $i \ge 2$, <code>Test(i)</code> teste s'il n'existe aucun diviseur de $i$ dans $[2, i \text{ div } 2]$, c'est-à-dire si $i$ est <strong>premier</strong>.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- ========================================================
+           EXERCICE 3 : PROBLÈME DE SYNTHÈSE (12 POINTS)
+           ======================================================== -->
+      <section class="mb-5 exercise-section" data-ex-id="ex3" id="exercice-3">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h4 text-primary m-0">Exercice 3 : Centre de formation en langues (12 points)</h3>
+          <span class="badge badge-difficulty-hard rounded-pill px-3 py-2">🔴 Synthèse</span>
+        </div>
+
+        <p>
+          Un centre de formation propose des formations spécifiques en trois langues : <strong>Français</strong>, <strong>Anglais</strong> et <strong>Allemand</strong>.
+          En tant qu'expert en informatique, on vous a confié le développement d'un programme qui permet de :
+        </p>
+
+        <ol class="mb-4">
+          <li class="mb-2">
+            Remplir le tableau <code>TP</code> par les noms complets des <code>N</code> participants aux formations ($1 \le N \le 100$).
+            Sachant que le nom d'un participant doit obligatoirement être formé de <strong>deux mots</strong> composés uniquement de lettres alphabétiques et séparés par <strong>un seul espace</strong>, tout en respectant le format suivant : <code>« Prénom Nom »</code>.
+            <div class="alert alert-warning py-2 px-3 mt-2 mb-0 small">
+              <strong>NB :</strong> On suppose que le tableau <code>TP</code> est formé par des chaînes distinctes. On ne demande pas de vérifier cette contrainte dans le programme.
+            </div>
+          </li>
+          <li class="mb-2">
+            Remplir le tableau <code>TL</code> par les choix de chacun des participants de la façon suivante. On saisit la lettre :
+            <ul>
+              <li><code>"F"</code> si le participant a choisi la langue française.</li>
+              <li><code>"E"</code> s'il veut se former en langue anglaise.</li>
+              <li><code>"D"</code> pour la langue allemande.</li>
+            </ul>
+            Le choix d'un participant est soumis aux contraintes suivantes :
+            <ul>
+              <li>Le participant doit faire <strong>au moins un choix</strong> entre les trois disponibles.</li>
+              <li>L'absence d'une lettre signifie que le participant n'est pas inscrit dans la formation.</li>
+              <li>On accepte uniquement les lettres <code>"F"</code>, <code>"E"</code> et <code>"D"</code>, <strong>sans répétition</strong>, l'ordre des lettres est sans importance.</li>
+            </ul>
+            <em>Exemple :</em> <code>"Ali Salhi"</code> veut poursuivre une formation en français et en allemand. Son choix est comme suit : <code>"FD"</code>.
+          </li>
+          <li class="mb-2">
+            Saisir un caractère <code>CL</code> représentant l'une des langues enseignées : <code>"F"</code>, <code>"E"</code> ou <code>"D"</code>.
+          </li>
+          <li>
+            Afficher la liste des participants qui veulent se former dans cette langue (<code>CL</code>). Si aucun participant n'a choisi la langue mentionnée (<code>CL</code>), le programme affichera : <code>"Aucun Participant !"</code>.
+          </li>
+        </ol>
+
+        <!-- Exemple visuel -->
+        <div class="card bg-light border-0 shadow-sm p-3 mb-4">
+          <h6 class="fw-bold text-dark mb-2"><i class="bi bi-table text-primary me-2"></i>Exemple : Pour $N = 5$, les tableaux <code>TP</code> et <code>TL</code> suivants :</h6>
+          <div class="table-responsive mb-3">
+            <table class="table table-bordered table-sm text-center align-middle mb-0 bg-white">
+              <tbody>
+                <tr>
+                  <th class="table-primary" style="width: 60px;">TP</th>
+                  <td><code>"Ali Salhi"</code></td>
+                  <td><code>"Safa Drira"</code></td>
+                  <td><code>"Mohamed Tounsi"</code></td>
+                  <td><code>"Ala Amara"</code></td>
+                  <td><code>"Rim Soltane"</code></td>
+                </tr>
+                <tr class="text-muted small">
+                  <th>Indice</th>
+                  <td>0</td>
+                  <td>1</td>
+                  <td>2</td>
+                  <td>3</td>
+                  <td>4</td>
+                </tr>
+                <tr>
+                  <th class="table-info">TL</th>
+                  <td><code>"FD"</code></td>
+                  <td><code>"DEF"</code></td>
+                  <td><code>"D"</code></td>
+                  <td><code>"FE"</code></td>
+                  <td><code>"ED"</code></td>
+                </tr>
+                <tr class="text-muted small">
+                  <th>Indice</th>
+                  <td>0</td>
+                  <td>1</td>
+                  <td>2</td>
+                  <td>3</td>
+                  <td>4</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small mb-1">Si <code>CL = "F"</code>, le programme affiche :</p>
+          <pre class="bg-white border rounded p-2 mb-0 small"><code>Liste de participants dans la formation en langue Française :
+- Ali Salhi
+- Safa Drira
+- Ala Amara</code></pre>
+        </div>
+
+        <!-- Travail demandé -->
+        <div class="card bg-light border-0 shadow-sm p-3 mb-4">
+          <h6 class="fw-bold text-dark mb-1"><i class="bi bi-pencil-square text-primary me-2"></i>Travail demandé :</h6>
+          <ol class="small text-dark mb-0 ps-3">
+            <li>Écrire l'algorithme du programme principal, solution de ce problème, en le décomposant en modules.</li>
+            <li>Développer l'algorithme de chaque module envisagé.</li>
+          </ol>
+          <p class="small text-muted mt-2 mb-0"><strong>N.B :</strong> Le <strong>T.D.N.T</strong>, le <strong>T.D.O.G</strong> et les <strong>T.D.O.L</strong> sont exigés.</p>
+        </div>
+
+        <!-- Correction complète -->
+        <details class="d-print-none">
+          <summary class="btn btn-primary btn-sm">✅ Afficher la correction complète (Algorithme &amp; Python)</summary>
+          <div class="mt-3">
+
+            <!-- TDNT & TDOG -->
+            <div class="row g-3 mb-3">
+              <div class="col-md-5">
+                <h6 class="fw-bold text-primary">T.D.N.T (Tableau de Déclaration des Nouveaux Types)</h6>
+                <table class="table table-bordered table-sm text-center">
+                  <thead class="table-light">
+                    <tr>
+                      <th>Type</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>Tab = Tableau de 100 Chaîne</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="col-md-7">
+                <h6 class="fw-bold text-primary">T.D.O.G (Tableau de Déclaration des Objets Globaux)</h6>
+                <table class="table table-bordered table-sm text-center">
+                  <thead class="table-light">
+                    <tr>
+                      <th>Objet</th>
+                      <th>Type / Nature</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>N</code></td><td>Entier</td></tr>
+                    <tr><td><code>TP, TL</code></td><td>Tab</td></tr>
+                    <tr><td><code>CL</code></td><td>Caractère</td></tr>
+                    <tr><td><code>Saisie_N</code></td><td>Fonction</td></tr>
+                    <tr><td><code>Remplir, Saisie_Langue, Afficher</code></td><td>Procédures</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Programme Principal -->
+            <h6 class="fw-bold text-primary mt-3">1. Algorithme du Programme Principal</h6>
+            <pre><code class="language-algorithm">Algorithme Centre_Formation
+Début
+  N ← Saisie_N()
+  Remplir(TP, TL, N)
+  Saisie_Langue(CL)
+  Afficher(TP, TL, N, CL)
+Fin</code></pre>
+
+            <!-- Modules -->
+            <h6 class="fw-bold text-primary mt-4">2. Développement des Modules</h6>
+
+            <pre><code class="language-algorithm">Fonction Saisie_N() : Entier
+Début
+  Répéter
+    Ecrire("Donner le nombre de participants (1..100) : ")
+    Lire(n)
+  Jusqu'à (1 ≤ n ≤ 100)
+  Retourner n
+Fin</code></pre>
+            <p class="small text-muted"><strong>TDOL (Saisie_N) :</strong> <code>n : Entier</code></p>
+
+            <pre><code class="language-algorithm">Fonction Verif_Nom(nom : Chaîne) : Booléen
+Début
+  p ← Pos(" ", nom)
+  Si (p ≤ 0) ou (p = Long(nom) - 1) Alors
+    Retourner Faux
+  Fin Si
+  prenom ← Sous_chaine(nom, 0, p)
+  famille ← Sous_chaine(nom, p + 1, Long(nom))
+  Si Pos(" ", famille) ≠ -1 Alors
+    Retourner Faux
+  Fin Si
+  Retourner Est_Alpha(prenom) et Est_Alpha(famille)
+Fin
+
+Fonction Est_Alpha(ch : Chaîne) : Booléen
+Début
+  i ← 0
+  TantQue (i &lt; Long(ch)) et ("A" ≤ Majus(ch[i]) ≤ "Z") Faire
+    i ← i + 1
+  Fin TantQue
+  Retourner (i = Long(ch))
+Fin</code></pre>
+            <p class="small text-muted">
+              <strong>TDOL (Verif_Nom) :</strong> <code>p : Entier</code> ; <code>prenom, famille : Chaîne</code> ; <code>Est_Alpha : Fonction</code>.<br>
+              <strong>TDOL (Est_Alpha) :</strong> <code>i : Entier</code>.
+            </p>
+
+            <pre><code class="language-algorithm">Fonction Verif_Choix(ch : Chaîne) : Booléen
+Début
+  Si (Long(ch) &lt; 1) ou (Long(ch) &gt; 3) Alors
+    Retourner Faux
+  Fin Si
+  ok ← Vrai
+  i ← 0
+  TantQue (i &lt; Long(ch)) et (ok) Faire
+    Si Non (ch[i] dans ["F", "E", "D"]) Alors
+      ok ← Faux
+    Sinon
+      j ← 0
+      TantQue (j &lt; i) et (ch[j] ≠ ch[i]) Faire
+        j ← j + 1
+      Fin TantQue
+      Si j &lt; i Alors
+        ok ← Faux
+      Fin Si
+    Fin Si
+    i ← i + 1
+  Fin TantQue
+  Retourner ok
+Fin</code></pre>
+            <p class="small text-muted"><strong>TDOL (Verif_Choix) :</strong> <code>i, j : Entier</code> ; <code>ok : Booléen</code>.</p>
+
+            <pre><code class="language-algorithm">Procédure Remplir(@TP : Tab, @TL : Tab, n : Entier)
+Début
+  Pour i de 0 à n - 1 Faire
+    Répéter
+      Ecrire("Participant ", i + 1, " (Prénom Nom) : ")
+      Lire(TP[i])
+    Jusqu'à Verif_Nom(TP[i])
+    Répéter
+      Ecrire("Choix de langues (F, E, D) : ")
+      Lire(TL[i])
+    Jusqu'à Verif_Choix(TL[i])
+  Fin Pour
+Fin</code></pre>
+            <p class="small text-muted"><strong>TDOL (Remplir) :</strong> <code>i : Entier</code> ; <code>Verif_Nom, Verif_Choix : Fonctions</code>.</p>
+
+            <pre><code class="language-algorithm">Procédure Saisie_Langue(@cl : Caractère)
+Début
+  Répéter
+    Ecrire("Langue recherchée (F, E ou D) : ")
+    Lire(cl)
+  Jusqu'à cl dans ["F", "E", "D"]
+Fin</code></pre>
+
+            <pre><code class="language-algorithm">Procédure Afficher(TP : Tab, TL : Tab, n : Entier, cl : Caractère)
+Début
+  nb ← 0
+  Pour i de 0 à n - 1 Faire
+    Si Pos(cl, TL[i]) ≠ -1 Alors
+      Si nb = 0 Alors
+        Selon cl Faire
+          "F" : lib ← "Française"
+          "E" : lib ← "Anglaise"
+          "D" : lib ← "Allemande"
+        Fin Selon
+        Ecrire("Liste de participants dans la formation en langue ", lib, " :")
+      Fin Si
+      Ecrire("- ", TP[i])
+      nb ← nb + 1
+    Fin Si
+  Fin Pour
+  Si nb = 0 Alors
+    Ecrire("Aucun Participant !")
+  Fin Si
+Fin</code></pre>
+            <p class="small text-muted"><strong>TDOL (Afficher) :</strong> <code>i, nb : Entier</code> ; <code>lib : Chaîne</code>.</p>
+
+            <!-- Implémentation Python -->
+            <h6 class="fw-bold text-primary mt-4">3. Implémentation en Python 3 (avec <code>numpy</code>)</h6>
+            <pre><code class="language-python">from numpy import array
+
+
+def saisie_n():
+    n = int(input("Donner le nombre de participants (1..100) : "))
+    while not (1 <= n <= 100):
+        n = int(input("Donner le nombre de participants (1..100) : "))
+    return n
+
+
+def est_alpha(ch):
+    i = 0
+    while i < len(ch) and "A" <= ch[i].upper() <= "Z":
+        i += 1
+    return i == len(ch)
+
+
+def verif_nom(nom):
+    p = nom.find(" ")
+    if p <= 0 or p == len(nom) - 1:
+        return False
+    prenom = nom[:p]
+    famille = nom[p + 1:]
+    if " " in famille:
+        return False
+    return est_alpha(prenom) and est_alpha(famille)
+
+
+def verif_choix(ch):
+    if not (1 <= len(ch) <= 3):
+        return False
+    for i in range(len(ch)):
+        if ch[i] not in ("F", "E", "D"):
+            return False
+        if ch[i] in ch[:i]:
+            return False
+    return True
+
+
+def remplir(tp, tl, n):
+    for i in range(n):
+        tp[i] = input(f"Participant {i + 1} (Prénom Nom) : ")
+        while not verif_nom(tp[i]):
+            tp[i] = input(f"Invalide ! Participant {i + 1} (Prénom Nom) : ")
+
+        tl[i] = input("Choix de langues (F, E, D) : ")
+        while not verif_choix(tl[i]):
+            tl[i] = input("Invalide ! Choix de langues (F, E, D) : ")
+
+
+def saisie_langue():
+    cl = input("Langue recherchée (F, E ou D) : ")
+    while cl not in ("F", "E", "D"):
+        cl = input("Langue recherchée (F, E ou D) : ")
+    return cl
+
+
+def afficher(tp, tl, n, cl):
+    libelles = {"F": "Française", "E": "Anglaise", "D": "Allemande"}
+    nb = 0
+    for i in range(n):
+        if cl in tl[i]:
+            if nb == 0:
+                print(f"Liste de participants dans la formation en langue {libelles[cl]} :")
+            print(f"- {tp[i]}")
+            nb += 1
+    if nb == 0:
+        print("Aucun Participant !")
+
+
+# Programme principal
+N = saisie_n()
+TP = array([str()] * N, dtype=object)
+TL = array([str()] * N, dtype=object)
+remplir(TP, TL, N)
+CL = saisie_langue()
+afficher(TP, TL, N, CL)</code></pre>
+          </div>
+        </details>
+      </section>
+
+    </article>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-custom py-4 text-center mt-5">
+    <div class="container">
+      <div class="mb-2">
+        <span class="fw-bold text-white">Informatique 4<sup>e</sup> Année Scientifique</span>
+        <span class="mx-2 text-white-50">|</span>
+        <span class="text-light">Bac 2026</span>
+      </div>
+      <div class="small text-white-50 mb-3">
+        Conformité pédagogique aux programmes et conventions officielles 2024-2025
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts JS Locaux -->
+  <script src="assets/js/jquery.min.js"></script>
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/highlight.min.js"></script>
+  <script src="assets/js/hljs.algorithm.js"></script>
+  <script src="assets/js/clipboard.min.js"></script>
+  <script src="assets/js/main-ui.js?v=2"></script>
+  <script src="assets/js/pages.js"></script>
+  <script src="assets/js/draggable.js?v=2"></script>
+  <script src="assets/js/katex.min.js"></script>
+  <script src="assets/js/auto-render.min.js"></script>
+
+  <!-- Highlighting & Clipboard Setup -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof hljs !== 'undefined') {
+        if (typeof hljs.highlightAll === 'function') {
+          hljs.highlightAll();
+        } else if (typeof hljs.initHighlightingOnLoad === 'function') {
+          hljs.initHighlightingOnLoad();
+        }
+      }
+
+      document.querySelectorAll('.language-algorithm, .language-python').forEach(item => {
+        if (!item.parentElement.querySelector('.bd-clipboard')) {
+          const div = document.createElement('div');
+          div.className = 'bd-clipboard d-print-none';
+          const btn = document.createElement('button');
+          btn.className = 'btn-clipboard';
+          btn.type = 'button';
+          btn.innerHTML = '<i class="bi bi-clipboard me-1"></i> Copier';
+          btn.title = "Copier le code";
+          div.appendChild(btn);
+          item.parentElement.insertBefore(div, item);
+        }
+      });
+    });
+  </script>
+
+  <!-- KaTeX Auto-Render Math Setup -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof renderMathInElement === 'function') {
+        try {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {
+          console.error("KaTeX render error:", e);
+        }
+      }
+    });
+  </script>
+
+</body>
+
+</html>
