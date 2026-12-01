@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Correction Série N°9 : Devoir de Synthèse N°1 - Informatique 4SC (Bac 2026)</title>
+
+  <meta name="description"
+    content="Correction complète de la Série N°9 (Devoir de Synthèse N°1) : Exercice 1 (Rôles des fonctions), Exercice 2 (Degré de ressemblance), Exercice 3 (Gestion des drones OCEAN - Algorithme et Python numpy).">
+
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/atom-one-dark.min.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
+  <link rel="stylesheet" href="assets/css/katex.min.css">
+  <link rel="stylesheet" href="assets/css/serie07.css?v=3">
+</head>
+
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="modern-header d-print-none sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+      <div class="container-fluid px-md-4">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <i class="bi bi-cpu-fill text-primary"></i>
+          <span>Informatique 4<sup>e</sup> SC</span>
+          <span class="brand-badge">Bac 2026</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#aside_navbar"
+          aria-controls="aside_navbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="aside_navbar">
+          <!-- Menu généré par pages.js -->
+        </div>
+        <div class="d-flex align-items-center gap-2 ms-auto mt-2 mt-lg-0">
+          <a href="serie09.html" class="btn btn-outline-info btn-sm rounded-pill px-3 py-1">
+            <i class="bi bi-arrow-left me-1"></i> Retour à la Série 9
+          </a>
+          <button id="theme-toggle-btn" class="btn btn-outline-secondary btn-sm rounded-pill px-3 py-1" type="button">
+            🌙 <span class="d-none d-sm-inline ms-1">Mode Sombre</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section text-center d-print-none py-4 mb-3">
+    <div class="container">
+      <div class="d-flex justify-content-center flex-wrap gap-2 mb-2">
+        <span class="badge bg-success px-3 py-1"><i class="bi bi-check2-circle me-1"></i>Correction Détaillée</span>
+        <span class="badge bg-secondary px-2 py-1">4<sup>e</sup> Scientifiques</span>
+        <span class="badge bg-info text-dark px-2 py-1">Devoir de Synthèse N°1</span>
+      </div>
+      <h1 class="hero-title display-6 fw-bold mb-2">Correction — Série N°9 (DS N°1)</h1>
+      <p class="text-muted mb-0">Corrigé complet : Rôles de fonctions, Degré de ressemblance (<code>DEGRE</code>) et Gestion des drones (<code>OCEAN</code>).</p>
+    </div>
+  </section>
+
+  <!-- Contenu principal -->
+  <main class="container my-4">
+    <article>
+      <h2 class="border-bottom pb-2 mb-4">Correction — Série N°9 : Devoir de Synthèse N°1</h2>
+
+      <!-- ========================================================
+           CORRECTION EXERCICE 1
+           ======================================================== -->
+      <section class="mb-5 exercise-section" id="correction-ex1">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h4 text-primary m-0">Exercice 1 : Correction — Rôles des fonctions</h3>
+          <span class="badge bg-success rounded-pill px-3 py-2">Corrigé</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle small">
+            <thead class="table-light text-center">
+              <tr>
+                <th style="width: 12%;">Fonction</th>
+                <th style="width: 28%;">Résultats des appels</th>
+                <th style="width: 60%;">Rôle &amp; Explication</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-center fw-bold"><code>F1(A, B)</code></td>
+                <td>
+                  <code>F1(10, 15) = 5</code><br>
+                  <code>F1(8, 13) = 1</code>
+                </td>
+                <td>
+                  <strong>Rôle :</strong> Retourne le <strong>PGCD</strong> (Plus Grand Diviseur Commun) de <code>A</code> et <code>B</code>.<br>
+                  <em>Trace :</em> On part de <code>i = A</code> et on décrémente tant que <code>i</code> ne divise pas simultanément <code>A</code> et <code>B</code>. Le premier diviseur commun trouvé est le plus grand.
+                </td>
+              </tr>
+              <tr>
+                <td class="text-center fw-bold"><code>F2(CH)</code></td>
+                <td>
+                  <code>F2("bonjour") = Faux</code><br>
+                  <code>F2("Sujets") = Vrai</code>
+                </td>
+                <td>
+                  <strong>Rôle :</strong> Vérifie si tous les caractères de <code>CH</code> sont <strong>distincts</strong> (sans répétition).<br>
+                  <em>Trace :</em> Dans <code>"bonjour"</code>, la lettre <code>'o'</code> apparaît deux fois (&rarr; <code>Faux</code>). Dans <code>"Sujets"</code>, tous les caractères sont distincts (&rarr; <code>Vrai</code>).
+                </td>
+              </tr>
+              <tr>
+                <td class="text-center fw-bold"><code>F3(CH)</code></td>
+                <td>
+                  <code>F3("BacTp") = Faux</code><br>
+                  <code>F3("Devoir") = Vrai</code>
+                </td>
+                <td>
+                  <strong>Rôle :</strong> Vérifie si <code>CH</code> commence par une lettre <strong>majuscule</strong> suivie uniquement de lettres <strong>minuscules</strong>.<br>
+                  <em>Trace :</em> Dans <code>"BacTp"</code>, la boucle s'arrête à <code>i = 3</code> sur <code>'T'</code> (<code>i ≠ 0</code> &rarr; <code>Faux</code>). Dans <code>"Devoir"</code>, elle remonte jusqu'à <code>i = 0</code> sur <code>'D'</code> (&rarr; <code>Vrai</code>).
+                </td>
+              </tr>
+              <tr>
+                <td class="text-center fw-bold"><code>F4(X)</code></td>
+                <td>
+                  <code>F4(2016) = Faux</code><br>
+                  <code>F4(8024) = Vrai</code>
+                </td>
+                <td>
+                  <strong>Rôle :</strong> Vérifie si <strong>tous les chiffres</strong> de l'entier <code>X</code> sont <strong>pairs</strong>.<br>
+                  <em>Trace :</em> <code>2016</code> contient le chiffre impair <code>1</code> (&rarr; <code>Faux</code>). Tous les chiffres de <code>8024</code> sont pairs (&rarr; <code>Vrai</code>).
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           CORRECTION EXERCICE 2
+           ======================================================== -->
+      <section class="mb-5 exercise-section" id="correction-ex2">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h4 text-primary m-0">Exercice 2 : Correction — Degré de Ressemblance</h3>
+          <span class="badge bg-success rounded-pill px-3 py-2">Corrigé</span>
+        </div>
+
+        <h5 class="fw-bold text-dark mb-3">1. Analyse des trois propositions :</h5>
+
+        <div class="table-responsive mb-4">
+          <table class="table table-bordered align-middle small">
+            <thead class="table-light text-center">
+              <tr>
+                <th style="width: 16%;">Élève</th>
+                <th style="width: 10%;">Verdict</th>
+                <th style="width: 34%;">Erreurs relevées</th>
+                <th style="width: 40%;">Lignes corrigées</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold text-center">Yassine</td>
+                <td class="text-center"><span class="badge bg-danger">Faux</span></td>
+                <td>
+                  <ul class="mb-0 ps-3">
+                    <li><code>DR</code> doit être passé par adresse (<code>@DR : Réel</code>).</li>
+                    <li><code>NCC ← 0</code> (au lieu de <code>-1</code>).</li>
+                    <li>Borne supérieure : <code>Long(mot1) - 1</code>.</li>
+                    <li>Division réelle <code>/</code> (au lieu de <code>DIV</code>).</li>
+                  </ul>
+                </td>
+                <td>
+                  <pre class="m-0"><code class="language-algorithm">Procédure DEGRE(mot1, mot2 : Chaîne, @DR : Réel)
+Début
+  NCC ← 0
+  Pour i de 0 à Long(mot1) - 1 Faire
+    Si mot1[i] = mot2[i] Alors
+      NCC ← NCC + 1
+    Fin Si
+  Fin Pour
+  DR ← (NCC / Long(mot1)) * 100
+Fin</code></pre>
+                </td>
+              </tr>
+              <tr>
+                <td class="fw-bold text-center">Nizar</td>
+                <td class="text-center"><span class="badge bg-danger">Faux</span></td>
+                <td>
+                  <ul class="mb-0 ps-3">
+                    <li><code>@DR : Réel</code> (au lieu de <code>Entier</code>).</li>
+                    <li><code>i ← i + 1</code> doit être placé <strong>après</strong> le <code>Si ... Fin Si</code> (sinon saute l'indice <code>0</code> et déborde).</li>
+                    <li>Tester <code>mot1[i] ≠ mot2[i]</code> pour décrémenter <code>NCC</code> à chaque différence.</li>
+                  </ul>
+                </td>
+                <td>
+                  <pre class="m-0"><code class="language-algorithm">Procédure DEGRE(mot1, mot2 : Chaîne, @DR : Réel)
+Début
+  NCC ← Long(mot1) ; i ← 0
+  Répéter
+    Si mot1[i] ≠ mot2[i] Alors
+      NCC ← NCC - 1
+    Fin Si
+    i ← i + 1
+  Jusqu'à (i = Long(mot1))
+  DR ← (NCC / Long(mot1)) * 100
+Fin</code></pre>
+                </td>
+              </tr>
+              <tr>
+                <td class="fw-bold text-center">Ikram</td>
+                <td class="text-center"><span class="badge bg-danger">Faux</span></td>
+                <td>
+                  <ul class="mb-0 ps-3">
+                    <li><code>i ← 0</code> (au lieu de <code>-1</code>).</li>
+                    <li>Condition : <code>mot1[i] = mot2[i]</code> (au lieu de <code>mot1[i] = mot1[i]</code>).</li>
+                    <li>Incrémentation : <code>i ← i + 1</code> (au lieu de <code>i ← NCC + 1</code>).</li>
+                    <li>Affecter <code>DR ← ...</code> (pas de <code>Retourner</code> dans une procédure).</li>
+                  </ul>
+                </td>
+                <td>
+                  <pre class="m-0"><code class="language-algorithm">Procédure DEGRE(mot1, mot2 : Chaîne, @DR : Réel)
+Début
+  NCC ← 0 ; i ← 0
+  Tant que (i &lt; Long(mot1)) Faire
+    Si mot1[i] = mot2[i] Alors
+      NCC ← NCC + 1
+    Fin Si
+    i ← i + 1
+  Fin Tant que
+  DR ← (NCC / Long(mot1)) * 100
+Fin</code></pre>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h5 class="fw-bold text-dark mb-2">2. Programme principal complété (<code>DEGRE_RESSEMBLANCE</code>) :</h5>
+        <pre><code class="language-algorithm">Algorithme DEGRE_RESSEMBLANCE
+Début
+  Répéter
+    Ecrire("Mot1 = ")
+    Lire(ch1)
+    Ecrire("Mot2 = ")
+    Lire(ch2)
+  Jusqu'à (Long(ch1) = Long(ch2)) et alpha(ch1) et alpha(ch2)
+  DEGRE(ch1, ch2, DR)
+  Ecrire("Le degré de ressemblance entre", ch1, "et", ch2, "est :", DR, "%")
+Fin</code></pre>
+        <p class="small text-muted"><strong>TDOG :</strong> <code>ch1, ch2 : chaine</code> ; <code>alpha : Fonction</code> ; <code>DR : réel</code>.</p>
+
+        <pre><code class="language-algorithm">Fonction alpha(ch : chaine) : booléen
+Début
+  test ← ch ≠ ""
+  i ← 0
+  Tant Que test et i &lt; Long(ch) Faire
+    test ← "A" ≤ ch[i] ≤ "Z"
+    i ← i + 1
+  Fin Tant Que
+  Retourner test
+Fin</code></pre>
+        <p class="small text-muted"><strong>TDOL (alpha) :</strong> <code>i : entier</code> ; <code>test : booléen</code>.</p>
+
+        <h5 class="fw-bold text-dark mt-4 mb-2">3. Transformation de <code>DEGRE</code> en fonction (structure la plus adéquate : <code>Pour</code>) :</h5>
+        <pre><code class="language-algorithm">Fonction DEGRE(mot1, mot2 : chaine) : réel
+Début
+  NCC ← Long(mot1)
+  Pour i de 0 à Long(mot1) - 1 Faire
+    Si mot1[i] ≠ mot2[i] Alors
+      NCC ← NCC - 1
+    Fin Si
+  Fin Pour
+  Retourner (NCC / Long(mot1)) * 100
+Fin</code></pre>
+        <p class="small text-muted mb-0"><strong>TDOL (DEGRE) :</strong> <code>NCC, i : entier</code></p>
+      </section>
+
+      <!-- ========================================================
+           CORRECTION EXERCICE 3 : OCEAN
+           ======================================================== -->
+      <section class="mb-5 exercise-section" id="correction-ex3">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h4 text-primary m-0">Exercice 3 : Correction — Gestion des drones (<code>OCEAN</code>)</h3>
+          <span class="badge bg-success rounded-pill px-3 py-2">Corrigé</span>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-5">
+            <h6 class="fw-bold text-primary">T.D.N.T</h6>
+            <table class="table table-bordered table-sm text-center small">
+              <thead class="table-light"><tr><th>Type</th><th>Définition</th></tr></thead>
+              <tbody>
+                <tr><td><code>TabCh</code></td><td>Tableau de 10 chaine</td></tr>
+                <tr><td><code>TabR</code></td><td>Tableau de 10 réel</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="col-md-7">
+            <h6 class="fw-bold text-primary">T.D.O.G</h6>
+            <table class="table table-bordered table-sm text-center small">
+              <thead class="table-light"><tr><th>Objet</th><th>Type / Nature</th></tr></thead>
+              <tbody>
+                <tr><td><code>Saisir, Remplir, Supprimer, Trier, Afficher</code></td><td>Procédure</td></tr>
+                <tr><td><code>N</code></td><td>entier</td></tr>
+                <tr><td><code>TD</code></td><td>TabCh</td></tr>
+                <tr><td><code>TE</code></td><td>TabR</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h6 class="fw-bold text-primary mt-3">1. Algorithme Principal</h6>
+        <pre><code class="language-algorithm">Algorithme OCEAN
+Début
+  Saisir(N)
+  Remplir(TD, TE, N)
+  Supprimer(TD, TE, N)
+  Trier(TD, TE, N)
+  Afficher(TD, TE, N)
+Fin</code></pre>
+
+        <h6 class="fw-bold text-primary mt-4">2. Modules et T.D.O.L</h6>
+        <pre><code class="language-algorithm">Procédure Saisir(@n : entier)
+Début
+  Répéter
+    Ecrire("Entrez n ? ")
+    Lire(n)
+  Jusqu'à 2 ≤ n ≤ 10
+Fin
+
+Procédure Remplir(@TD : TabCh, @TE : TabR, n : entier)
+Début
+  Pour i de 0 à n - 1 Faire
+    Ecrire("Drone n°", i)
+    Répéter
+      Ecrire("Entrez nom ? ")
+      Lire(TD[i])
+    Jusqu'à Verif(TD[i]) et Recherche(TD[i], TD, i) = -1
+    Répéter
+      Ecrire("Donner puissance ? ")
+      Lire(puiss)
+    Jusqu'à 0 ≤ puiss
+    TE[i] ← puiss * Alea(10, 1000)
+    Ecrire("Energie :", TE[i])
+  Fin Pour
+Fin</code></pre>
+        <p class="small text-muted"><strong>TDOL (Remplir) :</strong> <code>i, puiss : entier</code> ; <code>Verif, Recherche : fonction</code>.</p>
+
+        <pre><code class="language-algorithm">Fonction Verif(ch : chaîne) : booleen
+Début
+  test ← 9 ≤ Long(ch) ≤ 11 et Sous_chaine(ch, 0, 6) = "DRONE-" et EstNum(Sous_chaine(ch, 6, Long(ch)))
+  Retourner test
+Fin
+
+Fonction Recherche(v : chaine, t : TabCh, n : entier) : entier
+Début
+  p ← -1
+  i ← 0
+  Tant que p = -1 et i &lt; n Faire
+    Si t[i] = v Alors
+      p ← i
+    Fin Si
+    i ← i + 1
+  Fin Tant que
+  Retourner p
+Fin</code></pre>
+        <p class="small text-muted"><strong>TDOL (Verif) :</strong> <code>test : booléen</code> | <strong>TDOL (Recherche) :</strong> <code>p, i : entier</code>.</p>
+
+        <pre><code class="language-algorithm">Procédure Supprimer(@TD : TabCh, @TE : TabR, @n : entier)
+Début
+  j ← 0
+  Pour i de 0 à n - 1 Faire
+    Si TE[i] ≠ 0 Alors
+      TE[j] ← TE[i]
+      TD[j] ← TD[i]
+      j ← j + 1
+    Fin Si
+  Fin Pour
+  n ← j
+Fin
+
+Procédure Afficher(TD : TabCh, TE : TabR, n : entier)
+Début
+  Pour i de 0 à n - 1 Faire
+    Ecrire(TD[i], "-", TE[i])
+  Fin Pour
+Fin
+
+Procédure Trier(@TD : TabCh, @TE : TabR, n : entier)
+Début
+  Répéter
+    trié ← Vrai
+    Pour i de 0 à n - 2 Faire
+      Si (TE[i] &lt; TE[i+1]) ou (TE[i] = TE[i+1] et TD[i] &gt; TD[i+1]) Alors
+        aux1 ← TE[i]
+        TE[i] ← TE[i+1]
+        TE[i+1] ← aux1
+
+        aux2 ← TD[i]
+        TD[i] ← TD[i+1]
+        TD[i+1] ← aux2
+        trié ← Faux
+      Fin Si
+    Fin Pour
+    n ← n - 1
+  Jusqu'à trié
+Fin</code></pre>
+        <p class="small text-muted"><strong>TDOL (Supprimer) :</strong> <code>j, i : entier</code> | <strong>TDOL (Afficher) :</strong> <code>i : entier</code> | <strong>TDOL (Trier) :</strong> <code>trié : booléen</code> ; <code>i : entier</code> ; <code>aux1 : réel</code> ; <code>aux2 : chaîne</code>.</p>
+
+        <h6 class="fw-bold text-primary mt-4">3. Implémentation en Python 3 (avec <code>numpy</code>)</h6>
+        <pre><code class="language-python">from numpy import array
+import random
+
+
+def saisir():
+    n = int(input("Entrez n ? "))
+    while not (2 <= n <= 10):
+        n = int(input("Entrez n ? "))
+    return n
+
+
+def verif(ch):
+    return (9 <= len(ch) <= 11) and (ch[:6] == "DRONE-") and ch[6:].isdecimal()
+
+
+def recherche(v, t, n):
+    p = -1
+    i = 0
+    while p == -1 and i < n:
+        if t[i] == v:
+            p = i
+        i += 1
+    return p
+
+
+def remplir(td, te, n):
+    for i in range(n):
+        print("Drone n°", i)
+        td[i] = input("Entrez nom ? ")
+        while not (verif(td[i]) and recherche(td[i], td, i) == -1):
+            td[i] = input("Entrez nom ? ")
+
+        puiss = float(input("Donner puissance ? "))
+        while puiss < 0:
+            puiss = float(input("Donner puissance ? "))
+
+        te[i] = puiss * random.randint(10, 1000)
+        print("Energie :", te[i])
+
+
+def supprimer(td, te, n):
+    j = 0
+    for i in range(n):
+        if te[i] != 0:
+            te[j] = te[i]
+            td[j] = td[i]
+            j += 1
+    return j
+
+
+def trier(td, te, n):
+    trie = False
+    while not trie:
+        trie = True
+        for i in range(n - 1):
+            if (te[i] < te[i + 1]) or (te[i] == te[i + 1] and td[i] > td[i + 1]):
+                te[i], te[i + 1] = te[i + 1], te[i]
+                td[i], td[i + 1] = td[i + 1], td[i]
+                trie = False
+        n -= 1
+
+
+def afficher(td, te, n):
+    for i in range(n):
+        print(td[i], "-", te[i])
+
+
+N = saisir()
+TD = array([str()] * 10, dtype=object)
+TE = array([0.0] * 10)
+remplir(TD, TE, N)
+N = supprimer(TD, TE, N)
+trier(TD, TE, N)
+afficher(TD, TE, N)</code></pre>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="footer-custom py-4 text-center mt-5">
+    <div class="container">
+      <div class="mb-2">
+        <span class="fw-bold text-white">Informatique 4<sup>e</sup> Année Scientifique</span>
+        <span class="mx-2 text-white-50">|</span>
+        <span class="text-light">Bac 2026</span>
+      </div>
+      <div class="small text-white-50 mb-3">
+        Conformité pédagogique aux programmes et conventions officielles 2024-2025
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/jquery.min.js"></script>
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/highlight.min.js"></script>
+  <script src="assets/js/hljs.algorithm.js"></script>
+  <script src="assets/js/clipboard.min.js"></script>
+  <script src="assets/js/main-ui.js?v=2"></script>
+  <script src="assets/js/pages.js"></script>
+  <script src="assets/js/draggable.js?v=2"></script>
+  <script src="assets/js/katex.min.js"></script>
+  <script src="assets/js/auto-render.min.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof hljs !== 'undefined') {
+        if (typeof hljs.highlightAll === 'function') hljs.highlightAll();
+        else if (typeof hljs.initHighlightingOnLoad === 'function') hljs.initHighlightingOnLoad();
+      }
+      document.querySelectorAll('.language-algorithm, .language-python').forEach(item => {
+        if (!item.parentElement.querySelector('.bd-clipboard')) {
+          const div = document.createElement('div');
+          div.className = 'bd-clipboard d-print-none';
+          const btn = document.createElement('button');
+          btn.className = 'btn-clipboard';
+          btn.type = 'button';
+          btn.innerHTML = '<i class="bi bi-clipboard me-1"></i> Copier';
+          div.appendChild(btn);
+          item.parentElement.insertBefore(div, item);
+        }
+      });
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>
