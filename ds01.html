@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devoir de Synthèse N°1 (2026-2027) : Correction &amp; Barème - Informatique 4SC</title>
+
+  <meta name="description"
+    content="Correction et barème officiels du Devoir de Synthèse N°1 (Lycée Secondaire Hammam-Sousse, 2026-2027) pour 4ème Année Scientifique : QCM/Vrai-Faux, analyse de fonction Inconnue et problème Stage d'entraînement sportif (Recrutement_Stage).">
+
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/atom-one-dark.min.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
+  <link rel="stylesheet" href="assets/css/katex.min.css">
+  <link rel="stylesheet" href="assets/css/serie07.css?v=3">
+</head>
+
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="modern-header d-print-none sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+      <div class="container-fluid px-md-4">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <i class="bi bi-cpu-fill text-primary"></i>
+          <span>Informatique 4<sup>e</sup> SC</span>
+          <span class="brand-badge">Bac 2026</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#aside_navbar"
+          aria-controls="aside_navbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="aside_navbar">
+          <!-- Menu généré par pages.js -->
+        </div>
+        <div class="d-flex align-items-center gap-2 ms-auto mt-2 mt-lg-0">
+          <a href="index.html" class="btn btn-outline-info btn-sm rounded-pill px-3 py-1">
+            <i class="bi bi-house-door me-1"></i> Accueil
+          </a>
+          <button id="theme-toggle-btn" class="btn btn-outline-secondary btn-sm rounded-pill px-3 py-1" type="button">
+            🌙 <span class="d-none d-sm-inline ms-1">Mode Sombre</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section text-center d-print-none py-4 mb-3">
+    <div class="container">
+      <div class="d-flex justify-content-center flex-wrap gap-2 mb-2">
+        <span class="badge bg-success px-3 py-1"><i class="bi bi-check2-circle me-1"></i>Correction et Barème</span>
+        <span class="badge bg-secondary px-2 py-1">Lycée Secondaire Hammam-Sousse</span>
+        <span class="badge bg-info text-dark px-2 py-1">4<sup>e</sup> Scientifiques &bull; Durée : 1h30</span>
+        <span class="badge bg-warning text-dark px-2 py-1">Année Scolaire : 2026-2027</span>
+      </div>
+      <h1 class="hero-title display-6 fw-bold mb-2">Devoir de Synthèse N°1 — Correction &amp; Barème</h1>
+      <p class="text-muted mb-0">Corrigé détaillé avec barème : Exercice 1 (4 pts), Exercice 2 (5 pts) et Exercice 3 — Stage d'entraînement sportif (11 pts).</p>
+    </div>
+  </section>
+
+  <!-- Contenu principal -->
+  <main class="container my-4">
+    <article>
+      <h2 class="border-bottom pb-2 mb-4">Devoir de Synthèse N°1 : Correction et Barème</h2>
+
+      <!-- ========================================================
+           EXERCICE 1 (4 POINTS)
+           ======================================================== -->
+      <section class="mb-5 exercise-section" id="exercice-1">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h4 text-primary m-0">Exercice 1 (4 points)</h3>
+          <span class="badge bg-success rounded-pill px-3 py-2">4 pts</span>
+        </div>
+
+        <p class="small text-muted mb-3">
+          <strong>Barème :</strong> 0,25 point par réponse correcte (16 &times; 0,25 pt = 4 points).
+        </p>
+
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle">
+            <thead class="table-light text-center">
+              <tr>
+                <th style="width: 6%;">N°</th>
+                <th style="width: 64%;">Proposition</th>
+                <th style="width: 15%;">Réponse</th>
+                <th style="width: 15%;">Barème</th>
+              </tr>
+            </thead>
+            <tbody class="small">
+              <!-- Q1 -->
+              <tr>
+                <td class="text-center fw-bold">1</td>
+                <td>
+                  <div class="fw-semibold mb-1">Une fonction est un sous-programme qui :</div>
+                  <div>a) ne retourne aucun résultat direct</div>
+                  <div>b) retourne exactement une seule valeur de type simple</div>
+                  <div>c) peut retourner deux résultats</div>
+                  <div>d) ne peut pas avoir de paramètres</div>
+                </td>
+                <td class="text-center font-monospace fw-bold">
+                  <div class="text-danger">[ F ]</div>
+                  <div class="text-success">[ V ]</div>
+                  <div class="text-danger">[ F ]</div>
+                  <div class="text-danger">[ F ]</div>
+                </td>
+                <td class="text-center text-primary fw-semibold">1 pt<br>(4 &times; 0,25)</td>
+              </tr>
+
+              <!-- Q2 -->
+              <tr>
+                <td class="text-center fw-bold">2</td>
+                <td>
+                  <div class="fw-semibold mb-1">Pour qu'une procédure puisse modifier la valeur d'un paramètre effectif, le paramètre formel doit être :</div>
+                  <div>a) passé par adresse (précédé par <code>@</code>)</div>
+                  <div>b) passé par valeur (sans <code>@</code>)</div>
+                  <div>c) une variable locale</div>
+                  <div>d) une variable globale</div>
+                </td>
+                <td class="text-center font-monospace fw-bold">
+                  <div class="text-success">[ V ]</div>
+                  <div class="text-danger">[ F ]</div>
+                  <div class="text-danger">[ F ]</div>
+                  <div class="text-danger">[ F ]</div>
+                </td>
+                <td class="text-center text-primary fw-semibold">1 pt<br>(4 &times; 0,25)</td>
+              </tr>
+
+              <!-- Q3 -->
+              <tr>
+                <td class="text-center fw-bold">3</td>
+                <td>
+                  <div class="fw-semibold mb-1">Dans un sous-programme, une variable locale est :</div>
+                  <div>a) accessible dans tout le programme</div>
+                  <div>b) accessible uniquement dans ce sous-programme</div>
+                  <div>c) accessible uniquement dans le programme principal</div>
+                  <div>d) déclarée dans le TDOG du programme principal</div>
+                </td>
+                <td class="text-center font-monospace fw-bold">
+                  <div class="text-danger">[ F ]</div>
+                  <div class="text-success">[ V ]</div>
+                  <div class="text-danger">[ F ]</div>
+                  <div class="text-danger">[ F ]</div>
+                </td>
+                <td class="text-center text-primary fw-semibold">1 pt<br>(4 &times; 0,25)</td>
+              </tr>
+
+              <!-- Q4 -->
+              <tr>
+                <td class="text-center fw-bold">4</td>
+                <td>
+                  <div class="fw-semibold mb-1">
+                    <code>Procédure CalcSommeMoy(n: entier, t: Tab, @s: entier, @m: réel)</code><br>
+                    Pour <code>a</code> et <code>c</code> entiers, <code>d</code> réel et <code>b</code> de type <code>Tab</code> :
+                  </div>
+                  <div>a) <code>c, d ← CalcSommeMoy(a, b)</code></div>
+                  <div>b) <code>CalcSommeMoy(a, b, c, d)</code></div>
+                  <div>c) <code>CalcSommeMoy(c, b, a, d)</code></div>
+                  <div>d) <code>CalcSommeMoy(a, b, d, c)</code></div>
+                </td>
+                <td class="text-center font-monospace fw-bold">
+                  <div class="text-danger">[ F ]</div>
+                  <div class="text-success">[ V ]</div>
+                  <div class="text-success">[ V ]</div>
+                  <div class="text-danger">[ F ]</div>
+                </td>
+                <td class="text-center text-primary fw-semibold">1 pt<br>(4 &times; 0,25)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           EXERCICE 2 (5 POINTS)
+           ======================================================== -->
+      <section class="mb-5 exercise-section" id="exercice-2">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h4 text-primary m-0">Exercice 2 (5 points)</h3>
+          <span class="badge bg-success rounded-pill px-3 py-2">5 pts</span>
+        </div>
+
+        <p class="mb-3">
+          <strong>1) Type retourné par la fonction <code>Inconnue</code> :</strong> <code>entier</code>
+          <span class="badge bg-primary ms-1">0,25 pt</span>
+        </p>
+
+        <p class="mb-2">
+          <strong>2) Tableau de Déclaration des Objets Locaux (TDOL) :</strong>
+          <span class="badge bg-primary ms-1">0,5 pt : 2 &times; 0,25 pt</span>
+        </p>
+        <div class="table-responsive mb-4" style="max-width: 480px;">
+          <table class="table table-bordered table-sm text-center align-middle small">
+            <thead class="table-light">
+              <tr>
+                <th>Objet</th>
+                <th>N/T</th>
+                <th>Barème</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>nb</code></td>
+                <td>Entier</td>
+                <td>0,25 pt</td>
+              </tr>
+              <tr>
+                <td><code>i</code></td>
+                <td>Entier</td>
+                <td>0,25 pt</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="mb-2">
+          <strong>3) Résultats des appels de la fonction :</strong>
+          <span class="badge bg-primary ms-1">1 pt : 2 &times; 0,5 pt</span>
+        </p>
+        <div class="table-responsive mb-4">
+          <table class="table table-bordered table-sm text-center align-middle small">
+            <thead class="table-light">
+              <tr>
+                <th>Appel</th>
+                <th>Valeur retournée</th>
+                <th>Justification</th>
+                <th>Barème</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Inconnue(T, 6, 16)</code></td>
+                <td class="fw-bold text-success">2</td>
+                <td class="text-start">Éléments &gt; 16 : <code>30</code> et <code>18</code></td>
+                <td>0,5 pt</td>
+              </tr>
+              <tr>
+                <td><code>Inconnue(T, 6, 30)</code></td>
+                <td class="fw-bold text-success">0</td>
+                <td class="text-start">Aucun élément strictement &gt; 30</td>
+                <td>0,5 pt</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="mb-3">
+          <strong>4) Rôle de la fonction :</strong> La fonction <code>Inconnue</code> calcule et retourne le <strong>nombre d'éléments du tableau T (de taille n) qui sont strictement supérieurs à v</strong>.
+          <span class="badge bg-primary ms-1">0,75 pt</span>
+        </p>
+
+        <p class="mb-2">
+          <strong>5) Transformation en procédure avec boucle <code>Pour</code> et TDOL :</strong>
+          <span class="badge bg-primary ms-1">2,5 pts</span>
+        </p>
+        <div class="row g-3 mb-3">
+          <div class="col-md-8">
+            <pre class="m-0 h-100"><code class="language-algorithm">Procédure Inconnue(T: Tab, n: entier, v: entier, @nb: entier)
+DÉBUT
+  nb ← 0
+  Pour i de 0 à n - 1 Faire
+    Si T[i] &gt; v Alors
+      nb ← nb + 1
+    Fin Si
+  Fin Pour
+FIN</code></pre>
+          </div>
+          <div class="col-md-4">
+            <table class="table table-bordered table-sm text-center small mb-0">
+              <thead class="table-light">
+                <tr><th colspan="2">TDOL</th></tr>
+                <tr><th>Objet</th><th>N/T</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>i</code></td><td>Entier</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="alert alert-light border-start border-primary border-4 small mb-0">
+          <strong class="text-primary">Détail du barème Q5 :</strong>
+          En-tête avec <code>@nb: entier</code> (0,5 pt) &bull;
+          Initialisation <code>nb ← 0</code> (0,25 pt) &bull;
+          Boucle <code>Pour i de 0 à n - 1</code> + <code>Fin Pour</code> (0,75 pt) &bull;
+          Test <code>Si T[i] &gt; v</code> et incrémentation sans <code>Retourner</code> (0,5 pt) &bull;
+          TDOL contenant uniquement <code>i</code> (0,5 pt).
+        </div>
+      </section>
+
+      <!-- ========================================================
+           EXERCICE 3 (11 POINTS)
+           ======================================================== -->
+      <section class="mb-5 exercise-section" id="exercice-3">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <h3 class="h4 text-primary m-0">Exercice 3 — Stage d'entraînement sportif (11 points)</h3>
+          <span class="badge bg-success rounded-pill px-3 py-2">11 pts</span>
+        </div>
+
+        <!-- Question 1 -->
+        <h5 class="fw-bold text-dark mb-2">
+          1) Algorithme du programme principal, TDNT et TDOG
+          <span class="badge bg-primary ms-1">2,5 pts</span>
+        </h5>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-7">
+            <div class="small fw-semibold text-primary mb-1">Algorithme PP (1,5 pt)</div>
+            <pre class="m-0"><code class="language-algorithm">Algorithme Recrutement_Stage
+DÉBUT
+  Saisir(ns)
+  Remplir_TC(TC, ns)
+  Remplir_TP(TP, TC, ns)
+  Calculer_TA(TP, TA, ns)
+  Afficher_Retenus(TC, TA, ns)
+FIN</code></pre>
+          </div>
+          <div class="col-md-5">
+            <div class="small fw-semibold text-primary mb-1">TDOG (0,25 pt)</div>
+            <table class="table table-bordered table-sm text-center small mb-0">
+              <thead class="table-light">
+                <tr><th>Objet</th><th>N/T</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>TC, TP</code></td><td><code>TabCh</code></td></tr>
+                <tr><td><code>TA</code></td><td><code>TabEnt</code></td></tr>
+                <tr><td><code>ns</code></td><td><code>Entier</code></td></tr>
+                <tr>
+                  <td><code>Saisir</code><br><code>Remplir_TC</code><br><code>Remplir_TP</code><br><code>Calculer_TA</code><br><code>Afficher_Retenus</code></td>
+                  <td class="align-middle">Procédure</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p class="small fw-bold mb-1">
+          Tableau de Déclaration des Nouveaux Types (TDNT) :
+          <span class="badge bg-primary ms-1">0,25 pt</span>
+        </p>
+        <div class="table-responsive mb-3">
+          <table class="table table-bordered table-sm text-center small mb-0" style="max-width: 560px;">
+            <thead class="table-light">
+              <tr><th>Type</th><th>Définition</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>TabCh</code></td><td>Tableau de 50 Chaînes de caractères</td></tr>
+              <tr><td><code>TabEnt</code></td><td>Tableau de 50 Entiers</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="alert alert-light border-start border-primary border-4 small mb-4">
+          <strong class="text-primary">Barème Programme Principal :</strong>
+          Appels cohérents des modules dans l'ordre logique (1,5 pt) &bull;
+          TDNT (0,25 pt) &bull;
+          TDOG complet (0,25 pt) &bull;
+          TDOL complets (0,5 pt).
+        </div>
+
+        <!-- Question 2 -->
+        <h5 class="fw-bold text-dark mb-3">
+          2) Développement des modules
+          <span class="badge bg-primary ms-1">8,5 pts</span>
+        </h5>
+
+        <!-- a) -->
+        <h6 class="fw-bold text-primary">a) Saisie du nombre de stagiaires (5 &le; ns &le; 50) <span class="badge bg-secondary ms-1">0,5 pt</span></h6>
+        <div class="row g-3 mb-4">
+          <div class="col-md-8">
+            <pre class="m-0"><code class="language-algorithm">Procédure Saisir(@ns: entier)
+DÉBUT
+  Répéter
+    Écrire("Donner le nombre de stagiaires (5..50) : ")
+    Lire(ns)
+  Jusqu'à (ns ≥ 5) ET (ns ≤ 50)
+FIN</code></pre>
+          </div>
+          <div class="col-md-4">
+            <table class="table table-bordered table-sm text-center small mb-0">
+              <thead class="table-light"><tr><th>TDOL</th></tr></thead>
+              <tbody><tr><td class="fst-italic text-muted">Aucun objet local</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- b) -->
+        <h6 class="fw-bold text-primary">b) Remplissage du tableau TC (codes valides et distincts) <span class="badge bg-secondary ms-1">2 pts</span></h6>
+        <div class="row g-3 mb-1">
+          <div class="col-md-8">
+            <pre class="m-0"><code class="language-algorithm">Procédure Remplir_TC(@TC: TabCh, ns: entier)
+DÉBUT
+  Pour i de 0 à ns - 1 Faire
+    Répéter
+      Écrire("Code du stagiaire n°", i + 1, " (LLCCC) : ")
+      Lire(code)
+    Jusqu'à Valide_Code(code) ET NON Existe(TC, code, i)
+    TC[i] ← code
+  Fin Pour
+FIN</code></pre>
+          </div>
+          <div class="col-md-4">
+            <table class="table table-bordered table-sm text-center small mb-0">
+              <thead class="table-light">
+                <tr><th colspan="2">TDOL</th></tr>
+                <tr><th>Objet</th><th>N/T</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>i</code></td><td>Entier</td></tr>
+                <tr><td><code>code</code></td><td>Chaîne</td></tr>
+                <tr><td><code>Valide_Code</code><br><code>Existe</code></td><td class="align-middle">Fonction</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="small text-muted mb-4">Boucle pour (0,5 pt) &bull; Saisie contrôlée (0,5 pt) &bull; Contrôle format (0,25 pt) &bull; Contrôle unicité (0,75 pt).</p>
+
+        <!-- c) -->
+        <h6 class="fw-bold text-primary">c) Remplissage du tableau des présences TP <span class="badge bg-secondary ms-1">1 pt</span></h6>
+        <div class="row g-3 mb-1">
+          <div class="col-md-8">
+            <pre class="m-0"><code class="language-algorithm">Procédure Remplir_TP(@TP: TabCh, TC: TabCh, ns: entier)
+DÉBUT
+  Pour i de 0 à ns - 1 Faire
+    Répéter
+      Écrire("Présences de ", TC[i], " (5 bits) : ")
+      Lire(TP[i])
+    Jusqu'à Valide_Presence(TP[i])
+  Fin Pour
+FIN</code></pre>
+          </div>
+          <div class="col-md-4">
+            <table class="table table-bordered table-sm text-center small mb-0">
+              <thead class="table-light">
+                <tr><th colspan="2">TDOL</th></tr>
+                <tr><th>Objet</th><th>N/T</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>i</code></td><td>Entier</td></tr>
+                <tr><td><code>Valide_Presence</code></td><td>Fonction</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="small text-muted mb-4">Boucle pour (0,5 pt) &bull; Saisie contrôlée (0,5 pt).</p>
+
+        <!-- d) -->
+        <h6 class="fw-bold text-primary">d) Calcul du tableau des taux de présence TA <span class="badge bg-secondary ms-1">1 pt</span></h6>
+        <div class="row g-3 mb-1">
+          <div class="col-md-8">
+            <pre class="m-0"><code class="language-algorithm">Procédure Calculer_TA(TP: TabCh, @TA: TabEnt, ns: entier)
+DÉBUT
+  Pour i de 0 à ns - 1 Faire
+    TA[i] ← Arrondi((NombrePresence(TP[i]) / 5) * 100)
+  Fin Pour
+FIN</code></pre>
+          </div>
+          <div class="col-md-4">
+            <table class="table table-bordered table-sm text-center small mb-0">
+              <thead class="table-light">
+                <tr><th colspan="2">TDOL</th></tr>
+                <tr><th>Objet</th><th>N/T</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>i</code></td><td>Entier</td></tr>
+                <tr><td><code>Nombre_Presence</code></td><td>Fonction</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="small text-muted mb-4">Boucle pour (0,5 pt) &bull; Calcul Taux (0,5 pt).</p>
+
+        <!-- e) -->
+        <h6 class="fw-bold text-primary">e) Affichage des joueurs retenus (taux &ge; 80 %) <span class="badge bg-secondary ms-1">1 pt</span></h6>
+        <div class="row g-3 mb-1">
+          <div class="col-md-8">
+            <pre class="m-0"><code class="language-algorithm">Procédure Afficher_Retenus(TC: TabCh, TA: TabEnt, ns: entier)
+DÉBUT
+  Écrire("Liste des joueurs retenus")
+  Pour i de 0 à ns - 1 Faire
+    Si TA[i] ≥ 80 Alors
+      Écrire(TC[i], " - Taux de présence : ", TA[i], " %")
+    Fin Si
+  Fin Pour
+FIN</code></pre>
+          </div>
+          <div class="col-md-4">
+            <table class="table table-bordered table-sm text-center small mb-0">
+              <thead class="table-light">
+                <tr><th colspan="2">TDOL</th></tr>
+                <tr><th>Objet</th><th>N/T</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>i</code></td><td>Entier</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="small text-muted mb-4">Boucle pour (0,5 pt) &bull; Condition (0,5 pt) &bull; Affichage (1,5 pt).</p>
+
+        <!-- f) -->
+        <h6 class="fw-bold text-primary">f) Vérification du format du code stagiaire (« LLCCC ») <span class="badge bg-secondary ms-1">0,5 pt</span></h6>
+        <div class="row g-3 mb-4">
+          <div class="col-md-8">
+            <pre class="m-0"><code class="language-algorithm">Fonction Valide_Code(ch: chaine): booléen
+DÉBUT
+  ok ← (Long(ch) = 5) ET ("A" ≤ ch[0] ≤ "Z")
+                      ET ("A" ≤ ch[1] ≤ "Z")
+  i ← 2
+  Tant Que ok ET (i &lt; 5) Faire
+    ok ← ("0" ≤ ch[i]) ET (ch[i] ≤ "9")
+    i ← i + 1
+  Fin Tant Que
+  Retourner ok
+FIN</code></pre>
+          </div>
+          <div class="col-md-4">
+            <table class="table table-bordered table-sm text-center small mb-0">
+              <thead class="table-light">
+                <tr><th colspan="2">TDOL</th></tr>
+                <tr><th>Objet</th><th>N/T</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>ok</code></td><td>Booléen</td></tr>
+                <tr><td><code>i</code></td><td>Entier</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- g) -->
+        <h6 class="fw-bold text-primary">g) Vérification d'une séquence de présence (5 chiffres binaires) <span class="badge bg-secondary ms-1">0,5 pt</span></h6>
+        <div class="row g-3 mb-4">
+          <div class="col-md-8">
+            <pre class="m-0"><code class="language-algorithm">Fonction Valide_Presence(ch: chaine): booléen
+DÉBUT
+  ok ← (Long(ch) = 5)
+  i ← 0
+  Tant Que ok ET (i &lt; 5) Faire
+    Si (ch[i] = "0") OU (ch[i] = "1") Alors
+      i ← i + 1
+    Sinon
+      ok ← Faux
+    Fin Si
+  Fin Tant Que
+  Retourner ok
+FIN</code></pre>
+          </div>
+          <div class="col-md-4">
+            <table class="table table-bordered table-sm text-center small mb-0">
+              <thead class="table-light">
+                <tr><th colspan="2">TDOL</th></tr>
+                <tr><th>Objet</th><th>N/T</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>ok</code></td><td>Booléen</td></tr>
+                <tr><td><code>i</code></td><td>Entier</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- h) -->
+        <h6 class="fw-bold text-primary">h) Comptage des jours de présence d'un stagiaire <span class="badge bg-secondary ms-1">1 pt</span></h6>
+        <div class="row g-3 mb-1">
+          <div class="col-md-8">
+            <pre class="m-0"><code class="language-algorithm">Fonction NombrePresence(ch: chaine): entier
+DÉBUT
+  nb ← 0
+  Pour i de 0 à 4 Faire
+    Si ch[i] = "1" Alors
+      nb ← nb + 1
+    Fin Si
+  Fin Pour
+  Retourner nb
+FIN</code></pre>
+          </div>
+          <div class="col-md-4">
+            <table class="table table-bordered table-sm text-center small mb-0">
+              <thead class="table-light">
+                <tr><th colspan="2">TDOL</th></tr>
+                <tr><th>Objet</th><th>N/T</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>nb, i</code></td><td>Entier</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="small text-muted mb-0">Initialisation (0,25 pt) &bull; Boucle pour (0,25 pt) &bull; Condition (0,25 pt) &bull; Incrémentation (0,25 pt).</p>
+
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="footer-custom py-4 text-center mt-5">
+    <div class="container">
+      <div class="mb-2">
+        <span class="fw-bold text-white">Informatique 4<sup>e</sup> Année Scientifique</span>
+        <span class="mx-2 text-white-50">|</span>
+        <span class="text-light">Bac 2026</span>
+      </div>
+      <div class="small text-white-50 mb-3">
+        Conformité pédagogique aux programmes et conventions officielles 2024-2025
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/jquery.min.js"></script>
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/highlight.min.js"></script>
+  <script src="assets/js/hljs.algorithm.js"></script>
+  <script src="assets/js/clipboard.min.js"></script>
+  <script src="assets/js/main-ui.js?v=2"></script>
+  <script src="assets/js/pages.js"></script>
+  <script src="assets/js/draggable.js?v=2"></script>
+  <script src="assets/js/katex.min.js"></script>
+  <script src="assets/js/auto-render.min.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof hljs !== 'undefined') {
+        if (typeof hljs.highlightAll === 'function') hljs.highlightAll();
+        else if (typeof hljs.initHighlightingOnLoad === 'function') hljs.initHighlightingOnLoad();
+      }
+      document.querySelectorAll('.language-algorithm, .language-python').forEach(item => {
+        if (!item.parentElement.querySelector('.bd-clipboard')) {
+          const div = document.createElement('div');
+          div.className = 'bd-clipboard d-print-none';
+          const btn = document.createElement('button');
+          btn.className = 'btn-clipboard';
+          btn.type = 'button';
+          btn.innerHTML = '<i class="bi bi-clipboard me-1"></i> Copier';
+          div.appendChild(btn);
+          item.parentElement.insertBefore(div, item);
+        }
+      });
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>
