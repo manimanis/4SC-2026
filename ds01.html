@@ -63,6 +63,22 @@
 
   <!-- Contenu principal -->
   <main class="container my-4">
+    <!-- Barre de navigation entre les exercices -->
+    <nav class="card border-0 shadow-sm mb-4 d-print-none" aria-label="Navigation entre les exercices">
+      <div class="card-body py-2 px-3 d-flex flex-wrap align-items-center justify-content-center gap-2">
+        <span class="small fw-bold text-muted me-1"><i class="bi bi-signpost-split me-1"></i>Exercices :</span>
+        <a href="#section-1-1" class="btn btn-sm btn-outline-primary rounded-pill px-3 ds-nav-link" data-section="0">
+          <i class="bi bi-1-circle me-1"></i> Exercice 1 <span class="badge bg-light text-dark ms-1">4 pts</span>
+        </a>
+        <a href="#section-1-2" class="btn btn-sm btn-outline-primary rounded-pill px-3 ds-nav-link" data-section="1">
+          <i class="bi bi-2-circle me-1"></i> Exercice 2 <span class="badge bg-light text-dark ms-1">5 pts</span>
+        </a>
+        <a href="#section-1-3" class="btn btn-sm btn-outline-primary rounded-pill px-3 ds-nav-link" data-section="2">
+          <i class="bi bi-3-circle me-1"></i> Exercice 3 : Stage sportif <span class="badge bg-light text-dark ms-1">11 pts</span>
+        </a>
+      </div>
+    </nav>
+
     <article>
       <h2 class="border-bottom pb-2 mb-4">Devoir de Synthèse N°1 : Correction et Barème</h2>
 
@@ -649,6 +665,34 @@ FIN</code></pre>
           throwOnError: false
         });
       }
+
+      // Synchronisation de l'état actif de la barre de liens des exercices
+      const navLinks = document.querySelectorAll('.ds-nav-link');
+      const syncActiveNav = () => {
+        const sections = document.querySelectorAll('main article > section');
+        sections.forEach((sec, idx) => {
+          const isVisible = !sec.classList.contains('d-none');
+          const link = navLinks[idx];
+          if (!link) return;
+          link.classList.toggle('btn-primary', isVisible);
+          link.classList.toggle('btn-outline-primary', !isVisible);
+          if (isVisible) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      };
+
+      setTimeout(syncActiveNav, 0);
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => setTimeout(syncActiveNav, 0));
+      });
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('a[href^="#section"], #btn-prev-section, #btn-next-section')) {
+          setTimeout(syncActiveNav, 0);
+        }
+      });
     });
   </script>
 </body>
