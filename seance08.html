@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Séance 8 : Recherche séquentielle et tri à bulles - 4e SC (Bac 2027)</title>
+  <meta name="description" content="Séance 8 d'Informatique pour 4ème Année Scientifique (Bac 2027) : rappel de la recherche séquentielle et algorithme de tri à bulles, avec trace pas à pas.">
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/atom-one-dark.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/seance08.css">
+</head>
+<body>
+  <div id="app">
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-cpu-fill text-primary"></i>
+          <span>Informatique 4<sup>e</sup> SC</span>
+          <span class="brand-badge">Bac 2027</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navContent">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door me-1"></i> Accueil</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle active" href="#" id="menuAlgo" role="button" data-bs-toggle="dropdown" data-bs-auto-close="true" aria-expanded="false">
+                <i class="bi bi-sort-numeric-down me-1 text-primary"></i><span>Algorithmes avancés</span>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end shadow" aria-labelledby="menuAlgo">
+                <li v-for="(p, idx) in phases" :key="'nav-p-' + idx">
+                  <a class="dropdown-item d-flex align-items-center justify-content-between py-2" :class="{ 'active': currentPhase === (idx + 1) }" :href="'#phase' + (idx + 1)" @click.prevent="setPhase(idx + 1)">
+                    <span><span class="badge rounded-pill me-2" :class="currentPhase === (idx + 1) ? 'bg-white text-primary' : 'bg-primary'">{{ idx + 1 }}</span>{{ p.shortTitle }}</span>
+                    <small class="text-white-50 ms-2">{{ p.duration }}</small>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item ms-lg-2 mt-2 mt-lg-0 d-flex gap-1">
+              <a class="btn btn-sm btn-outline-info rounded-pill px-3" href="seance07.html"><i class="bi bi-arrow-left me-1"></i> Séance 7</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero-banner">
+      <div class="container">
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+          <span class="badge bg-primary px-3 py-1"><i class="bi bi-sort-numeric-down me-1"></i>Axe : Algorithmes avancés</span>
+          <span class="badge bg-secondary px-2 py-1">Sections Scientifiques</span>
+          <span class="badge bg-info text-dark px-2 py-1"><i class="bi bi-bookmark-check-fill me-1"></i>Conventions 2024-2025</span>
+        </div>
+        <h1 class="hero-title">Séance 8 : Recherche séquentielle et tri à bulles</h1>
+        <div class="objective-box">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-bullseye text-info fs-5"></i>
+            <span class="small text-light"><strong>Objectifs :</strong> à la fin de la séance, vous saurez nommer et écrire la <strong>recherche séquentielle</strong> dans un tableau, expliquer le principe du <strong>tri à bulles</strong>, en faire la trace passage par passage, écrire la procédure de tri en algorithmique (conventions 2024-2025), et l'adapter à des <strong>tableaux parallèles</strong>.</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container mb-5">
+      <div class="d-flex align-items-center justify-content-between p-3 bg-white border rounded shadow-sm mb-4">
+        <div class="d-flex align-items-center gap-3">
+          <span class="badge bg-primary fs-6 px-3 py-2 rounded-pill"><i class="bi bi-layers-fill me-1"></i> Phase {{ currentPhase === 'all' ? 'Toutes' : currentPhase + ' / ' + phases.length }}</span>
+          <div>
+            <div class="text-muted small text-uppercase fw-bold">Phase active :</div>
+            <div class="h5 mb-0 fw-bold text-dark">{{ currentPhase === 'all' ? 'Vue d\'ensemble (Toutes les phases)' : phases[currentPhase - 1].title }}</div>
+          </div>
+        </div>
+        <div class="d-flex gap-2">
+          <button v-if="currentPhase !== 'all'" class="btn btn-outline-primary btn-sm" @click="setPhase('all')"><i class="bi bi-grid-3x3-gap me-1"></i> Tout afficher</button>
+          <button v-else class="btn btn-primary btn-sm" @click="setPhase(1)"><i class="bi bi-play-fill me-1"></i> Reprendre étape par étape</button>
+        </div>
+      </div>
+
+      <!-- PHASE 1 : RECHERCHE SEQUENTIELLE -->
+      <div v-show="currentPhase === 1 || currentPhase === 'all'">
+        <section class="section-card">
+          <div class="section-header">
+            <h2 class="h5 mb-0 fw-bold text-dark"><i class="bi bi-search text-primary me-2"></i>1. Rappel : la recherche séquentielle</h2>
+            <span class="phase-pill blue">Phase 1 &bull; 20 min</span>
+          </div>
+          <div class="section-body">
+            <p class="small text-muted mb-3">Vous savez déjà faire ce qui suit : dans plusieurs exercices, vous avez parcouru un tableau case par case pour retrouver une valeur. Aujourd'hui, on donne simplement son nom à cette démarche : la <strong>recherche séquentielle</strong>. « Séquentielle » parce qu'on examine les éléments <strong>dans l'ordre, les uns après les autres</strong>, à partir de la première case.</p>
+            <div class="alert alert-light border-start border-primary border-4 shadow-sm mb-4">
+              <h6 class="fw-bold text-primary mb-2"><i class="bi bi-lightbulb me-1"></i>Le principe</h6>
+              <p class="small mb-2">Pour chercher une valeur <code>x</code> dans un tableau <code>T</code> de <code>N</code> éléments, on compare <code>x</code> à <code>T[0]</code>, puis à <code>T[1]</code>, puis à <code>T[2]</code>… On s'arrête dès que l'on trouve <code>x</code>, ou quand le tableau est entièrement parcouru.</p>
+              <div class="event-flow" role="list" aria-label="Principe de la recherche séquentielle">
+                <div class="event-step event-step-event" role="listitem">
+                  <div class="event-step-icon"><i class="bi bi-search"></i></div>
+                  <div class="event-step-label">1. Comparaison</div>
+                  <div class="event-step-title">Tester la case courante</div>
+                  <code class="event-step-code">Si T[i] = x</code>
+                </div>
+                <div class="event-arrow" aria-hidden="true"><i class="bi bi-arrow-right-circle-fill"></i></div>
+                <div class="event-step event-step-action" role="listitem">
+                  <div class="event-step-icon"><i class="bi bi-arrow-bar-right"></i></div>
+                  <div class="event-step-label">2. Progression</div>
+                  <div class="event-step-title">Avancer d'une case</div>
+                  <code class="event-step-code">i ← i + 1</code>
+                </div>
+                <div class="event-arrow" aria-hidden="true"><i class="bi bi-arrow-right-circle-fill"></i></div>
+                <div class="event-step event-step-result" role="listitem">
+                  <div class="event-step-icon"><i class="bi bi-check2-circle"></i></div>
+                  <div class="event-step-label">3. Résultat</div>
+                  <div class="event-step-title">Retourner la position</div>
+                  <code class="event-step-code">pos ← i</code>
+                </div>
+              </div>
+              <div class="event-loop-note">
+                <span class="event-loop-pill">
+                  <i class="bi bi-arrow-repeat text-primary"></i>
+                  <span>On répète tant que <code>pos = -1</code> et <code>i &lt; N</code> — si <code>x</code> est absent, la fonction retourne <code>-1</code></span>
+                </span>
+              </div>
+            </div>
+            <div class="alert alert-light border-start border-danger border-4 shadow-sm mb-4">
+              <h6 class="fw-bold text-danger mb-2"><i class="bi bi-exclamation-triangle-fill me-1"></i>La fonction retourne une position, jamais la valeur</h6>
+              <p class="small mb-0">La fonction de recherche retourne l'<strong>indice</strong> de la case où se trouve <code>x</code>. Si <code>x</code> est absent du tableau, elle retourne <strong>-1</strong> — une position impossible, puisque les indices commencent à 0 : c'est le signal « non trouvé ».</p>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+              <h5 class="fw-bold text-dark mb-0">La fonction en algorithmique</h5>
+              <button type="button" class="btn btn-sm btn-outline-primary" @click="copyPseudo('recherche')"><i class="bi bi-clipboard me-1"></i> {{ copyStatusRecherche }}</button>
+            </div>
+            <div class="row g-3 mb-4">
+              <div class="col-md-8">
+                <pre class="rounded m-0 h-100"><code class="language-algo">Fonction RechercheSeq(T : Tab, N, x : Entier) : Entier
+DEBUT
+    pos ← -1
+    i ← 0
+    Tant que (pos = -1) et (i &lt; N) Faire
+        Si T[i] = x Alors
+            pos ← i
+        FinSi
+        i ← i + 1
+    Fin Tant que
+    Retourner pos
+FIN</code></pre>
+              </div>
+              <div class="col-md-4">
+                <div class="table-responsive">
+                  <table class="table table-bordered table-sm text-center align-middle mb-0">
+                    <thead class="table-light">
+                      <tr><th colspan="2">TDOL</th></tr>
+                      <tr><th>Objet</th><th>Type / Nature</th></tr>
+                    </thead>
+                    <tbody class="small">
+                      <tr><td><code>i, pos</code></td><td>Entier</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <p class="small text-muted mb-3">Remarquez les deux conditions d'arrêt de la boucle : on s'arrête si le tableau est épuisé (<code>i = N</code>) <strong>ou</strong> si la valeur est trouvée (<code>pos ≠ -1</code>). Inutile de continuer à chercher ce que l'on a déjà trouvé.</p>
+            <h5 class="fw-bold text-dark mb-2">Trace rapide sur T = [29, 14, 37, 8, 23] (N = 5)</h5>
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <div class="card h-100 border border-success shadow-sm">
+                  <div class="card-header bg-success text-white fw-bold small">Cas présent : chercher x = 8</div>
+                  <div class="card-body">
+                    <div class="table-responsive">
+                      <table class="table table-bordered table-sm text-center align-middle mb-2">
+                        <thead class="table-light"><tr><th>i</th><th>T[i]</th><th>T[i] = 8 ?</th><th>pos</th></tr></thead>
+                        <tbody class="small">
+                          <tr><td>0</td><td>29</td><td>Non</td><td>-1</td></tr>
+                          <tr><td>1</td><td>14</td><td>Non</td><td>-1</td></tr>
+                          <tr><td>2</td><td>37</td><td>Non</td><td>-1</td></tr>
+                          <tr class="table-success fw-bold"><td>3</td><td>8</td><td>Oui</td><td>3</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <p class="small mb-0">La boucle s'arrête : la fonction retourne <strong>3</strong>, la position de 8. La case d'indice 4 n'est même pas examinée.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card h-100 border border-danger shadow-sm">
+                  <div class="card-header bg-danger text-white fw-bold small">Cas absent : chercher x = 50</div>
+                  <div class="card-body">
+                    <div class="table-responsive">
+                      <table class="table table-bordered table-sm text-center align-middle mb-2">
+                        <thead class="table-light"><tr><th>i</th><th>T[i]</th><th>T[i] = 50 ?</th><th>pos</th></tr></thead>
+                        <tbody class="small">
+                          <tr><td>0</td><td>29</td><td>Non</td><td>-1</td></tr>
+                          <tr><td>1</td><td>14</td><td>Non</td><td>-1</td></tr>
+                          <tr><td>2</td><td>37</td><td>Non</td><td>-1</td></tr>
+                          <tr><td>3</td><td>8</td><td>Non</td><td>-1</td></tr>
+                          <tr><td>4</td><td>23</td><td>Non</td><td>-1</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <p class="small mb-0"><code>i</code> atteint 5, soit <code>N</code> : le tableau est épuisé, la fonction retourne <strong>-1</strong>.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Implémentation Python (1.1) -->
+            <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+              <h5 class="fw-bold text-dark mb-0"><i class="bi bi-filetype-py text-primary me-1"></i>Implémentation Python (<code>numpy</code>)</h5>
+              <button type="button" class="btn btn-sm btn-outline-primary" @click="copyPseudo('recherchePy')"><i class="bi bi-clipboard me-1"></i> {{ copyStatusRecherchePy }}</button>
+            </div>
+            <pre class="rounded mb-4"><code class="language-python">def recherche_seq(t, n, x):
+    pos = -1
+    i = 0
+    while pos == -1 and i &lt; n:
+        if t[i] == x:
+            pos = i
+        i = i + 1
+    return pos</code></pre>
+
+            <!-- Simulateur interactif de recherche séquentielle (2.2) -->
+            <div class="p-3 bg-light border rounded mb-4">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h5 class="fw-bold text-dark mb-0"><i class="bi bi-play-circle-fill text-success me-2"></i>Tester la recherche séquentielle</h5>
+                <div class="d-flex align-items-center gap-2">
+                  <label for="search-x" class="small fw-bold mb-0">Chercher x =</label>
+                  <input id="search-x" type="number" class="form-control form-control-sm" style="width: 90px;" v-model="searchTarget" @keyup.enter="runSearchSim">
+                  <button type="button" class="btn btn-primary btn-sm" @click="runSearchSim"><i class="bi bi-search me-1"></i> Rechercher</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm" @click="resetSearchSim"><i class="bi bi-arrow-counterclockwise"></i></button>
+                </div>
+              </div>
+              <div class="trace-array mb-2">
+                <div v-for="(val, idx) in searchArray" :key="'s-cell-' + idx" class="trace-cell-wrap">
+                  <div class="trace-cell" :class="searchCellClass(idx)">{{ val }}</div>
+                  <div class="trace-index">{{ idx }}</div>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-3 justify-content-center small text-muted mb-2">
+                <span><span class="trace-legend trace-legend-compare"></span> Case examinée</span>
+                <span><span class="trace-legend trace-legend-sorted"></span> Valeur trouvée</span>
+              </div>
+              <div class="qt-trace-box">
+                <div>{{ searchMessage }}</div>
+              </div>
+            </div>
+
+            <div class="alert alert-light border-start border-warning border-4 shadow-sm mb-0">
+              <h6 class="fw-bold mb-2" style="color: #b45309;"><i class="bi bi-question-circle me-1"></i>Une question en suspens…</h6>
+              <p class="small mb-0">Dans le pire des cas, la recherche séquentielle examine <strong>toutes</strong> les cases. Mais si le tableau était <strong>trié</strong>, pourrait-on chercher plus vite, sans tout parcourir ? Gardez la question en tête : nous y répondrons lors d'une prochaine séance avec la recherche dichotomique. D'abord, il faut savoir trier — c'est l'objet de cette séance.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- PHASE 2 : PRINCIPE DU TRI A BULLES -->
+      <div v-show="currentPhase === 2 || currentPhase === 'all'">
+        <section class="section-card">
+          <div class="section-header">
+            <h2 class="h5 mb-0 fw-bold text-dark"><i class="bi bi-sort-numeric-down text-primary me-2"></i>2. Principe du tri à bulles</h2>
+            <span class="phase-pill green">Phase 2 &bull; 15 min</span>
+          </div>
+          <div class="section-body">
+            <p class="small text-muted mb-3">Trier un tableau, c'est ranger ses éléments dans l'ordre — ici, l'ordre <strong>croissant</strong>. Le tri à bulles y parvient par un geste très simple, répété : <strong>comparer deux éléments voisins et les échanger s'ils sont dans le mauvais ordre</strong>.</p>
+            <div class="row g-2 text-center small mb-4">
+              <div class="col-md"><div class="p-2 bg-light border rounded h-100"><span class="badge bg-primary rounded-pill mb-1">1</span><div class="fw-bold">Comparer les voisins</div><div class="text-muted mt-1">On parcourt le tableau de gauche à droite en comparant <code>T[j]</code> et <code>T[j+1]</code>.</div></div></div>
+              <div class="col-md"><div class="p-2 bg-light border rounded h-100"><span class="badge bg-primary rounded-pill mb-1">2</span><div class="fw-bold">Échanger si besoin</div><div class="text-muted mt-1">Si <code>T[j] &gt; T[j+1]</code>, les deux éléments sont dans le mauvais ordre : on les permute.</div></div></div>
+              <div class="col-md"><div class="p-2 bg-light border rounded h-100"><span class="badge bg-primary rounded-pill mb-1">3</span><div class="fw-bold">Fin du passage</div><div class="text-muted mt-1">Le plus grand élément restant a « remonté » jusqu'à sa place définitive, à droite, comme une bulle.</div></div></div>
+              <div class="col-md"><div class="p-2 bg-light border rounded h-100"><span class="badge bg-primary rounded-pill mb-1">4</span><div class="fw-bold">Recommencer</div><div class="text-muted mt-1">On refait un passage sur la partie non triée, jusqu'à ce qu'un passage ne fasse plus aucun échange.</div></div></div>
+            </div>
+            <div class="alert alert-light border-start border-primary border-4 shadow-sm mb-4">
+              <h6 class="fw-bold text-primary mb-2"><i class="bi bi-lightbulb me-1"></i>L'idée à retenir</h6>
+              <p class="small mb-0">Après le passage 1, le plus grand élément du tableau est à sa place. Après le passage 2, le deuxième plus grand aussi. La <strong>zone triée grandit donc par la droite</strong>, un élément par passage, et on ne la compare plus jamais.</p>
+            </div>
+
+            <div class="p-3 bg-light border rounded mb-4">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h5 class="fw-bold text-dark mb-0"><i class="bi bi-play-circle-fill text-success me-2"></i>Trace pas à pas sur T = [{{ traceSteps[0].array.join(', ') }}]</h5>
+                <div class="d-flex flex-wrap gap-1">
+                  <span class="badge bg-secondary">Passage : {{ traceStep.passage }}</span>
+                  <span class="badge bg-primary">Comparaisons : {{ traceStep.comparisons }}</span>
+                  <span class="badge bg-warning text-dark">Échanges : {{ traceStep.swaps }}</span>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                <span class="small fw-bold text-muted">Jeu d'essai :</span>
+                <button v-for="preset in tracePresets" :key="preset.key" type="button" class="btn btn-sm"
+                  :class="activePreset === preset.key ? 'btn-primary' : 'btn-outline-secondary'"
+                  @click="setTracePreset(preset.key)">
+                  {{ preset.label }}
+                </button>
+              </div>
+              <div class="trace-array mb-2">
+                <div v-for="(val, idx) in traceStep.array" :key="'cell-' + idx" class="trace-cell-wrap">
+                  <div class="trace-cell" :class="cellClass(idx)">{{ val }}</div>
+                  <div class="trace-index">{{ idx }}</div>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-3 justify-content-center small text-muted mb-3">
+                <span><span class="trace-legend trace-legend-compare"></span> Cases comparées</span>
+                <span><span class="trace-legend trace-legend-swap"></span> Échange en cours</span>
+                <span><span class="trace-legend trace-legend-sorted"></span> Zone triée (définitive)</span>
+              </div>
+              <div class="qt-trace-box mb-3">
+                <div class="text-info fw-bold mb-1"><i class="bi bi-terminal me-1"></i> Étape {{ traceIndex + 1 }} / {{ traceSteps.length }}</div>
+                <div>{{ traceStep.message }}</div>
+              </div>
+              <div class="d-flex flex-wrap gap-2 justify-content-center">
+                <button type="button" class="btn btn-outline-secondary btn-sm" @click="tracePrev" :disabled="traceIndex === 0"><i class="bi bi-arrow-left me-1"></i> Étape précédente</button>
+                <button type="button" class="btn btn-primary btn-sm" @click="traceNext" :disabled="traceIndex >= traceSteps.length - 1">Étape suivante <i class="bi bi-arrow-right ms-1"></i></button>
+                <button type="button" class="btn btn-outline-primary btn-sm" @click="traceToEnd" :disabled="traceIndex >= traceSteps.length - 1"><i class="bi bi-skip-end-fill me-1"></i> Aller à la fin</button>
+                <button type="button" class="btn btn-outline-danger btn-sm" @click="traceReset"><i class="bi bi-arrow-counterclockwise me-1"></i> Recommencer</button>
+              </div>
+            </div>
+
+            <h5 class="fw-bold text-dark mb-2">Le tableau à la fin de chaque passage</h5>
+            <div class="table-responsive mb-0">
+              <table class="table table-bordered table-sm align-middle text-center mb-0">
+                <thead class="table-light"><tr><th>Passage</th><th>T[0]</th><th>T[1]</th><th>T[2]</th><th>T[3]</th><th>T[4]</th><th>Élément placé</th></tr></thead>
+                <tbody class="small">
+                  <tr><td>Départ</td><td>29</td><td>14</td><td>37</td><td>8</td><td>23</td><td>—</td></tr>
+                  <tr><td>1</td><td>14</td><td>29</td><td>8</td><td>23</td><td class="table-success fw-bold">37</td><td>37, le plus grand</td></tr>
+                  <tr><td>2</td><td>14</td><td>8</td><td>23</td><td class="table-success fw-bold">29</td><td class="table-success fw-bold">37</td><td>29</td></tr>
+                  <tr><td>3</td><td>8</td><td>14</td><td class="table-success fw-bold">23</td><td class="table-success fw-bold">29</td><td class="table-success fw-bold">37</td><td>23</td></tr>
+                  <tr><td>4</td><td class="table-success fw-bold">8</td><td class="table-success fw-bold">14</td><td class="table-success fw-bold">23</td><td class="table-success fw-bold">29</td><td class="table-success fw-bold">37</td><td>Aucun échange : on s'arrête</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="small text-muted mt-2 mb-0">Au total : <strong>10 comparaisons</strong> et <strong>6 échanges</strong>. Remarquez que le nombre de comparaisons diminue à chaque passage : 4, puis 3, puis 2, puis 1 — on ne compare plus la zone triée.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- PHASE 3 : ALGORITHME -->
+      <div v-show="currentPhase === 3 || currentPhase === 'all'">
+        <section class="section-card">
+          <div class="section-header">
+            <h2 class="h5 mb-0 fw-bold text-dark"><i class="bi bi-file-earmark-code text-primary me-2"></i>3. L'algorithme du tri à bulles</h2>
+            <span class="phase-pill purple">Phase 3 &bull; 20 min</span>
+          </div>
+          <div class="section-body">
+            <p class="small text-muted mb-3">Le tri modifie le tableau : c'est donc une <strong>procédure</strong>, et le tableau est passé <strong>par adresse</strong> (le symbole <code>@</code>). Elle utilise deux boucles imbriquées : la boucle externe compte les passages, la boucle interne compare les voisins.</p>
+            <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+              <h5 class="fw-bold text-dark mb-0">La procédure en algorithmique</h5>
+              <button type="button" class="btn btn-sm btn-outline-primary" @click="copyPseudo('tri')"><i class="bi bi-clipboard me-1"></i> {{ copyStatusTri }}</button>
+            </div>
+            <div class="row g-3 mb-4">
+              <div class="col-md-8">
+                <pre class="rounded m-0 h-100"><code class="language-algo">Procédure TriBulles(@T : Tab, N : Entier)
+DEBUT
+    Répéter
+        trié ← Vrai
+        Pour j de 0 à N - 2 Faire
+            Si T[j] &gt; T[j+1] Alors
+                aux ← T[j]
+                T[j] ← T[j+1]
+                T[j+1] ← aux
+                trié ← Faux
+            FinSi
+        Fin Pour
+        N ← N - 1
+    Jusqu'à trié
+FIN</code></pre>
+              </div>
+              <div class="col-md-4">
+                <div class="table-responsive">
+                  <table class="table table-bordered table-sm text-center align-middle mb-0">
+                    <thead class="table-light">
+                      <tr><th colspan="2">TDOL</th></tr>
+                      <tr><th>Objet</th><th>Type / Nature</th></tr>
+                    </thead>
+                    <tbody class="small">
+                      <tr><td><code>j, aux</code></td><td>Entier</td></tr>
+                      <tr><td><code>trié</code></td><td>Booléen</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="table-responsive mb-4">
+              <table class="table table-bordered table-sm align-middle mb-0">
+                <thead class="table-light"><tr><th>Élément du code</th><th>Son rôle</th></tr></thead>
+                <tbody class="small">
+                  <tr><td><code>Pour j de 0 à N - 2</code></td><td>Parcourt tous les couples de voisins de la zone non triée. Le dernier couple comparé est <code>(T[N-2], T[N-1])</code>.</td></tr>
+                  <tr><td><code>Si T[j] &gt; T[j+1]</code></td><td>Le test du mauvais ordre, pour un tri <strong>croissant</strong>. Pour un tri décroissant, on inverse le test : <code>T[j] &lt; T[j+1]</code>.</td></tr>
+                  <tr><td><code>aux</code></td><td>La variable auxiliaire de la permutation : sans elle, la première affectation écrase une valeur.</td></tr>
+                  <tr><td><code>trié</code></td><td>Booléen d'arrêt anticipé : initialisé à <code>Vrai</code> avant chaque passage, il passe à <code>Faux</code> dès qu'un échange a lieu. Si tout le passage se fait sans échange, il reste <code>Vrai</code> et la boucle s'arrête.</td></tr>
+                  <tr><td><code>N ← N - 1</code></td><td>À la fin de chaque passage, le plus grand élément est placé à droite : on réduit la taille de la zone à parcourir. Comme <code>N</code> est passé par valeur, la taille d'origine dans le programme principal n'est pas modifiée.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card bg-light border-0 p-3 mb-4">
+              <h6 class="fw-bold text-primary mb-2"><i class="bi bi-speedometer2 me-1"></i>À quoi sert le booléen <code>trié</code> ?</h6>
+              <p class="small mb-0">Sans lui, on ferait toujours <code>N - 1</code> passages, même sur un tableau déjà trié. Avec lui, un tableau déjà trié est détecté en <strong>un seul passage</strong> : aucune comparaison ne déclenche d'échange, <code>trié</code> reste <code>Vrai</code>, et la boucle s'arrête. Dans notre trace, c'est le passage 4 qui joue ce rôle de vérification.</p>
+            </div>
+            <!-- Implémentation Python (1.1) -->
+            <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+              <h5 class="fw-bold text-dark mb-0"><i class="bi bi-filetype-py text-primary me-1"></i>Implémentation Python (<code>numpy</code>)</h5>
+              <button type="button" class="btn btn-sm btn-outline-primary" @click="copyPseudo('triPy')"><i class="bi bi-clipboard me-1"></i> {{ copyStatusTriPy }}</button>
+            </div>
+            <pre class="rounded mb-2"><code class="language-python">def tri_bulles(t, n):
+    trie = False
+    while not trie:
+        trie = True
+        for j in range(n - 1):
+            if t[j] &gt; t[j + 1]:
+                aux = t[j]
+                t[j] = t[j + 1]
+                t[j + 1] = aux
+                trie = False
+        n = n - 1</code></pre>
+            <p class="small text-muted mb-4"><strong>Remarque :</strong> en Python, le tableau <code>t</code> (créé avec <code>from numpy import array</code>) est automatiquement passé <strong>par adresse</strong> : les modifications faites dans <code>tri_bulles</code> restent visibles dans le programme principal.</p>
+            <div class="alert alert-light border-start border-danger border-4 shadow-sm mb-0">
+              <h6 class="fw-bold text-danger mb-2"><i class="bi bi-exclamation-triangle-fill me-1"></i>Les pièges classiques à éviter</h6>
+              <div class="table-responsive">
+                <table class="table table-sm table-bordered bg-white align-middle mb-0 small">
+                  <thead class="table-light"><tr><th>❌ Erreur fréquente</th><th>✅ Correction</th><th>Pourquoi ?</th></tr></thead>
+                  <tbody>
+                    <tr><td><code>Pour j de 0 à N - 1</code></td><td><code>Pour j de 0 à N - 2</code></td><td>À <code>j = N - 1</code>, on comparerait <code>T[N-1]</code> avec <code>T[N]</code>, qui n'existe pas.</td></tr>
+                    <tr><td><code>T[j] ← T[j+1]</code> puis <code>T[j+1] ← T[j]</code></td><td>Passer par <code>aux</code></td><td>Sans auxiliaire, la première affectation détruit l'ancienne valeur de <code>T[j]</code> : les deux cases deviennent égales.</td></tr>
+                    <tr><td>Oublier <code>trié ← Vrai</code> au début du passage</td><td>Le remettre à <code>Vrai</code> à chaque passage</td><td>Sinon, un échange du passage 1 empêcherait l'arrêt (boucle infinie).</td></tr>
+                    <tr><td>Oublier <code>N ← N - 1</code> en fin de passage</td><td>Décrémenter <code>N</code> à chaque passage</td><td>Sinon, on continue de comparer inutilement la zone déjà triée à droite.</td></tr>
+                    <tr><td>Déclarer le tri comme une fonction qui retourne le tableau</td><td>Procédure avec <code>@T</code></td><td>Le tableau est modifié sur place : passage par adresse, rien à retourner.</td></tr>
+                    <tr><td><code>Si T[j] &lt; T[j+1]</code> pour un tri croissant</td><td><code>Si T[j] &gt; T[j+1]</code></td><td>On échange quand le plus grand est à gauche : c'est lui qui doit remonter vers la droite.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- PHASE 4 : APPLICATION TYPE BAC -->
+      <div v-show="currentPhase === 4 || currentPhase === 'all'">
+        <section class="section-card">
+          <div class="section-header">
+            <h2 class="h5 mb-0 fw-bold text-dark"><i class="bi bi-lightning-charge-fill text-warning me-2"></i>4. Application type bac : tableaux parallèles</h2>
+            <span class="phase-pill orange">Phase 4 &bull; 25 min</span>
+          </div>
+          <div class="section-body">
+            <p class="small text-muted mb-3">Au bac, on trie rarement des nombres seuls : on trie des <strong>informations liées</strong>. Ici, deux tableaux parallèles : <code>Noms</code> et <code>Notes</code>, où <code>Notes[k]</code> est la note de l'élève <code>Noms[k]</code>. Si l'on échange deux notes sans échanger les noms correspondants, on attribue les notes aux mauvais élèves !</p>
+            <div class="card border-primary mb-4">
+              <div class="card-header bg-primary text-white fw-bold small"><i class="bi bi-journal-text me-1"></i> Énoncé — Le classement de la classe</div>
+              <div class="card-body">
+                <p class="small mb-2">Une classe compte <code>N</code> élèves. Le tableau <code>Noms</code> contient leurs noms et le tableau <code>Notes</code> leurs notes d'informatique, dans le même ordre. Exemple avec <code>N = 5</code> :</p>
+                <div class="table-responsive mb-3">
+                  <table class="table table-bordered table-sm align-middle text-center mb-0">
+                    <thead class="table-light"><tr><th>Indice</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+                    <tbody class="small">
+                      <tr><td class="fw-bold">Noms</td><td>Amine</td><td>Sara</td><td>Yassine</td><td>Nour</td><td>Karim</td></tr>
+                      <tr><td class="fw-bold">Notes</td><td>12,5</td><td>16</td><td>9,5</td><td>14,5</td><td>11</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="small mb-1"><strong>Travail demandé :</strong></p>
+                <ol class="small mb-0">
+                  <li>Écrire la procédure <code>TriNotes(@Noms, @Notes, N)</code> qui trie les élèves par <strong>notes décroissantes</strong> avec le tri à bulles, en gardant la correspondance nom-note.</li>
+                  <li>Donner le contenu des deux tableaux après le premier passage, puis le classement final pour l'exemple ci-dessus.</li>
+                </ol>
+              </div>
+            </div>
+            <p class="small text-muted mb-3">Cherchez d'abord sur papier, en adaptant la procédure <code>TriBulles</code> de la phase 3. Deux choses changent : le sens du test, et le nombre de permutations à chaque échange. La correction est ci-dessous, à ne révéler qu'après votre recherche.</p>
+            <div class="border rounded p-3 mb-4 bg-light">
+              <div class="d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-semibold small text-dark"><i class="bi bi-eye me-1"></i>Correction de l'application</span>
+                <button class="btn btn-sm btn-outline-primary text-nowrap" @click="toggleCorrection">{{ correctionOpen ? 'Masquer' : 'Voir la correction' }}</button>
+              </div>
+              <div v-if="correctionOpen" class="mt-3 pt-3 border-top">
+                <div class="table-responsive mb-3">
+                  <table class="table table-bordered table-sm text-center align-middle mb-0" style="max-width: 520px;">
+                    <thead class="table-light">
+                      <tr><th colspan="2">TDNT (Nouveaux types)</th></tr>
+                      <tr><th>Type</th><th>Définition</th></tr>
+                    </thead>
+                    <tbody class="small">
+                      <tr><td><code>TabCh</code></td><td>Tableau de 50 Chaîne de caractères</td></tr>
+                      <tr><td><code>TabR</code></td><td>Tableau de 50 Réel</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="row g-3 mb-3">
+                  <div class="col-md-8">
+                    <pre class="rounded m-0 h-100"><code class="language-algo">Procédure TriNotes(@Noms : TabCh, @Notes : TabR, N : Entier)
+DEBUT
+    Répéter
+        trié ← Vrai
+        Pour j de 0 à N - 2 Faire
+            Si Notes[j] &lt; Notes[j+1] Alors
+                auxR ← Notes[j]
+                Notes[j] ← Notes[j+1]
+                Notes[j+1] ← auxR
+                auxCh ← Noms[j]
+                Noms[j] ← Noms[j+1]
+                Noms[j+1] ← auxCh
+                trié ← Faux
+            FinSi
+        Fin Pour
+        N ← N - 1
+    Jusqu'à trié
+FIN</code></pre>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="table-responsive">
+                      <table class="table table-bordered table-sm text-center align-middle mb-0">
+                        <thead class="table-light">
+                          <tr><th colspan="2">TDOL</th></tr>
+                          <tr><th>Objet</th><th>Type / Nature</th></tr>
+                        </thead>
+                        <tbody class="small">
+                          <tr><td><code>j</code></td><td>Entier</td></tr>
+                          <tr><td><code>auxR</code></td><td>Réel</td></tr>
+                          <tr><td><code>auxCh</code></td><td>Chaîne de caractères</td></tr>
+                          <tr><td><code>trié</code></td><td>Booléen</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+                <p class="small mb-2"><strong>Les deux adaptations :</strong> le test devient <code>Notes[j] &lt; Notes[j+1]</code> car on veut les notes <strong>décroissantes</strong> (la plus petite note « remonte » vers la droite), et chaque échange permute <strong>dans les deux tableaux</strong>, avec deux variables auxiliaires de types différents.</p>
+                <p class="small mb-2"><strong>Après le premier passage</strong> (comparaisons : 12,5&lt;16 échange, 12,5&gt;9,5 rien, 9,5&lt;14,5 échange, 9,5&lt;11 échange) :</p>
+                <div class="table-responsive mb-3">
+                  <table class="table table-bordered table-sm align-middle text-center mb-0">
+                    <thead class="table-light"><tr><th>Indice</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+                    <tbody class="small">
+                      <tr><td class="fw-bold">Noms</td><td>Sara</td><td>Amine</td><td>Nour</td><td>Karim</td><td class="table-success fw-bold">Yassine</td></tr>
+                      <tr><td class="fw-bold">Notes</td><td>16</td><td>12,5</td><td>14,5</td><td>11</td><td class="table-success fw-bold">9,5</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="small mb-0"><strong>Classement final :</strong> Sara (16), Nour (14,5), Amine (12,5), Karim (11), Yassine (9,5). La plus petite note, 9,5, est arrivée en dernière position dès le premier passage — c'est elle qui joue ici le rôle de la « bulle ».</p>
+              </div>
+            </div>
+
+            <!-- Question bonus Bac : tri à deux critères (2.3) -->
+            <div class="card border-info mb-0">
+              <div class="card-header bg-info text-dark fw-bold small d-flex justify-content-between align-items-center gap-2">
+                <span><i class="bi bi-star-fill me-1"></i> Bonus type bac : tri à deux critères</span>
+                <button class="btn btn-sm btn-outline-dark text-nowrap" @click="toggleBonus">{{ bonusOpen ? 'Masquer' : 'Voir la condition' }}</button>
+              </div>
+              <div class="card-body">
+                <p class="small mb-0">Comment modifier uniquement la condition <code>Si</code> de <code>TriNotes</code> pour que, en cas d'<strong>égalité de notes</strong>, les élèves soient classés par <strong>ordre alphabétique croissant</strong> de leurs noms ?</p>
+                <div v-if="bonusOpen" class="mt-3 pt-3 border-top">
+                  <pre class="rounded mb-2"><code class="language-algo">Si (Notes[j] &lt; Notes[j+1]) Ou ((Notes[j] = Notes[j+1]) Et (Noms[j] &gt; Noms[j+1])) Alors</code></pre>
+                  <p class="small text-muted mb-0">On échange donc si la note de gauche est plus petite, <strong>ou</strong> si les notes sont égales et le nom de gauche est placé après celui de droite dans l'ordre alphabétique.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- PHASE 5 : BILAN -->
+      <div v-show="currentPhase === 5 || currentPhase === 'all'">
+        <section class="section-card">
+          <div class="section-header">
+            <h2 class="h5 mb-0 fw-bold text-dark"><i class="bi bi-check2-square text-primary me-2"></i>5. Bilan et questions éclair</h2>
+            <span class="phase-pill blue">Phase 5 &bull; 10 min</span>
+          </div>
+          <div class="section-body">
+            <h5 class="fw-bold text-dark mb-3">Vrai ou faux ? ({{ quizQuestions.length }} affirmations)</h5>
+            <div v-for="(q, qIdx) in quizQuestions" :key="'q-' + qIdx" class="card border mb-3">
+              <div class="card-body">
+                <p class="fw-bold small mb-2">{{ qIdx + 1 }}. {{ q.question }}</p>
+                <div class="d-flex gap-2">
+                  <button v-for="(opt, oIdx) in q.options" :key="'opt-' + qIdx + '-' + oIdx" type="button" class="btn btn-sm"
+                    :class="{
+                      'btn-outline-secondary': !quizChecked && quizAnswers[qIdx] !== oIdx,
+                      'btn-primary': !quizChecked && quizAnswers[qIdx] === oIdx,
+                      'btn-success': quizChecked && oIdx === q.correct,
+                      'btn-danger': quizChecked && quizAnswers[qIdx] === oIdx && oIdx !== q.correct,
+                      'btn-outline-secondary opacity-75': quizChecked && oIdx !== q.correct && quizAnswers[qIdx] !== oIdx
+                    }"
+                    @click="selectQuizOption(qIdx, oIdx)">{{ opt }}</button>
+                </div>
+                <div v-if="quizChecked" class="alert alert-info py-1 px-2 mt-2 mb-0 small"><strong>Explication :</strong> {{ q.explanation }}</div>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-2 mb-4 flex-wrap">
+              <button class="btn btn-primary btn-sm" @click="checkQuiz" :disabled="quizChecked"><i class="bi bi-check2-all me-1"></i> Vérifier</button>
+              <button class="btn btn-outline-secondary btn-sm" @click="resetQuiz"><i class="bi bi-arrow-counterclockwise me-1"></i> Réinitialiser</button>
+              <span v-if="quizChecked" class="badge fs-6" :class="quizScore >= 5 ? 'bg-success' : 'bg-warning text-dark'">Score : {{ quizScore }} / {{ quizQuestions.length }}</span>
+            </div>
+
+            <div class="alert alert-light border-start border-success border-4 shadow-sm mb-4">
+              <h6 class="fw-bold text-success mb-2"><i class="bi bi-check2-square me-1"></i>Bilan de la séance — vous devez savoir :</h6>
+              <ul class="small mb-0">
+                <li>Écrire la recherche séquentielle : elle retourne la <strong>position</strong> de la valeur, ou <strong>-1</strong> si elle est absente.</li>
+                <li>Expliquer le tri à bulles : comparer les voisins, échanger si mauvais ordre, le plus grand remonte en fin de passage.</li>
+                <li>Faire la trace d'un tri à bulles passage par passage, en marquant la zone triée à droite.</li>
+                <li>Écrire la procédure <code>TriBulles(@T, N)</code> : borne <code>N - 2</code>, permutation avec <code>aux</code>, booléen <code>trié</code> et décrémentation <code>N ← N - 1</code>.</li>
+                <li>Adapter le tri à des tableaux parallèles en permutant dans tous les tableaux à chaque échange.</li>
+              </ul>
+            </div>
+
+            <div class="card border-warning mb-4">
+              <div class="card-header bg-warning text-dark fw-bold small"><i class="bi bi-house-door me-1"></i> Travail à la maison</div>
+              <div class="card-body">
+                <ol class="small mb-0">
+                  <li>Faites la trace complète du tri à bulles (croissant) sur T = [17, 5, 42, 9, 30, 13] : tableau à la fin de chaque passage, nombre de comparaisons et d'échanges.</li>
+                  <li>Écrivez la variante de <code>TriBulles</code> qui trie dans l'ordre <strong>décroissant</strong> : quelle est la seule ligne à modifier ?</li>
+                  <li>Sur le tableau trié obtenu à la question 1, cherchez 30 puis 25 avec la recherche séquentielle : combien de comparaisons dans chaque cas ?</li>
+                  <li>Implémentez en Python (avec <code>from numpy import array</code>) un programme complet qui remplit un tableau de <code>N</code> entiers, le trie avec <code>tri_bulles(t, n)</code>, affiche le tableau trié <strong>élément par élément</strong>, puis recherche une valeur <code>x</code> avec <code>recherche_seq(t, n, x)</code>.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="p-3 bg-success bg-opacity-10 border border-success rounded mt-4 text-center">
+              <h6 class="fw-bold text-success mb-1"><i class="bi bi-check-circle-fill me-1"></i>Séance 8 terminée !</h6>
+              <p class="text-muted small mb-2">Vous savez rechercher séquentiellement et trier à bulles. La semaine prochaine, le deuxième algorithme de tri : le tri par sélection.</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-outline-secondary btn-sm" @click="setPhase(1)"><i class="bi bi-arrow-repeat me-1"></i> Recommencer</button>
+                <a href="seance07.html" class="btn btn-outline-primary btn-sm"><i class="bi bi-arrow-left me-1"></i> Séance 7 : Interfaces graphiques</a>
+                <a href="index.html" class="btn btn-outline-primary btn-sm"><i class="bi bi-house-door me-1"></i> Retour à l'accueil</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center p-3 bg-white border rounded shadow-sm mt-4" v-if="currentPhase !== 'all'">
+        <button class="btn btn-outline-secondary btn-sm" :disabled="currentPhase === 1" @click="prevPhase"><i class="bi bi-arrow-left me-1"></i> Précédent</button>
+        <div class="text-center">
+          <span class="badge bg-primary me-2">Étape {{ currentPhase }} / {{ phases.length }}</span>
+          <span class="fw-bold text-dark small">{{ phases[currentPhase - 1].shortTitle }}</span>
+        </div>
+        <button class="btn btn-primary-custom btn-sm" v-if="currentPhase < phases.length" @click="nextPhase">Suivant <i class="bi bi-arrow-right ms-1"></i></button>
+        <button class="btn btn-success btn-sm" v-else @click="setPhase(1)"><i class="bi bi-arrow-repeat me-1"></i> Recommencer</button>
+      </div>
+    </main>
+
+    <footer class="footer-custom">
+      <div class="container text-center">
+        <div class="mb-0">
+          <span class="fw-bold text-white">Informatique 4<sup>e</sup> SC</span>
+          <span class="mx-2 text-white-50">|</span>
+          <span class="text-light">Bac 2027</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/vue.global.prod.js"></script>
+  <script src="assets/js/highlight.min.js"></script>
+  <script src="assets/js/python.min.js"></script>
+  <script src="assets/js/algo-highlight.js"></script>
+  <script src="assets/apps/seance08.js"></script>
+</body>
+</html>

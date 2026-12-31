@@ -1,0 +1,277 @@
+/* =========================================================
+   STYLE SPÉCIFIQUE - SÉANCE 8 : Recherche séquentielle et tri à bulles
+   4ème Année Scientifique (Bac 2027)
+   ========================================================= */
+
+/* Fenêtre simulée QtDesigner / PyQt5 */
+.qt-window-mockup {
+  background: #f1f5f9;
+  border: 2px solid #94a3b8;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.qt-titlebar {
+  background: linear-gradient(90deg, #1e293b, #334155);
+  color: #f8fafc;
+  padding: 0.5rem 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.qt-window-controls {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.qt-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.qt-dot-min { background: #fbbf24; }
+.qt-dot-max { background: #34d399; }
+.qt-dot-close { background: #f87171; }
+
+.qt-body {
+  padding: 1.25rem;
+  color: #0f172a;
+}
+
+.qt-widget-badge {
+  font-family: monospace;
+  font-size: 0.72rem;
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #7dd3fc;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+}
+
+/* Console de trace PyQt5 */
+.qt-trace-box {
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  font-family: monospace;
+  font-size: 0.82rem;
+}
+
+.qt-trace-line {
+  padding: 0.2rem 0;
+  border-bottom: 1px dashed #1e293b;
+}
+
+.qt-trace-line:last-child {
+  border-bottom: none;
+}
+
+/* Figures de cours */
+.course-figure {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+  text-align: center;
+}
+
+.course-figure img {
+  max-height: 420px; /* 240px bridait les captures (fenetre Somme : 360px de large) */
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Trace pas à pas du tri à bulles */
+.trace-array {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.trace-cell-wrap {
+  text-align: center;
+}
+
+.trace-cell {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #94a3b8;
+  border-radius: 10px;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.trace-index {
+  font-family: monospace;
+  font-size: 0.78rem;
+  color: #64748b;
+  margin-top: 0.2rem;
+}
+
+.trace-cell-compare {
+  background: #dbeafe;
+  border-color: #2563eb;
+  color: #1e40af;
+  transform: translateY(-4px);
+}
+
+.trace-cell-swap {
+  background: #fef3c7;
+  border-color: #d97706;
+  color: #92400e;
+  transform: translateY(-4px);
+}
+
+.trace-cell-sorted {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #166534;
+}
+
+.trace-legend {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  vertical-align: -2px;
+  margin-right: 0.3rem;
+  border: 2px solid #94a3b8;
+}
+
+.trace-legend-compare { background: #dbeafe; border-color: #2563eb; }
+.trace-legend-swap { background: #fef3c7; border-color: #d97706; }
+.trace-legend-sorted { background: #dcfce7; border-color: #16a34a; }
+
+@media (max-width: 576px) {
+  .trace-cell {
+    width: 52px;
+    height: 52px;
+    font-size: 1.1rem;
+  }
+}
+
+/* Schéma du principe (Phase 1) */
+.event-flow {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.event-step {
+  flex: 1 1 0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #64748b;
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.event-step:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.1);
+}
+
+.event-step-event { border-top-color: #64748b; }
+.event-step-action { border-top-color: #0d6efd; }
+.event-step-result { border-top-color: #198754; }
+
+.event-step-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  margin-bottom: 0.45rem;
+}
+
+.event-step-event .event-step-icon { background: #f1f5f9; color: #475569; }
+.event-step-action .event-step-icon { background: #e7f1ff; color: #0d6efd; }
+.event-step-result .event-step-icon { background: #e6f4ea; color: #198754; }
+
+.event-step-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  margin-bottom: 0.2rem;
+}
+
+.event-step-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.35rem;
+}
+
+.event-step-code {
+  display: inline-block;
+  font-family: monospace;
+  font-size: 0.74rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 0.1rem 0.4rem;
+  color: #334155;
+}
+
+.event-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.event-loop-note {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #475569;
+}
+
+.event-loop-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #f1f5f9;
+  border: 1px dashed #94a3b8;
+  border-radius: 999px;
+  padding: 0.25rem 0.85rem;
+}
+
+@media (max-width: 767.98px) {
+  .event-flow {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .event-arrow i {
+    transform: rotate(90deg);
+  }
+}

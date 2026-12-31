@@ -101,7 +101,25 @@ createApp({
   methods: {
     setPhase(p) {
       this.currentPhase = p;
+      const targetHash = p === 'all' ? '#all' : `#phase${p}`;
+      if (window.location.hash !== targetHash) {
+        window.location.hash = targetHash;
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    initFromHash() {
+      const hash = window.location.hash.toLowerCase();
+      if (hash === '#all') {
+        this.currentPhase = 'all';
+      } else {
+        const match = hash.match(/^#phase(\d+)$/);
+        if (match) {
+          const num = parseInt(match[1], 10);
+          if (num >= 1 && num <= this.phases.length) {
+            this.currentPhase = num;
+          }
+        }
+      }
     },
     nextPhase() {
       if (this.currentPhase < this.phases.length) this.setPhase(this.currentPhase + 1);
@@ -232,6 +250,11 @@ createApp({
   },
 
   mounted() {
+    this.initFromHash();
+    window.addEventListener('hashchange', () => {
+      this.initFromHash();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
     if (window.hljs) {
       document.querySelectorAll('pre code').forEach((el) => window.hljs.highlightElement(el));
     }
