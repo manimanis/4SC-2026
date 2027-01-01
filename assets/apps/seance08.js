@@ -83,8 +83,8 @@ createApp({
       ],
 
       // Simulateur de recherche séquentielle (Phase 1)
-      searchArray: [29, 14, 37, 8, 23],
-      searchTarget: '8',
+      searchArray: [29, 14, 37, 8, 23, 42, 11, 19],
+      searchTarget: '11',
       searchVisited: [],
       searchFoundIndex: -1,
       searchDone: false,
@@ -92,12 +92,12 @@ createApp({
 
       // Trace pas à pas du tri à bulles (Phase 2)
       tracePresets: [
-        { key: 'default', label: 'Par défaut', values: [29, 14, 37, 8, 23] },
-        { key: 'sorted', label: 'Déjà trié', values: [8, 14, 23, 29, 37] },
-        { key: 'reversed', label: 'Inversé', values: [37, 29, 23, 14, 8] }
+        { key: 'default', label: 'Par défaut (8)', values: [29, 14, 37, 8, 23, 42, 11, 19] },
+        { key: 'sorted', label: 'Déjà trié (8)', values: [8, 11, 14, 19, 23, 29, 37, 42] },
+        { key: 'reversed', label: 'Inversé (8)', values: [42, 37, 29, 23, 19, 14, 11, 8] }
       ],
       activePreset: 'default',
-      traceSteps: buildTraceSteps([29, 14, 37, 8, 23]),
+      traceSteps: buildTraceSteps([29, 14, 37, 8, 23, 42, 11, 19]),
       traceIndex: 0,
 
       copyStatusRecherche: 'Copier l\'algorithme',
@@ -226,11 +226,25 @@ createApp({
       return '';
     },
     resetSearchSim() {
-      this.searchTarget = '8';
+      this.searchArray = [29, 14, 37, 8, 23, 42, 11, 19];
+      this.searchTarget = '11';
       this.searchVisited = [];
       this.searchFoundIndex = -1;
       this.searchDone = false;
       this.searchMessage = 'Saisissez une valeur puis cliquez sur « Rechercher » pour observer les cases examinées.';
+    },
+    randomizeSearchArray(count) {
+      const vals = [];
+      while (vals.length < count) {
+        const v = Math.floor(Math.random() * 90) + 5;
+        if (!vals.includes(v)) vals.push(v);
+      }
+      this.searchArray = vals;
+      this.searchTarget = String(vals[Math.floor(Math.random() * vals.length)]);
+      this.searchVisited = [];
+      this.searchFoundIndex = -1;
+      this.searchDone = false;
+      this.searchMessage = 'Nouveau tableau de ' + count + ' éléments généré. Cliquez sur « Rechercher ».';
     },
 
     // --- Trace du tri à bulles ---
@@ -239,6 +253,16 @@ createApp({
       if (!preset) return;
       this.activePreset = preset.key;
       this.traceSteps = buildTraceSteps(preset.values);
+      this.traceIndex = 0;
+    },
+    randomizeTraceArray(count) {
+      const vals = [];
+      while (vals.length < count) {
+        const v = Math.floor(Math.random() * 90) + 5;
+        if (!vals.includes(v)) vals.push(v);
+      }
+      this.activePreset = 'random-' + count;
+      this.traceSteps = buildTraceSteps(vals);
       this.traceIndex = 0;
     },
     cellClass(idx) {

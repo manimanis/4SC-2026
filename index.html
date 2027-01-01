@@ -4,11 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portail Pédagogique - Informatique 4e Scientifiques (Bac 2026)</title>
+  <title>Portail Pédagogique - Informatique 4e Scientifiques (Bac 2027)</title>
 
   <!-- Métadonnées SEO & Navigation -->
   <meta name="description"
-    content="Portail de cours et travaux pratiques d'informatique pour 4ème Année Scientifique (Tunisie - Bac 2026) : algorithmique modulaire, tableaux numpy, et implémentation Python 3.">
+    content="Portail de cours, séries d'exercices et devoirs de synthèse d'informatique pour 4ème Année Scientifique (Tunisie) : algorithmique modulaire, tableaux numpy, PyQt5 et tris.">
 
   <!-- Dépendances locales -->
   <link rel="stylesheet" href="assets/css/bootstrap.min.css">
@@ -25,16 +25,19 @@
         <a class="navbar-brand" href="index.html">
           <i class="bi bi-cpu-fill text-primary"></i>
           <span>Informatique 4<sup>e</sup> SC</span>
-          <span class="brand-badge">Bac 2026</span>
+          <span class="brand-badge">Bac 2027</span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navContent">
-          <ul class="navbar-nav ms-auto align-items-lg-center">
-            <li class="nav-item"><a class="nav-link active" href="index.html"><i class="bi bi-house-door-fill me-1"></i>
-                Accueil</a></li>
-            <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            <li class="nav-item"><a class="nav-link active" href="index.html"><i class="bi bi-house-door-fill me-1"></i> Accueil</a></li>
+            <li class="nav-item"><a class="nav-link" href="#seances"><i class="bi bi-journal-bookmark me-1"></i> Séances</a></li>
+            <li class="nav-item"><a class="nav-link" href="#series"><i class="bi bi-journal-check me-1"></i> Séries</a></li>
+            <li class="nav-item"><a class="nav-link" href="#devoirs"><i class="bi bi-file-earmark-check me-1"></i> Devoirs</a></li>
+            <li class="nav-item"><a class="nav-link" href="#aide-memoire"><i class="bi bi-bookmark-star me-1"></i> Aide-mémoire</a></li>
+            <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
               <button class="btn btn-sm btn-outline-light" onclick="window.print()">
                 <i class="bi bi-printer me-1"></i> Imprimer
               </button>
@@ -48,547 +51,518 @@
     <header class="hero-banner">
       <div class="container">
         <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-          <span class="badge bg-primary px-3 py-1">Pensée computationnelle & Programmation</span>
+          <span class="badge bg-primary px-3 py-1">Pensée computationnelle &amp; Programmation</span>
           <span class="badge bg-info text-dark px-2 py-1">Sections Scientifiques</span>
-          <span class="badge bg-success px-2 py-1"><i class="bi bi-check-circle me-1"></i>Conventions Officielles
-            2024-2025</span>
+          <span class="badge bg-success px-2 py-1"><i class="bi bi-check-circle me-1"></i>Conventions Officielles 2024-2025</span>
         </div>
-        <h1 class="hero-title">Portail d'Apprentissage & Travaux Pratiques</h1>
+        <h1 class="hero-title">Portail d'Apprentissage &amp; Travaux Pratiques</h1>
         <p class="hero-subtitle">
-          Environnement d'apprentissage pour les élèves de 4<sup>ème</sup> Année Scientifique (Sciences
-          Expérimentales, Mathématiques et Sciences Techniques).
+          Environnement d'apprentissage pour les élèves de 4<sup>ème</sup> Année Scientifique (Sciences Expérimentales, Mathématiques et Sciences Techniques).
         </p>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <a href="#seances" class="btn btn-light btn-sm rounded-pill px-3 fw-semibold"><i class="bi bi-journal-bookmark text-primary me-1"></i> 8 Séances de cours</a>
+          <a href="#series" class="btn btn-outline-light btn-sm rounded-pill px-3"><i class="bi bi-journal-check me-1"></i> 8 Séries d'exercices</a>
+          <a href="#devoirs" class="btn btn-outline-light btn-sm rounded-pill px-3"><i class="bi bi-file-earmark-check me-1"></i> 3 Devoirs de synthèse</a>
+        </div>
       </div>
     </header>
 
     <!-- CONTENU PRINCIPAL -->
     <main class="container mb-5">
-      <!-- CARTES DES SEANCES -->
+
+      <!-- ================================================================
+           1. SÉANCES DE COURS (8)
+           ================================================================ -->
+      <div id="seances" class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-4" style="scroll-margin-top: 80px;">
+        <h2 class="h4 fw-bold text-dark m-0"><i class="bi bi-journal-bookmark-fill text-primary me-2"></i>Séances de cours</h2>
+        <span class="badge bg-primary rounded-pill px-3 py-1">8 séances</span>
+      </div>
+
       <div class="row g-4 mb-5">
 
-        <!-- CARTE SEANCE 1 (FUSION S1 & S2) -->
+        <!-- SEANCE 01 -->
         <div class="col-md-6 col-lg-4">
           <div class="section-card h-100 d-flex flex-column justify-content-between">
             <div>
               <div class="section-header">
-                <div class="d-flex align-items-center gap-2">
-                  <span class="badge bg-primary rounded-pill px-2 py-1">Séance 01</span>
-                </div>
+                <span class="badge bg-primary rounded-pill px-2 py-1">Séance 01</span>
               </div>
               <div class="section-body">
-                <h2 class="h5 fw-bold text-primary mb-2">
-                  Structures de données
-                </h2>
+                <h3 class="h5 fw-bold text-primary mb-2">Structures de données</h3>
                 <p class="small text-muted mb-3">
-                  Maîtrise des types numériques (Entier, Réel, Booléen) et textuels (Caractère, Chaîne), division
-                  euclidienne (<code>Div</code>/<code>Mod</code>) & fonctions prédéfinies.
+                  Types numériques et textuels, division euclidienne (<code>Div</code>/<code>Mod</code>) &amp; fonctions prédéfinies.
                 </p>
-
-                <div class="mb-3">
-                  <div class="small fw-bold text-dark mb-1"><i class="bi bi-check2-circle text-success me-1"></i>Savoirs
-                    associés & Compétences :</div>
-                  <ul class="small text-muted ps-3 mb-0">
-                    <li>Types simples : <strong>Entier</strong>, <strong>Réel</strong>, <strong>Booléen</strong>,
-                      <strong>Caractère</strong>, <strong>Chaîne</strong>
-                    </li>
-                    <li>Opérateurs de division : <code>div</code>, <code>mod</code> et <code>/</code>.</li>
-                    <li>Fonctions arithmétiques : <code>Racine</code>, <code>Arrondi</code>, <code>Ent</code>,
-                      <code>Abs</code>, <code>Aléa</code>
-                    </li>
-                    <li>Fonctions prédéfinies textuelles : <code>Long</code>, <code>Pos</code>,
-                      <code>Sous_chaine</code>, <code>Effacer</code>, <code>Majus</code>
-                    </li>
-                    <li>Conversions & tests : <code>Estnum</code>, <code>Valeur</code>, <code>Convch</code>,
-                      <code>Ord</code>, <code>Chr</code>
-                    </li>
-                  </ul>
-                </div>
-
-                <div class="p-2 bg-light rounded border small text-muted d-flex align-items-center gap-2 mb-3">
-                  <i class="bi bi-stars text-warning fs-5"></i>
-                  <div>
-                    <strong>Inclus :</strong> Cours didactique + Repère 2D + Analyseur + <strong>Série N°1 (11 exercices
-                      & Bac)</strong>.
-                  </div>
-                </div>
+                <ul class="small text-muted ps-3 mb-0">
+                  <li>Types simples : Entier, Réel, Booléen, Caractère, Chaîne</li>
+                  <li>Fonctions arithmétiques : <code>RacineCarré</code>, <code>Arrondi</code>, <code>Ent</code>, <code>Abs</code>, <code>Aléa</code></li>
+                  <li>Chaînes : <code>Long</code>, <code>Pos</code>, <code>Sous_chaine</code>, <code>Effacer</code>, <code>Majus</code></li>
+                  <li>Conversions : <code>Estnum</code>, <code>Valeur</code>, <code>Convch</code>, <code>Ord</code>, <code>Chr</code></li>
+                </ul>
               </div>
             </div>
-
             <div class="p-3 bg-light border-top d-flex gap-2">
-              <a href="seance01.html" class="btn btn-primary-custom flex-grow-1" target="_blank"
-                rel="noopener noreferrer">
-                Cours <i class="bi bi-arrow-right ms-1"></i>
-              </a>
-              <a href="serie01.html" class="btn btn-outline-info px-3"
-                title="Série d'exercices N°1 (11 exercices interactifs)" target="_blank" rel="noopener noreferrer">
-                <i class="bi bi-journal-check me-1"></i> Série 1
+              <a href="seance01.html" class="btn btn-primary-custom flex-grow-1" target="_blank" rel="noopener noreferrer">
+                Ouvrir le cours <i class="bi bi-arrow-right ms-1"></i>
               </a>
             </div>
           </div>
         </div>
 
-        <!-- CARTE SEANCE 2 (STRUCTURES CONDITIONNELLES) -->
+        <!-- SEANCE 02 -->
         <div class="col-md-6 col-lg-4">
           <div class="section-card h-100 d-flex flex-column justify-content-between">
             <div>
               <div class="section-header">
-                <div class="d-flex align-items-center gap-2">
-                  <span class="badge bg-primary rounded-pill px-2 py-1">Séance 02</span>
-                </div>
+                <span class="badge bg-primary rounded-pill px-2 py-1">Séance 02</span>
               </div>
               <div class="section-body">
-                <h2 class="h5 fw-bold text-primary mb-2">
-                  Structures conditionnelles & Choix multiples
-                </h2>
+                <h3 class="h5 fw-bold text-primary mb-2">Structures conditionnelles &amp; Choix multiples</h3>
                 <p class="small text-muted mb-3">
-                  Formes simple, alternative, généralisée, structure à choix multiples (<code>Selon</code> /
-                  <code>match-case</code>), opérateurs relationnels et logiques.
+                  Formes simple, alternative, généralisée, choix multiples (<code>Selon</code> / <code>match-case</code>) et opérateurs logiques.
                 </p>
-
-                <div class="mb-3">
-                  <div class="small fw-bold text-dark mb-1"><i class="bi bi-check2-circle text-success me-1"></i>Savoirs
-                    associés & Compétences :</div>
-                  <ul class="small text-muted ps-3 mb-0">
-                    <li>Structures : <code>Si...FinSi</code>, <code>Si...Sinon...</code></li>
-                    <li>Choix multiple : <code>Selon</code> & <code>match-case</code></li>
-                    <li>Opérateurs : <code>Non</code>, <code>Et</code>, <code>Ou</code></li>
-                    <li>Formalisation rigoureuse : <strong>T.D.O. Standard</strong></li>
-                  </ul>
-                </div>
-
-                <div class="p-2 bg-light rounded border small text-muted d-flex align-items-center gap-2 mb-3">
-                  <i class="bi bi-stars text-warning fs-5"></i>
-                  <div>
-                    <strong>Inclus :</strong> Arbre de décision + Quiz + <strong>Série N°2 (12 exercices)</strong>.
-                  </div>
-                </div>
+                <ul class="small text-muted ps-3 mb-0">
+                  <li>Structures : <code>Si…FinSi</code>, <code>Si…Sinon…FinSi</code></li>
+                  <li>Choix multiples : <code>Selon</code> &amp; <code>match-case</code></li>
+                  <li>Opérateurs : <code>Non</code>, <code>Et</code>, <code>Ou</code></li>
+                  <li>Formalisation : T.D.O. standard</li>
+                </ul>
               </div>
             </div>
-
             <div class="p-3 bg-light border-top d-flex gap-2">
-              <a href="seance02.html" class="btn btn-primary-custom flex-grow-1" target="_blank"
-                rel="noopener noreferrer">
-                Cours <i class="bi bi-arrow-right ms-1"></i>
-              </a>
-              <a href="serie02.html" class="btn btn-outline-info px-3"
-                title="Série d'exercices N°2 (12 exercices interactifs)" target="_blank" rel="noopener noreferrer">
-                <i class="bi bi-journal-check me-1"></i> Série 2
+              <a href="seance02.html" class="btn btn-primary-custom flex-grow-1" target="_blank" rel="noopener noreferrer">
+                Ouvrir le cours <i class="bi bi-arrow-right ms-1"></i>
               </a>
             </div>
           </div>
         </div>
 
-        <!-- CARTE SEANCE 3 (STRUCTURES ITERATIVES) -->
+        <!-- SEANCE 03 -->
         <div class="col-md-6 col-lg-4">
           <div class="section-card h-100 d-flex flex-column justify-content-between">
             <div>
               <div class="section-header">
-                <div class="d-flex align-items-center gap-2">
-                  <span class="badge bg-primary rounded-pill px-2 py-1">Séance 03</span>
-                </div>
+                <span class="badge bg-primary rounded-pill px-2 py-1">Séance 03</span>
               </div>
               <div class="section-body">
-                <h2 class="h5 fw-bold text-primary mb-2">
-                  Structures itératives (Pour, Tant que, Répéter)
-                </h2>
+                <h3 class="h5 fw-bold text-primary mb-2">Structures itératives</h3>
                 <p class="small text-muted mb-3">
-                  Boucle complète, boucles conditionnelles de maintien ou d'arrêt, détection de nombres parfaits,
-                  divisions par 2 et proscription du <code>break</code>.
+                  Boucle complète et boucles conditionnelles : <code>Pour</code>, <code>Tant que</code> et <code>Répéter</code> sans <code>break</code>.
                 </p>
-
-                <div class="mb-3">
-                  <div class="small fw-bold text-dark mb-1"><i class="bi bi-check2-circle text-success me-1"></i>Savoirs
-                    associés & Compétences :</div>
-                  <ul class="small text-muted ps-3 mb-0">
-                    <li>Boucle complète : <code>Pour</code> & <code>for in range</code></li>
-                    <li>Boucles conditionnelles : <code>Tant que</code>, <code>Répéter</code></li>
-                    <li>Interdiction stricte du <code>break</code></li>
-                    <li>Division entière <code>//</code> & T.D.O.</li>
-                  </ul>
-                </div>
-
-                <div class="p-2 bg-light rounded border small text-muted d-flex align-items-center gap-2 mb-3">
-                  <i class="bi bi-stars text-warning fs-5"></i>
-                  <div>
-                    <strong>Inclus :</strong> Décomposition des 3 boucles + Quiz + <strong>Séries N°3 & N°4 (20
-                      exercices)</strong>.
-                  </div>
-                </div>
+                <ul class="small text-muted ps-3 mb-0">
+                  <li>Boucle complète : <code>Pour</code> &amp; <code>for in range</code></li>
+                  <li>Boucles conditionnelles : <code>Tant que</code>, <code>Répéter</code></li>
+                  <li>Proscription stricte du <code>break</code></li>
+                  <li>Nombres parfaits &amp; division entière <code>//</code></li>
+                </ul>
               </div>
             </div>
-
             <div class="p-3 bg-light border-top d-flex gap-2">
-              <a href="seance03.html" class="btn btn-primary-custom flex-grow-1" target="_blank"
-                rel="noopener noreferrer">
-                Cours <i class="bi bi-arrow-right ms-1"></i>
-              </a>
-              <a href="serie03.html" class="btn btn-outline-info px-3" title="Série d'exercices N°3 (15 exercices)"
-                target="_blank" rel="noopener noreferrer">
-                <i class="bi bi-journal-check me-1"></i> Série 3
-              </a>
-              <a href="serie04.html" class="btn btn-outline-info px-3"
-                title="Série d'exercices N°4 (5 exercices avancés)" target="_blank" rel="noopener noreferrer">
-                <i class="bi bi-journal-check me-1"></i> Série 4
+              <a href="seance03.html" class="btn btn-primary-custom flex-grow-1" target="_blank" rel="noopener noreferrer">
+                Ouvrir le cours <i class="bi bi-arrow-right ms-1"></i>
               </a>
             </div>
           </div>
         </div>
 
-        <!-- CARTE SEANCE 4 (MODULARITE 1 - FONCTIONS) -->
+        <!-- SEANCE 04 -->
         <div class="col-md-6 col-lg-4">
           <div class="section-card h-100 d-flex flex-column justify-content-between">
             <div>
               <div class="section-header">
-                <div class="d-flex align-items-center gap-2">
-                  <span class="badge bg-primary rounded-pill px-2 py-1">Séance 04</span>
-                </div>
+                <span class="badge bg-primary rounded-pill px-2 py-1">Séance 04</span>
               </div>
               <div class="section-body">
-                <h2 class="h5 fw-bold text-primary mb-2">
-                  Modularité 1 : Les Fonctions
-                </h2>
+                <h3 class="h5 fw-bold text-primary mb-2">Modularité 1 : Les Fonctions</h3>
                 <p class="small text-muted mb-3">
-                  En-tête, paramètres formels vs effectifs, résultat unique de type simple, syntaxe algorithmique
-                  (<code>Retourner</code>) et Python (<code>def</code> / <code>return</code>).
+                  En-tête, paramètres formels vs effectifs, résultat unique simple et implémentation Python (<code>def</code> / <code>return</code>).
                 </p>
-
-                <div class="mb-3">
-                  <div class="small fw-bold text-dark mb-1"><i class="bi bi-check2-circle text-success me-1"></i>Savoirs
-                    associés & Compétences :</div>
-                  <ul class="small text-muted ps-3 mb-0">
-                    <li>Décomposition modulaire & Fonctions pures</li>
-                    <li>Paramètres formels vs effectifs (concordance)</li>
-                    <li>Résultat scalaire unique (Entier, Booléen, Réel, etc.)</li>
-                    <li>T.D.O.L. (Objets Locaux) & T.D.O.G.</li>
-                  </ul>
-                </div>
-
-                <div class="p-2 bg-light rounded border small text-muted d-flex align-items-center gap-2 mb-3">
-                  <i class="bi bi-stars text-warning fs-5"></i>
-                  <div>
-                    <strong>Inclus :</strong> Démonstrateur arithmétique + Algorithme + Python + <strong>Série N°5 (6
-                      exercices)</strong>.
-                  </div>
-                </div>
+                <ul class="small text-muted ps-3 mb-0">
+                  <li>Décomposition modulaire &amp; fonctions pures</li>
+                  <li>Concordance des paramètres formels / effectifs</li>
+                  <li>Résultat unique de type simple</li>
+                  <li>T.D.O.L. (objets locaux) &amp; T.D.O.G.</li>
+                </ul>
               </div>
             </div>
-
             <div class="p-3 bg-light border-top d-flex gap-2">
-              <a href="seance04.html" class="btn btn-primary-custom flex-grow-1" target="_blank"
-                rel="noopener noreferrer">
-                Cours <i class="bi bi-arrow-right ms-1"></i>
-              </a>
-              <a href="serie05.html" class="btn btn-outline-info px-3"
-                title="Série d'exercices N°5 (Fonctions - 6 exercices interactifs)" target="_blank"
-                rel="noopener noreferrer">
-                <i class="bi bi-journal-check me-1"></i> Série 5
+              <a href="seance04.html" class="btn btn-primary-custom flex-grow-1" target="_blank" rel="noopener noreferrer">
+                Ouvrir le cours <i class="bi bi-arrow-right ms-1"></i>
               </a>
             </div>
           </div>
         </div>
 
-        <!-- CARTE SEANCE 5 (MODULARITE 2 - PROCEDURES) -->
+        <!-- SEANCE 05 -->
         <div class="col-md-6 col-lg-4">
           <div class="section-card h-100 d-flex flex-column justify-content-between">
             <div>
               <div class="section-header">
-                <div class="d-flex align-items-center gap-2">
-                  <span class="badge bg-primary rounded-pill px-2 py-1">Séance 05</span>
-                </div>
+                <span class="badge bg-primary rounded-pill px-2 py-1">Séance 05</span>
               </div>
               <div class="section-body">
-                <h2 class="h5 fw-bold text-primary mb-2">
-                  Modularité 2 : Les Procédures
-                </h2>
+                <h3 class="h5 fw-bold text-primary mb-2">Modularité 2 : Les Procédures</h3>
                 <p class="small text-muted mb-3">
-                  Passage par valeur vs par adresse (<code>@</code>), portée des identificateurs (locales vs globales),
-                  formalisation T.D.O.L. et conventions Python (mot-clé <code>global</code>).
+                  Passage par valeur vs par adresse (<code>@</code>), portée des variables et conventions Python (<code>global</code>).
                 </p>
-
-                <div class="mb-3">
-                  <div class="small fw-bold text-dark mb-1"><i class="bi bi-check2-circle text-success me-1"></i>Savoirs
-                    associés & Compétences :</div>
-                  <ul class="small text-muted ps-3 mb-0">
-                    <li>Définition & Syntaxe <code>Procédure</code></li>
-                    <li>Passage par adresse noté <code>@</code></li>
-                    <li>Portée des identificateurs (Local vs Global)</li>
-                    <li>Conventions Python 2024 (mot-clé <code>global</code>)</li>
-                  </ul>
-                </div>
-
-                <div class="p-2 bg-light rounded border small text-muted d-flex align-items-center gap-2 mb-3">
-                  <i class="bi bi-stars text-warning fs-5"></i>
-                  <div>
-                    <strong>Inclus :</strong> Simulateur de mémoire/pile + Algorithme + Python + <strong>Série N°6 (6
-                      exercices)</strong>.
-                  </div>
-                </div>
+                <ul class="small text-muted ps-3 mb-0">
+                  <li>Définition &amp; syntaxe <code>Procédure</code></li>
+                  <li>Passage par adresse noté <code>@</code></li>
+                  <li>Portée des identificateurs (local vs global)</li>
+                  <li>Simulateur de pile mémoire</li>
+                </ul>
               </div>
             </div>
-
             <div class="p-3 bg-light border-top d-flex gap-2">
-              <a href="seance05.html" class="btn btn-primary-custom flex-grow-1" target="_blank"
-                rel="noopener noreferrer">
-                Cours <i class="bi bi-arrow-right ms-1"></i>
-              </a>
-              <a href="serie06.html" class="btn btn-outline-info px-3"
-                title="Série d'exercices N°6 (Procédures - 6 exercices interactifs)" target="_blank"
-                rel="noopener noreferrer">
-                <i class="bi bi-journal-check me-1"></i> Série 6
+              <a href="seance05.html" class="btn btn-primary-custom flex-grow-1" target="_blank" rel="noopener noreferrer">
+                Ouvrir le cours <i class="bi bi-arrow-right ms-1"></i>
               </a>
             </div>
           </div>
         </div>
 
-        <!-- CARTE SEANCE 6 (Les Tableaux) -->
+        <!-- SEANCE 06 -->
         <div class="col-md-6 col-lg-4">
           <div class="section-card h-100 d-flex flex-column justify-content-between">
             <div>
               <div class="section-header">
-                <div class="d-flex align-items-center gap-2">
-                  <span class="badge bg-primary rounded-pill px-2 py-1">Séance 06</span>
-                </div>
+                <span class="badge bg-primary rounded-pill px-2 py-1">Séance 06</span>
               </div>
               <div class="section-body">
-                <h2 class="h5 fw-bold text-primary mb-2">
-                  Les Tableaux
-                </h2>
+                <h3 class="h5 fw-bold text-primary mb-2">Les Tableaux</h3>
                 <p class="small text-muted mb-3">
-                  Déclaration par T.D.N.T., parcours indicé (base 0), modules types de saisie, remplissage et affichage
-                  élément par élément avec <code>numpy</code>.
+                  Déclaration par T.D.N.T., parcours indicé (base 0), modules types et implémentation <code>numpy</code>.
                 </p>
-
-                <div class="mb-3">
-                  <div class="small fw-bold text-dark mb-1"><i class="bi bi-check2-circle text-success me-1"></i>Savoirs
-                    associés & Compétences :</div>
-                  <ul class="small text-muted ps-3 mb-0">
-                    <li>Déclaration : T.D.N.T. (<code>Tab = Tableau de N Entier</code>) & <code>numpy</code></li>
-                    <li>Parcours indicé : <code>Pour i de 0 à n - 1</code></li>
-                    <li>Affichage élément par élément (pas de <code>print(T)</code>)</li>
-                    <li>Passage par adresse <code>@t: Tab</code> en algorithmique</li>
-                  </ul>
-                </div>
-
-                <div class="p-2 bg-light rounded border small text-muted d-flex align-items-center gap-2 mb-3">
-                  <i class="bi bi-stars text-warning fs-5"></i>
-                  <div>
-                    <strong>Inclus :</strong> Labo 1D indicé + Modules types + Code + Quiz + <strong>Série N°7 (8
-                      exercices)</strong>.
-                  </div>
-                </div>
+                <ul class="small text-muted ps-3 mb-0">
+                  <li>T.D.N.T. (<code>Tab = Tableau de N Entier</code>) &amp; <code>numpy</code></li>
+                  <li>Parcours indicé : <code>Pour i de 0 à n - 1</code></li>
+                  <li>Affichage élément par élément</li>
+                  <li>Passage par adresse <code>@t : Tab</code></li>
+                </ul>
               </div>
             </div>
-
             <div class="p-3 bg-light border-top d-flex gap-2">
-              <a href="seance06.html" class="btn btn-primary-custom flex-grow-1" target="_blank"
-                rel="noopener noreferrer">
-                Cours <i class="bi bi-arrow-right ms-1"></i>
-              </a>
-              <a href="serie07.html" class="btn btn-outline-info px-3"
-                title="Série d'exercices N°7 (Les Tableaux &amp; Sous-programmes - 8 exercices interactifs)"
-                target="_blank" rel="noopener noreferrer">
-                <i class="bi bi-journal-check me-1"></i> Série 7
+              <a href="seance06.html" class="btn btn-primary-custom flex-grow-1" target="_blank" rel="noopener noreferrer">
+                Ouvrir le cours <i class="bi bi-arrow-right ms-1"></i>
               </a>
             </div>
           </div>
         </div>
 
-        <!-- CARTE DEVOIR DE SYNTHESE N°1 (DS01 - CORRECTION & BAREME) -->
+        <!-- SEANCE 07 -->
         <div class="col-md-6 col-lg-4">
           <div class="section-card h-100 d-flex flex-column justify-content-between">
             <div>
               <div class="section-header">
-                <div class="d-flex align-items-center gap-2">
-                  <span class="badge bg-success rounded-pill px-2 py-1">DS N°1 • Correction &amp; Barème</span>
-                </div>
+                <span class="badge bg-primary rounded-pill px-2 py-1">Séance 07</span>
               </div>
               <div class="section-body">
-                <h2 class="h5 fw-bold text-primary mb-2">
-                  DS N°1 : Recrutement Stage (2026-2027)
-                </h2>
+                <h3 class="h5 fw-bold text-primary mb-2">Interfaces Graphiques PyQt</h3>
                 <p class="small text-muted mb-3">
-                  Correction officielle et barème du Lycée Secondaire Hammam-Sousse (1h30) : sous-programmes,
-                  analyse de fonction et gestion d'un stage d'entraînement sportif.
+                  Conception visuelle avec <strong>QtDesigner</strong> (<code>.ui</code>) et programmation événementielle avec <strong>PyQt5</strong>.
                 </p>
-
-                <div class="mb-3">
-                  <div class="small fw-bold text-dark mb-1"><i class="bi bi-check2-circle text-success me-1"></i>Savoirs
-                    évalués &amp; Barème :</div>
-                  <ul class="small text-muted ps-3 mb-0">
-                    <li><strong>Exercice 1 (4 pts) :</strong> Vrai / Faux sur les fonctions, procédures &amp; portée</li>
-                    <li><strong>Exercice 2 (5 pts) :</strong> Analyse de <code>Inconnue</code>, TDOL, appels &amp;
-                      transformation</li>
-                    <li><strong>Exercice 3 (11 pts) :</strong> Stage sportif (<code>Recrutement_Stage</code>,
-                      <code>TC</code>, <code>TP</code>, <code>TA</code>)</li>
-                  </ul>
-                </div>
-
-                <div class="p-2 bg-light rounded border small text-muted d-flex align-items-center gap-2 mb-3">
-                  <i class="bi bi-stars text-warning fs-5"></i>
-                  <div>
-                    <strong>Inclus :</strong> Corrigé complet (PP, TDNT, TDOG, modules, TDOL) et détail du barème.
-                  </div>
-                </div>
+                <ul class="small text-muted ps-3 mb-0">
+                  <li>Console vs fenêtre (programmation événementielle)</li>
+                  <li>Widgets : <code>QLabel</code>, <code>QLineEdit</code>, <code>QPushButton</code></li>
+                  <li>Méthodes <code>text()</code>, <code>setText()</code>, <code>clear()</code>, <code>loadUi()</code></li>
+                  <li>Simulateur Somme &amp; application Rectangle</li>
+                </ul>
               </div>
             </div>
-
             <div class="p-3 bg-light border-top d-flex gap-2">
-              <a href="ds01.html" class="btn btn-primary-custom flex-grow-1"
-                title="Devoir de Synthèse N°1 - Correction et Barème" target="_blank" rel="noopener noreferrer">
-                <i class="bi bi-check2-circle me-1"></i> Ouvrir le Corrigé DS1 <i class="bi bi-arrow-right ms-1"></i>
+              <a href="seance07.html" class="btn btn-primary-custom flex-grow-1" target="_blank" rel="noopener noreferrer">
+                Ouvrir le cours <i class="bi bi-arrow-right ms-1"></i>
               </a>
             </div>
           </div>
         </div>
 
-        <!-- CARTE SEANCE 7 (Interfaces Graphiques PyQt) -->
+        <!-- SEANCE 08 -->
         <div class="col-md-6 col-lg-4">
           <div class="section-card h-100 d-flex flex-column justify-content-between">
             <div>
               <div class="section-header">
-                <div class="d-flex align-items-center gap-2">
-                  <span class="badge bg-primary rounded-pill px-2 py-1">Séance 07</span>
-                </div>
+                <span class="badge bg-primary rounded-pill px-2 py-1">Séance 08</span>
+                <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-1 small">Nouveau</span>
               </div>
               <div class="section-body">
-                <h2 class="h5 fw-bold text-primary mb-2">
-                  Interfaces Graphiques PyQt
-                </h2>
+                <h3 class="h5 fw-bold text-primary mb-2">Recherche séquentielle &amp; Tri à bulles</h3>
                 <p class="small text-muted mb-3">
-                  Conception visuelle avec <strong>QtDesigner</strong> (<code>.ui</code>) et programmation
-                  événementielle en Python avec <strong>PyQt5</strong>.
+                  Parcours de recherche, principe et algorithme du tri à bulles (<code>trié</code>), tableaux parallèles et code Python (<code>numpy</code>).
                 </p>
-
-                <div class="mb-3">
-                  <div class="small fw-bold text-dark mb-1"><i class="bi bi-check2-circle text-success me-1"></i>Savoirs
-                    associés &amp; Compétences :</div>
-                  <ul class="small text-muted ps-3 mb-0">
-                    <li>Interface textuelle (<code>CLI</code>) vs graphique (<code>GUI</code>)</li>
-                    <li>Widgets au programme : <code>QLabel</code>, <code>QLineEdit</code>, <code>QPushButton</code></li>
-                    <li>Méthodes <code>text()</code>, <code>setText()</code>, chargement <code>loadUi()</code></li>
-                    <li>Signaux &amp; Slots : <code>clicked.connect(fonction)</code></li>
-                  </ul>
-                </div>
-
-                <div class="p-2 bg-light rounded border small text-muted d-flex align-items-center gap-2 mb-3">
-                  <i class="bi bi-stars text-warning fs-5"></i>
-                  <div>
-                    <strong>Inclus :</strong> Cours illustré + Simulateur Somme PyQt5 + Quiz + <strong>Série N°10 (5
-                      sujets Bac 2026)</strong>.
-                  </div>
-                </div>
+                <ul class="small text-muted ps-3 mb-0">
+                  <li>Fonction <code>RechercheSeq</code> &amp; simulateur interactif</li>
+                  <li>Trace pas à pas du tri à bulles (3 jeux d'essais)</li>
+                  <li>Procédure <code>TriBulles</code> &amp; implémentation Python</li>
+                  <li>Tableaux parallèles (<code>TriNotes</code>) &amp; tri à 2 critères</li>
+                </ul>
               </div>
             </div>
-
             <div class="p-3 bg-light border-top d-flex gap-2">
-              <a href="seance07.html" class="btn btn-primary-custom flex-grow-1" target="_blank"
-                rel="noopener noreferrer">
-                Cours <i class="bi bi-arrow-right ms-1"></i>
-              </a>
-              <a href="serie10.html" class="btn btn-outline-info px-3"
-                title="Série d'exercices N°10 (Sujets Pratiques Bac 2026 - 5 sujets PyQt5)"
-                target="_blank" rel="noopener noreferrer">
-                <i class="bi bi-journal-check me-1"></i> Série 10
+              <a href="seance08.html" class="btn btn-primary-custom flex-grow-1" target="_blank" rel="noopener noreferrer">
+                Ouvrir le cours <i class="bi bi-arrow-right ms-1"></i>
               </a>
             </div>
           </div>
         </div>
 
-        <!-- CARTE DEVOIR DE SYNTHESE N°1 (SERIE 8) -->
-        <div class="col-md-6 col-lg-4">
+      </div>
+
+      <!-- ================================================================
+           2. SÉRIES D'EXERCICES (8)
+           ================================================================ -->
+      <div id="series" class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-4" style="scroll-margin-top: 80px;">
+        <h2 class="h4 fw-bold text-dark m-0"><i class="bi bi-journal-check text-info me-2"></i>Séries d'exercices</h2>
+        <span class="badge bg-info text-dark rounded-pill px-3 py-1">8 séries</span>
+      </div>
+
+      <div class="row g-3 mb-5">
+
+        <!-- SERIE 01 -->
+        <div class="col-md-6 col-lg-3">
           <div class="section-card h-100 d-flex flex-column justify-content-between">
-            <div>
-              <div class="section-header">
-                <div class="d-flex align-items-center gap-2">
-                  <span class="badge bg-warning text-dark rounded-pill px-2 py-1">Devoir de Synthèse N°1</span>
-                </div>
+            <div class="section-body pb-2">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-info text-dark rounded-pill">Série 01</span>
+                <span class="small text-muted">11 ex.</span>
               </div>
-              <div class="section-body">
-                <h2 class="h5 fw-bold text-primary mb-2">
-                  Série N°8 : Évaluation &amp; Synthèse
-                </h2>
-                <p class="small text-muted mb-3">
-                  Sujet complet du Lycée secondaire H. Sousse 1 (1h30, Coeff. 1) : analyse de modules, trace
-                  d'exécution et problème modulaire avec tableaux parallèles.
-                </p>
-
-                <div class="mb-3">
-                  <div class="small fw-bold text-dark mb-1"><i class="bi bi-check2-circle text-success me-1"></i>Savoirs
-                    évalués &amp; Compétences :</div>
-                  <ul class="small text-muted ps-3 mb-0">
-                    <li><strong>Exercice 1 (4 pts) :</strong> Vrai / Faux sur les fonctions (<code>F1</code> à
-                      <code>F4</code>)</li>
-                    <li><strong>Exercice 2 (4 pts) :</strong> Objets globaux/locaux, paramètres et trace
-                      (<code>Test</code>)</li>
-                    <li><strong>Exercice 3 (12 pts) :</strong> Centre de formation en langues (<code>TP</code>,
-                      <code>TL</code>, TDNT, TDOG, TDOL)</li>
-                  </ul>
-                </div>
-
-                <div class="p-2 bg-light rounded border small text-muted d-flex align-items-center gap-2 mb-3">
-                  <i class="bi bi-stars text-warning fs-5"></i>
-                  <div>
-                    <strong>Inclus :</strong> Exercices interactifs + Correction détaillée (Algorithme &amp; Python
-                    <code>numpy</code>).
-                  </div>
-                </div>
-              </div>
+              <h3 class="h6 fw-bold text-dark mb-1">Structures de données</h3>
+              <p class="small text-muted mb-0">Types simples, opérateurs, fonctions prédéfinies &amp; exercices Bac.</p>
             </div>
-
-            <div class="p-3 bg-light border-top d-flex gap-2">
-              <a href="serie08.html" class="btn btn-primary-custom flex-grow-1"
-                title="Série d'exercices N°8 (Devoir de Synthèse N°1)" target="_blank" rel="noopener noreferrer">
-                <i class="bi bi-journal-check me-1"></i> Ouvrir la Série 8 <i class="bi bi-arrow-right ms-1"></i>
+            <div class="p-2 px-3 bg-light border-top">
+              <a href="serie01.html" class="btn btn-sm btn-outline-primary w-100" target="_blank" rel="noopener noreferrer">
+                Ouvrir la Série 1 <i class="bi bi-arrow-right ms-1"></i>
               </a>
             </div>
           </div>
         </div>
 
-        <!-- CARTE SUJET DE REVISION DS (SERIE 9) -->
+        <!-- SERIE 02 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="section-card h-100 d-flex flex-column justify-content-between">
+            <div class="section-body pb-2">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-info text-dark rounded-pill">Série 02</span>
+                <span class="small text-muted">12 ex.</span>
+              </div>
+              <h3 class="h6 fw-bold text-dark mb-1">Structures conditionnelles</h3>
+              <p class="small text-muted mb-0"><code>Si</code>, <code>Selon</code>, choix multiples et opérateurs logiques.</p>
+            </div>
+            <div class="p-2 px-3 bg-light border-top">
+              <a href="serie02.html" class="btn btn-sm btn-outline-primary w-100" target="_blank" rel="noopener noreferrer">
+                Ouvrir la Série 2 <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- SERIE 03 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="section-card h-100 d-flex flex-column justify-content-between">
+            <div class="section-body pb-2">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-info text-dark rounded-pill">Série 03</span>
+                <span class="small text-muted">15 ex.</span>
+              </div>
+              <h3 class="h6 fw-bold text-dark mb-1">Structures itératives</h3>
+              <p class="small text-muted mb-0">Boucles <code>Pour</code>, <code>Tant que</code> et <code>Répéter</code>.</p>
+            </div>
+            <div class="p-2 px-3 bg-light border-top">
+              <a href="serie03.html" class="btn btn-sm btn-outline-primary w-100" target="_blank" rel="noopener noreferrer">
+                Ouvrir la Série 3 <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- SERIE 04 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="section-card h-100 d-flex flex-column justify-content-between">
+            <div class="section-body pb-2">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-info text-dark rounded-pill">Série 04</span>
+                <span class="small text-muted">5 ex.</span>
+              </div>
+              <h3 class="h6 fw-bold text-dark mb-1">Itératives avancées</h3>
+              <p class="small text-muted mb-0">Problèmes d'approfondissement sur les boucles.</p>
+            </div>
+            <div class="p-2 px-3 bg-light border-top">
+              <a href="serie04.html" class="btn btn-sm btn-outline-primary w-100" target="_blank" rel="noopener noreferrer">
+                Ouvrir la Série 4 <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- SERIE 05 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="section-card h-100 d-flex flex-column justify-content-between">
+            <div class="section-body pb-2">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-info text-dark rounded-pill">Série 05</span>
+                <span class="small text-muted">6 ex.</span>
+              </div>
+              <h3 class="h6 fw-bold text-dark mb-1">Les Fonctions</h3>
+              <p class="small text-muted mb-0">Décomposition modulaire, paramètres et retour simple.</p>
+            </div>
+            <div class="p-2 px-3 bg-light border-top">
+              <a href="serie05.html" class="btn btn-sm btn-outline-primary w-100" target="_blank" rel="noopener noreferrer">
+                Ouvrir la Série 5 <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- SERIE 06 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="section-card h-100 d-flex flex-column justify-content-between">
+            <div class="section-body pb-2">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-info text-dark rounded-pill">Série 06</span>
+                <span class="small text-muted">6 ex.</span>
+              </div>
+              <h3 class="h6 fw-bold text-dark mb-1">Les Procédures</h3>
+              <p class="small text-muted mb-0">Passage par adresse (<code>@</code>), portée locale et globale.</p>
+            </div>
+            <div class="p-2 px-3 bg-light border-top">
+              <a href="serie06.html" class="btn btn-sm btn-outline-primary w-100" target="_blank" rel="noopener noreferrer">
+                Ouvrir la Série 6 <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- SERIE 07 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="section-card h-100 d-flex flex-column justify-content-between">
+            <div class="section-body pb-2">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-info text-dark rounded-pill">Série 07</span>
+                <span class="small text-muted">8 ex.</span>
+              </div>
+              <h3 class="h6 fw-bold text-dark mb-1">Tableaux &amp; Sous-programmes</h3>
+              <p class="small text-muted mb-0">TDNT, passage <code>@t</code>, recherche, fusion &amp; <code>numpy</code>.</p>
+            </div>
+            <div class="p-2 px-3 bg-light border-top">
+              <a href="serie07.html" class="btn btn-sm btn-outline-primary w-100" target="_blank" rel="noopener noreferrer">
+                Ouvrir la Série 7 <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- SERIE 10 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="section-card h-100 d-flex flex-column justify-content-between">
+            <div class="section-body pb-2">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge bg-info text-dark rounded-pill">Série 10</span>
+                <span class="small text-muted">5 sujets</span>
+              </div>
+              <h3 class="h6 fw-bold text-dark mb-1">Sujets Pratiques PyQt5</h3>
+              <p class="small text-muted mb-0">Épreuves pratiques Session 2026 avec figures &amp; solutions.</p>
+            </div>
+            <div class="p-2 px-3 bg-light border-top">
+              <a href="serie10.html" class="btn btn-sm btn-outline-primary w-100" target="_blank" rel="noopener noreferrer">
+                Ouvrir la Série 10 <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ================================================================
+           3. DEVOIRS DE SYNTHÈSE & CORRECTIONS (3)
+           ================================================================ -->
+      <div id="devoirs" class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-4" style="scroll-margin-top: 80px;">
+        <h2 class="h4 fw-bold text-dark m-0"><i class="bi bi-file-earmark-check-fill text-warning me-2"></i>Devoirs de synthèse &amp; Corrections</h2>
+        <span class="badge bg-warning text-dark rounded-pill px-3 py-1">3 devoirs</span>
+      </div>
+
+      <div class="row g-4 mb-5">
+
+        <!-- DEVOIR : DS01 (CORRECTION & BAREME) -->
         <div class="col-md-6 col-lg-4">
           <div class="section-card h-100 d-flex flex-column justify-content-between">
             <div>
               <div class="section-header">
-                <div class="d-flex align-items-center gap-2">
-                  <span class="badge bg-warning text-dark rounded-pill px-2 py-1">Devoir de Synthèse N°1</span>
-                </div>
+                <span class="badge bg-success rounded-pill px-2 py-1">DS N°1 • Correction &amp; Barème</span>
               </div>
               <div class="section-body">
-                <h2 class="h5 fw-bold text-primary mb-2">
-                  Série N°9 : Devoir de Synthèse N°1
-                </h2>
+                <h3 class="h5 fw-bold text-primary mb-2">Recrutement Stage (2026-2027)</h3>
                 <p class="small text-muted mb-3">
-                  Sujet d'entraînement complet (1h30) : rôles de fonctions, analyse et correction d'algorithmes,
-                  suppression par décalage et tri à deux critères.
+                  Correction officielle et barème du Lycée Secondaire Hammam-Sousse (1h30) : sous-programmes, analyse de fonction et gestion d'un stage sportif.
                 </p>
-
-                <div class="mb-3">
-                  <div class="small fw-bold text-dark mb-1"><i class="bi bi-check2-circle text-success me-1"></i>Savoirs
-                    travaillés &amp; Compétences :</div>
-                  <ul class="small text-muted ps-3 mb-0">
-                    <li><strong>Exercice 1 (15 min) :</strong> Rôles et trace des fonctions (<code>F1</code> à
-                      <code>F4</code>)</li>
-                    <li><strong>Exercice 2 (25 min) :</strong> Degré de ressemblance, détection d'erreurs &amp;
-                      transformation</li>
-                    <li><strong>Exercice 3 (50 min) :</strong> Gestion des drones (<code>OCEAN</code>, décalage &amp;
-                      tri)</li>
-                  </ul>
-                </div>
-
-                <div class="p-2 bg-light rounded border small text-muted d-flex align-items-center gap-2 mb-3">
-                  <i class="bi bi-pencil-square text-primary fs-5"></i>
-                  <div>
-                    <strong>Format :</strong> Énoncé complet et zones de rédaction (sans correction).
-                  </div>
-                </div>
+                <ul class="small text-muted ps-3 mb-0">
+                  <li><strong>Ex. 1 (4 pts) :</strong> Vrai / Faux sur fonctions, procédures &amp; portée</li>
+                  <li><strong>Ex. 2 (5 pts) :</strong> Analyse de <code>Inconnue</code>, TDOL &amp; transformation</li>
+                  <li><strong>Ex. 3 (11 pts) :</strong> Stage sportif (<code>Recrutement_Stage</code>)</li>
+                </ul>
               </div>
             </div>
-
             <div class="p-3 bg-light border-top d-flex gap-2">
-              <a href="serie09.html" class="btn btn-primary-custom flex-grow-1"
-                title="Série d'exercices N°9 (Sujet de Révision pour le Devoir de Synthèse)" target="_blank"
-                rel="noopener noreferrer">
-                <i class="bi bi-journal-check me-1"></i> Ouvrir la Série 9 <i class="bi bi-arrow-right ms-1"></i>
+              <a href="ds01.html" class="btn btn-primary-custom flex-grow-1" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-check2-circle me-1"></i> Ouvrir le Corrigé <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- DEVOIR : SERIE 08 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="section-card h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="section-header">
+                <span class="badge bg-warning text-dark rounded-pill px-2 py-1">DS N°1 • Lycée H. Sousse 1</span>
+              </div>
+              <div class="section-body">
+                <h3 class="h5 fw-bold text-primary mb-2">Série N°8 : Évaluation &amp; Synthèse</h3>
+                <p class="small text-muted mb-3">
+                  Sujet complet (1h30, Coeff. 1) : analyse de modules, trace d'exécution et problème modulaire avec tableaux parallèles.
+                </p>
+                <ul class="small text-muted ps-3 mb-0">
+                  <li><strong>Ex. 1 (4 pts) :</strong> Vrai / Faux sur les fonctions (<code>F1</code> à <code>F4</code>)</li>
+                  <li><strong>Ex. 2 (4 pts) :</strong> Paramètres &amp; trace (<code>Test</code>)</li>
+                  <li><strong>Ex. 3 (12 pts) :</strong> Centre de formation en langues (<code>TP</code>, <code>TL</code>)</li>
+                </ul>
+              </div>
+            </div>
+            <div class="p-3 bg-light border-top d-flex gap-2">
+              <a href="serie08.html" class="btn btn-primary-custom flex-grow-1" target="_blank" rel="noopener noreferrer">
+                Sujet <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+              <a href="serie08_corr.html" class="btn btn-outline-success px-3" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-check2-circle me-1"></i> Corrigé
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- DEVOIR : SERIE 09 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="section-card h-100 d-flex flex-column justify-content-between">
+            <div>
+              <div class="section-header">
+                <span class="badge bg-warning text-dark rounded-pill px-2 py-1">DS N°1 • Révision complète</span>
+              </div>
+              <div class="section-body">
+                <h3 class="h5 fw-bold text-primary mb-2">Série N°9 : Devoir de Synthèse N°1</h3>
+                <p class="small text-muted mb-3">
+                  Sujet d'entraînement complet (1h30) : rôles de fonctions, correction d'algorithmes, décalage et tri à deux critères.
+                </p>
+                <ul class="small text-muted ps-3 mb-0">
+                  <li><strong>Ex. 1 (15 min) :</strong> Rôles et trace (<code>F1</code> à <code>F4</code>)</li>
+                  <li><strong>Ex. 2 (25 min) :</strong> Degré de ressemblance (<code>DEGRE</code>)</li>
+                  <li><strong>Ex. 3 (50 min) :</strong> Gestion des drones (<code>OCEAN</code>)</li>
+                </ul>
+              </div>
+            </div>
+            <div class="p-3 bg-light border-top d-flex gap-2">
+              <a href="serie09.html" class="btn btn-primary-custom flex-grow-1" target="_blank" rel="noopener noreferrer">
+                Sujet <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+              <a href="serie09_corr.html" class="btn btn-outline-success px-3" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-check2-circle me-1"></i> Corrigé
               </a>
             </div>
           </div>
@@ -597,10 +571,9 @@
       </div>
 
       <!-- MODULE INTERACTIF : AIDE-MEMOIRE DES CONVENTIONS OFFICIELLES (VUE.JS) -->
-      <section class="section-card">
+      <section id="aide-memoire" class="section-card" style="scroll-margin-top: 80px;">
         <div class="section-header">
-          <h3 class="h5 mb-0 fw-bold text-dark"><i class="bi bi-bookmark-star text-primary me-2"></i>Aide-mémoire des
-            fonctions prédéfinies</h3>
+          <h3 class="h5 mb-0 fw-bold text-dark"><i class="bi bi-bookmark-star text-primary me-2"></i>Aide-mémoire des fonctions prédéfinies</h3>
           <span class="phase-pill purple">Fiche Express</span>
         </div>
         <div class="section-body">
@@ -620,9 +593,9 @@
                   @click="filterCategory = 'all'">Toutes</button>
                 <button class="btn btn-sm"
                   :class="filterCategory === 'chaine' ? 'btn-primary' : 'btn-outline-secondary'"
-                  @click="filterCategory = 'chaine'">Chaînes & Caractères</button>
+                  @click="filterCategory = 'chaine'">Chaînes &amp; Caractères</button>
                 <button class="btn btn-sm" :class="filterCategory === 'num' ? 'btn-primary' : 'btn-outline-secondary'"
-                  @click="filterCategory = 'num'">Numériques & Maths</button>
+                  @click="filterCategory = 'num'">Numériques &amp; Maths</button>
               </div>
             </div>
           </div>
@@ -634,7 +607,7 @@
                 <tr>
                   <th style="width: 25%;">Algorithmique (2024)</th>
                   <th style="width: 28%;">Équivalent Python 3</th>
-                  <th>Rôle & Remarques</th>
+                  <th>Rôle &amp; Remarques</th>
                 </tr>
               </thead>
               <tbody>
@@ -662,42 +635,30 @@
       <!-- CADRE DIDACTIQUE & RECOMMANDATIONS OFFICIELLES -->
       <section class="section-card">
         <div class="section-header">
-          <h3 class="h5 mb-0 fw-bold text-dark"><i class="bi bi-info-circle text-primary me-2"></i>Directives &
-            Recommandations Officielles</h3>
+          <h3 class="h5 mb-0 fw-bold text-dark"><i class="bi bi-info-circle text-primary me-2"></i>Directives &amp; Recommandations Officielles</h3>
           <span class="phase-pill amber">À retenir</span>
         </div>
         <div class="section-body">
           <div class="row g-4">
             <div class="col-md-6">
               <div class="p-3 bg-light rounded border h-100">
-                <h4 class="h6 fw-bold text-dark mb-2"><i class="bi bi-check-circle-fill text-success me-1"></i>En
-                  Algorithmique :</h4>
+                <h4 class="h6 fw-bold text-dark mb-2"><i class="bi bi-check-circle-fill text-success me-1"></i>En Algorithmique :</h4>
                 <ul class="small text-muted mb-0 ps-3">
                   <li>L'indice du 1<sup>er</sup> élément d'une chaîne et d'un tableau est <strong>0</strong>.</li>
-                  <li>Le passage par adresse s'écrit avec le préfixe <strong><code>@</code></strong> devant le nom du
-                    paramètre formel (ex: <code>@T : TabCodes</code>).</li>
-                  <li>Une <strong>fonction</strong> retourne un résultat unique de type simple via
-                    <code>Retourner Résultat</code>.
-                  </li>
+                  <li>Le passage par adresse s'écrit avec le préfixe <strong><code>@</code></strong> devant le nom du paramètre formel (ex: <code>@T : TabCodes</code>).</li>
+                  <li>Une <strong>fonction</strong> retourne un résultat unique de type simple via <code>Retourner Résultat</code>.</li>
                   <li>Les nouveaux types de tableaux doivent impérativement figurer dans le <strong>TDNT</strong>.</li>
                 </ul>
               </div>
             </div>
             <div class="col-md-6">
               <div class="p-3 bg-light rounded border h-100">
-                <h4 class="h6 fw-bold text-dark mb-2"><i
-                    class="bi bi-exclamation-triangle-fill text-warning me-1"></i>En Programmation Python :</h4>
+                <h4 class="h6 fw-bold text-dark mb-2"><i class="bi bi-exclamation-triangle-fill text-warning me-1"></i>En Programmation Python :</h4>
                 <ul class="small text-muted mb-0 ps-3">
-                  <li>Les tableaux sont obligatoirement implémentés avec
-                    <strong><code>from numpy import array</code></strong>.
-                  </li>
-                  <li>L'affichage d'un tableau doit se faire <strong>élément par élément</strong> (l'instruction
-                    <code>print(T)</code> est proscrite).
-                  </li>
-                  <li><strong>Interdiction formelle</strong> d'utiliser l'instruction <code>break</code> pour forcer
-                    l'arrêt des boucles <code>for</code> ou <code>while</code>.</li>
-                  <li>Interdiction d'utiliser des fonctions ne figurant pas dans la liste officielle des conventions.
-                  </li>
+                  <li>Les tableaux sont obligatoirement implémentés avec <strong><code>from numpy import array</code></strong>.</li>
+                  <li>L'affichage d'un tableau doit se faire <strong>élément par élément</strong> (l'instruction <code>print(T)</code> est proscrite).</li>
+                  <li><strong>Interdiction formelle</strong> d'utiliser l'instruction <code>break</code> pour forcer l'arrêt des boucles <code>for</code> ou <code>while</code>.</li>
+                  <li>Interdiction d'utiliser des fonctions ne figurant pas dans la liste officielle des conventions.</li>
                 </ul>
               </div>
             </div>
@@ -716,7 +677,7 @@
             <div class="small">Direction Générale des Programmes et de la Formation Continue</div>
           </div>
           <div class="col-md-6 text-md-end">
-            <span class="badge bg-secondary p-2">Année scolaire : 2024 / 2025 &bull; Bac 2026</span>
+            <span class="badge bg-secondary p-2">Conventions 2024 / 2025 &bull; Bac 2027</span>
           </div>
         </div>
         <hr class="border-secondary my-3">
@@ -730,7 +691,6 @@
   <!-- SCRIPTS LOCAUX -->
   <script src="assets/js/bootstrap.bundle.min.js"></script>
   <script src="assets/js/vue.global.prod.js"></script>
-
   <script src="assets/apps/index.js"></script>
 
 </body>
